@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
 import type { AltFact, EraId, SymbolType, TimelineNode, UserArchiveAdditions } from './types/timeline';
 import { ALL_TIMELINE_NODES, buildConspiracyThreads } from './data/eras/index';
 import { ERAS } from './data/eras/meta';
+import { SPLINTER_BY_ANCHOR } from './data/splinters';
 import { AMBIENT_WATCHLIST_TOASTS, getWatchlistLevel } from './data/symbols';
 import { HeaderHero } from './components/HeaderHero';
 import { PreBigBangChamber } from './components/PreBigBangChamber';
@@ -15,6 +15,8 @@ import { WatchlistToastStack, type ToastItem } from './components/WatchlistToast
 import { AgencyNoticeModal } from './components/AgencyNoticeModal';
 import { SymbolLegendModal } from './components/SymbolLegendModal';
 import { ArchivistWorkbench } from './components/ArchivistWorkbench';
+import { WatcherLog, type WatcherEntry } from './components/WatcherLog';
+import { AccessDeniedPlate } from './components/AccessDeniedPlate';
 import {
   clearUserAdditions,
   loadUserAdditions,
@@ -26,12 +28,13 @@ import { soundEngine } from './utils/soundEngine';
 
 /**
  * ╔══════════════════════════════════════════════════════════════════════════╗
- * ║  ROOT ORCHESTRATOR: src/App.tsx                                          ║
+ * ║  ROOT ORCHESTRATOR v2: src/App.tsx                                       ║
  * ║  The Complete & Verified History of Everything (Unabridged)              ║
  * ║                                                                          ║
- * ║  Note: If you scroll all the way past 10^100 AD and hit Reinitialize,    ║
- * ║  everything resets smoothly to T − 0.001. Your Watchlist score, however, ║
- * ║  does not reset. Gary keeps notes on sticky tabs.                        ║
+ * ║  Pass 1 opens deceptively restrained and stops after 2029 Apophis at     ║
+ * ║  ACCESS DENIED (Level 4). Reinitializing with Full Notes Access unlocks  ║
+ * ║  suppressed early notes, standalone SCP/DIV-REF cards, and 2031–2099 up  ║
+ * ║  to the permanently sealed Omega-9 plate (check its reverse surface).    ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
 
@@ -42,13 +45,30 @@ interface WatchlistEntry {
   reason: string;
 }
 
+const CRYPTIC_WATCHER_ASIDES = [
+  'cf. HT188-05 — hold active',
+  'ref: BIB-PSM121 (unverified)',
+  'pulse rate: nominal',
+  'specimen checksum pending',
+];
+
+function nowStamp(): string {
+  return new Date().toLocaleTimeString([], {
+    hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
+}
+
 export function App() {
   const [additions, setAdditions] = useState<UserArchiveAdditions>(() => loadUserAdditions());
   const [activeEra, setActiveEra] = useState<EraId>('cosmic-dawn');
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Slow-burn masquerade: quiet at T = 0, wakes up on scroll past Era I, interaction, or button.
+  // Slow-burn masquerade + Two-Pass escalation
   const [deckAwakened, setDeckAwakened] = useState(false);
+  const [fullNotesAccess, setFullNotesAccess] = useState(false);
 
   // Interactive conspiracy tools
   const [uvActive, setUvActive] = useState(false);
@@ -58,6 +78,11 @@ export function App() {
   const [consensusOnly, setConsensusOnly] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [preBigBangUnlocked, setPreBigBangUnlocked] = useState(false);
+
+  // Unexplained bottom-right Watcher scratchpad (materializes after 5 interactions)
+  const [interactionCount, setInteractionCount] = useState(0);
+  const [watcherEntries, setWatcherEntries] = useState<WatcherEntry[]>([]);
+  const watcherCounterRef = useRef(1);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -82,7 +107,41 @@ export function App() {
   const toastCounterRef = useRef(1);
   const logCounterRef = useRef(1);
 
+  const appendWatcher = useCallback((text: string) => {
+    const id = watcherCounterRef.current;
+    watcherCounterRef.current += 1;
+    setWatcherEntries((prev) => [{ id, time: nowStamp(), text }, ...prev.slice(0, 17)]);
+  }, []);
+
+  const recordInteraction = useCallback(
+    (logMessage?: string) => {
+      setDeckAwakened(true);
+      setInteractionCount((prev) => {
+        const next = prev + 1;
+        if (logMessage) {
+          appendWatcher(logMessage);
+          // Drop an occasional unexplained standalone aside without interrupting flow.
+          if (next === 8 || next === 14 || next === 22) {
+            const aside = CRYPTIC_WATCHER_ASIDES[next % CRYPTIC_WATCHER_ASIDES.length];
+            window.setTimeout(() => appendWatcher(aside), 900);
+          }
+        }
+        return next;
+      });
+    },
+    [appendWatcher]
+  );
+
   const allNodes = useMemo(() => mergeTimelineNodes(ALL_TIMELINE_NODES, additions), [additions]);
+
+  // Enforce tiered future clearance gates (Pass 1 stops after 2029; Pass 2 stops at Omega-9 after 2099).
+  const accessibleNodes = useMemo(() => {
+    return allNodes.filter((node) => {
+      if (node.futureGate === 'omega-9') return false;
+      if (node.futureGate === 'level-4' && !fullNotesAccess) return false;
+      return true;
+    });
+  }, [allNodes, fullNotesAccess]);
 
   const totalFacts = useMemo(
     () => allNodes.reduce((sum, node) => sum + node.altFacts.length, 0),
@@ -91,23 +150,23 @@ export function App() {
 
   const stubbornCount = useMemo(
     () =>
-      allNodes.reduce(
+      accessibleNodes.reduce(
         (sum, node) => sum + node.altFacts.filter((f) => f.isStubbornAnomaly).length,
         0
       ),
-    [allNodes]
+    [accessibleNodes]
   );
 
   const nodeTitleMap = useMemo(
-    () => Object.fromEntries(allNodes.map((n) => [n.id, n.title])),
-    [allNodes]
+    () => Object.fromEntries(accessibleNodes.map((n) => [n.id, n.title])),
+    [accessibleNodes]
   );
 
-  const threads = useMemo(() => buildConspiracyThreads(allNodes), [allNodes]);
+  const threads = useMemo(() => buildConspiracyThreads(accessibleNodes), [accessibleNodes]);
 
   const filteredNodes = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return allNodes.filter((node) => {
+    return accessibleNodes.filter((node) => {
       if (symbolFilter !== 'all' && !node.altFacts.some((f) => f.symbol === symbolFilter)) {
         return false;
       }
@@ -119,11 +178,13 @@ export function App() {
       if (node.uvMarginNote?.toLowerCase().includes(q)) return true;
       if (node.reverseSecret?.heading.toLowerCase().includes(q)) return true;
       if (node.reverseSecret?.body.toLowerCase().includes(q)) return true;
+      if (node.reverseSecret?.scpLog?.toLowerCase().includes(q)) return true;
+      if (node.reverseSecret?.theologyRef?.toLowerCase().includes(q)) return true;
       return node.altFacts.some(
         (f) => f.title.toLowerCase().includes(q) || f.body.toLowerCase().includes(q)
       );
     });
-  }, [allNodes, searchQuery, symbolFilter]);
+  }, [accessibleNodes, searchQuery, symbolFilter]);
 
   const groupedByEra = useMemo(() => {
     return ERAS.map((era) => ({
@@ -132,7 +193,7 @@ export function App() {
     })).filter((group) => group.nodes.length > 0);
   }, [filteredNodes]);
 
-  // Keep <html data-era="..."> synchronized for smooth page-chrome evolution.
+  // Synchronize <html data-era="..."> for smooth evolving palette transitions.
   useEffect(() => {
     document.documentElement.setAttribute('data-era', activeEra);
   }, [activeEra]);
@@ -151,7 +212,12 @@ export function App() {
         if (visible[0]) {
           const eraId = visible[0].target.getAttribute('data-era') as EraId | null;
           if (eraId) {
-            setActiveEra(eraId);
+            setActiveEra((prev) => {
+              if (prev !== eraId && interactionCount > 0) {
+                appendWatcher(`entered sector: ${eraId}`);
+              }
+              return eraId;
+            });
             if (eraId !== 'cosmic-dawn') {
               setDeckAwakened(true);
             }
@@ -179,7 +245,7 @@ export function App() {
       observer.disconnect();
       window.removeEventListener('scroll', onScroll);
     };
-  }, [groupedByEra.length]);
+  }, [groupedByEra.length, interactionCount, appendWatcher]);
 
   // UV audio hum toggle
   useEffect(() => {
@@ -218,7 +284,7 @@ export function App() {
       setWatchlistLog((prev) => [
         {
           id: entryId,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+          time: nowStamp(),
           delta,
           reason,
         },
@@ -228,16 +294,25 @@ export function App() {
     [pushToast]
   );
 
+  const handleGrantFullNotes = useCallback(() => {
+    setFullNotesAccess(true);
+    setDeckAwakened(true);
+    setPreBigBangUnlocked(true);
+    recordInteraction('clearance elevated: full notes access');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    pushToast('CLEARANCE ELEVATED', 'Full Notes Access active. Scroll down again from T = 0.');
+  }, [pushToast, recordInteraction]);
+
   // Mount DevTools console easter eggs.
   const stateRef = useRef({
-    nodeCount: allNodes.length,
+    nodeCount: accessibleNodes.length,
     altFactCount: totalFacts,
     watchlistScore,
     uvActive,
     threadsActive,
   });
   stateRef.current = {
-    nodeCount: allNodes.length,
+    nodeCount: accessibleNodes.length,
     altFactCount: totalFacts,
     watchlistScore,
     uvActive,
@@ -247,6 +322,7 @@ export function App() {
   useEffect(() => {
     return initConsoleEasterEggs({
       onUnlockAllTools: () => setDeckAwakened(true),
+      onGrantFullNotes: () => handleGrantFullNotes(),
       onRevealPreBigBang: () => {
         setPreBigBangUnlocked(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -256,7 +332,7 @@ export function App() {
         watchlistTitle: getWatchlistLevel(stateRef.current.watchlistScore).title,
       }),
     });
-  }, []);
+  }, [handleGrantFullNotes]);
 
   const handleJumpToNode = useCallback((nodeId: string) => {
     setSearchQuery('');
@@ -279,14 +355,17 @@ export function App() {
   }, []);
 
   const handleRandomRabbitHole = useCallback(() => {
-    const interesting = allNodes.filter((n) => n.isHotspot || n.reverseSecret || n.isGlitchZone);
-    const pool = interesting.length > 0 ? interesting : allNodes;
+    const interesting = accessibleNodes.filter(
+      (n) => n.isHotspot || n.reverseSecret || n.isGlitchZone
+    );
+    const pool = interesting.length > 0 ? interesting : accessibleNodes;
     const target = pool[Math.floor(Math.random() * pool.length)];
     if (!target) return;
     soundEngine.playMysteryChime();
+    recordInteraction(`jumped random -> ${target.id}`);
     handleJumpToNode(target.id);
     pushToast('RABBIT HOLE', `Jumped to ${target.displayDate} — ${target.title}`);
-  }, [allNodes, handleJumpToNode, pushToast]);
+  }, [accessibleNodes, handleJumpToNode, pushToast, recordInteraction]);
 
   const handleAddAltFact = (nodeId: string, fact: AltFact, uvNote?: string) => {
     setAdditions((prev) => {
@@ -342,13 +421,16 @@ export function App() {
         totalNodes={allNodes.length}
         totalFacts={totalFacts}
         deckAwakened={deckAwakened}
-        onWakeDeck={() => setDeckAwakened(true)}
+        onWakeDeck={() => {
+          recordInteraction('opened archival tools');
+        }}
       />
 
       <PreBigBangChamber
         unlocked={preBigBangUnlocked}
         onUnlock={() => {
           setPreBigBangUnlocked(true);
+          recordInteraction('breached T < 0 buffer');
           handleWatchlistBump(
             2,
             'Stretched elastic boundary above T = 0',
@@ -396,18 +478,20 @@ export function App() {
               id={era.anchorId}
               data-era={era.id}
               className="era-section"
-              aria-labelledby={`heading-${era.id}`}
+              aria-label={`Era ${era.roman}: ${era.title}`}
             >
               <div className="era-inner">
-                <div className="era-banner">
-                  <div className="era-banner-meta">
-                    <span>
-                      ERA {era.roman} · {era.dateSpan}
-                    </span>
-                    <span>{era.divisionCode}</span>
+                {/* Seamless era transition — rubber stamp revealed strictly under 365nm UV */}
+                <div className="era-seam">
+                  <div className="uv-era-stamp uv-reveal-target" aria-hidden={!uvActive}>
+                    <div className="uv-stamp-code">
+                      {era.divisionCode} · {era.dateSpan}
+                    </div>
+                    <div className="uv-stamp-title">
+                      ERA {era.roman} — {era.title}
+                    </div>
+                    <div className="uv-stamp-epigraph">{era.epigraph}</div>
                   </div>
-                  <h2 id={`heading-${era.id}`}>{era.title}</h2>
-                  <p>{era.epigraph}</p>
                 </div>
 
                 <div className="spine-list">
@@ -417,12 +501,14 @@ export function App() {
                       node={node}
                       symbolFilter={symbolFilter}
                       consensusOnly={consensusOnly}
+                      fullNotesAccess={fullNotesAccess}
                       inspect3dMode={inspect3dMode}
                       isThreadTarget={highlightedNodeId === node.id}
+                      splinterBranch={SPLINTER_BY_ANCHOR[node.id]}
                       nodeTitleMap={nodeTitleMap}
                       onWatchlistBump={handleWatchlistBump}
                       onJumpToNode={handleJumpToNode}
-                      onUserInteraction={() => setDeckAwakened(true)}
+                      onUserInteraction={recordInteraction}
                     />
                   ))}
                 </div>
@@ -431,27 +517,34 @@ export function App() {
           ))
         )}
 
-        <footer className="reboot-footer">
-          <p>
-            END OF RECORDED TELEMETRY · 10¹⁰⁰ AD · BUFFER INTEGRITY: QUESTIONABLE
-            <br />
-            All anomalies, mystery glyphs, and questionable claims authored purely for recreational
-            absurdism &amp; friend-group brainstorming.
-          </p>
-          <button
-            id="reboot-timeline-btn"
-            type="button"
-            className="reboot-btn"
-            onClick={() => {
-              soundEngine.playCosmicStretch(0.9);
+        {/* Tiered Future Clearance Wall */}
+        {!fullNotesAccess ? (
+          <AccessDeniedPlate
+            tier="level-4"
+            onGrantFullNotes={handleGrantFullNotes}
+            onRebootToZero={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          />
+        ) : (
+          <AccessDeniedPlate
+            tier="omega-9"
+            onInspectFlip={(tier) => recordInteraction(`rotated sealed wall: ${tier}`)}
+            onRebootToZero={() => {
               setPreBigBangUnlocked(true);
+              recordInteraction('reinitialized timeline -> T - 0.001');
               window.scrollTo({ top: 0, behavior: 'smooth' });
               pushToast('REBOOT LOOP', 'Timeline reinitialized → T − 0.001s.');
             }}
-          >
-            <RotateCcw size={15} aria-hidden="true" />
-            Reinitialize Timeline → T − 0.001
-          </button>
+          />
+        )}
+
+        <footer className="reboot-footer">
+          <p>
+            DEPARTMENT OF CHRONOLOGICAL CONTINUITY ·{' '}
+            {fullNotesAccess ? 'PASS 2 (FULL NOTES ACCESS)' : 'PASS 1 (PUBLIC MIRROR)'}
+            <br />
+            All anomalies, specimen designations, and theoretical DIV-REFs exist solely for
+            recreational absurdism &amp; friend-group storytelling.
+          </p>
         </footer>
       </main>
 
@@ -464,26 +557,57 @@ export function App() {
 
       <ArchivalDeck
         awakened={deckAwakened}
-        onWake={() => setDeckAwakened(true)}
+        onWake={() => recordInteraction('opened archival deck')}
         watchlistScore={watchlistScore}
         watchlistLogCount={watchlistLog.length}
-        onOpenWatchlistLog={() => setWatchlistLogOpen(true)}
+        onOpenWatchlistLog={() => {
+          recordInteraction('inspected watchlist log');
+          setWatchlistLogOpen(true);
+        }}
+        fullNotesAccess={fullNotesAccess}
+        onToggleFullNotes={() => {
+          setFullNotesAccess((prev) => {
+            const next = !prev;
+            recordInteraction(next ? 'manual toggle: full notes ON' : 'manual toggle: pass 1');
+            pushToast(
+              next ? 'FULL NOTES ACTIVE' : 'PASS 1 RESTORED',
+              next
+                ? 'All early notes, SCP fragments & 2031–2099 unlocked.'
+                : 'Timeline returned to restrained Public Mirror view.'
+            );
+            return next;
+          });
+        }}
         uvActive={uvActive}
         onToggleUv={() => {
-          setUvActive((v) => !v);
+          setUvActive((v) => {
+            const next = !v;
+            recordInteraction(next ? `365nm UV active (${activeEra})` : '365nm UV extinguished');
+            return next;
+          });
           setUvFlood(false);
         }}
         threadsActive={threadsActive}
         onToggleThreads={() => {
-          setThreadsActive((v) => !v);
+          setThreadsActive((v) => {
+            const next = !v;
+            recordInteraction(next ? 'conspiracy web overlay ON' : 'conspiracy web overlay OFF');
+            return next;
+          });
           soundEngine.playPaperFlip();
         }}
         inspect3dMode={inspect3dMode}
-        onToggleInspect3d={() => setInspect3dMode((v) => !v)}
+        onToggleInspect3d={() => {
+          setInspect3dMode((v) => {
+            recordInteraction(!v ? '3D inspect enabled' : '3D inspect disabled');
+            return !v;
+          });
+        }}
         consensusOnly={consensusOnly}
         onToggleConsensus={() => {
           setConsensusOnly((v) => {
             const next = !v;
+            recordInteraction(next ? 'consensus filter attempted' : 'consensus filter cleared');
             if (next) {
               pushToast(
                 'CONSENSUS FILTER',
@@ -499,6 +623,7 @@ export function App() {
           setAudioEnabled((prev) => {
             const next = !prev;
             soundEngine.setEnabled(next);
+            recordInteraction(next ? 'audio telemetry ON' : 'audio telemetry muted');
             return next;
           });
         }}
@@ -507,15 +632,33 @@ export function App() {
         symbolFilter={symbolFilter}
         onSymbolFilterChange={setSymbolFilter}
         onRandomRabbitHole={handleRandomRabbitHole}
-        onOpenLegend={() => setLegendOpen(true)}
-        onOpenWorkbench={() => setWorkbenchOpen(true)}
+        onOpenLegend={() => {
+          recordInteraction('viewed symbol key');
+          setLegendOpen(true);
+        }}
+        onOpenWorkbench={() => {
+          recordInteraction('opened workbench drawer');
+          setWorkbenchOpen(true);
+        }}
         matchCount={filteredNodes.length}
       />
 
       <UvBlacklightOverlay
         active={uvActive}
         floodMode={uvFlood}
-        onToggleFlood={() => setUvFlood((v) => !v)}
+        refreshKey={`${fullNotesAccess}-${filteredNodes.length}-${uvFlood}`}
+        onToggleFlood={() => {
+          setUvFlood((v) => {
+            recordInteraction(!v ? 'UV room floodlight engaged' : 'UV spotlight restored');
+            return !v;
+          });
+        }}
+      />
+
+      <WatcherLog
+        visible={interactionCount >= 5}
+        entries={watcherEntries}
+        onSelfEvent={appendWatcher}
       />
 
       <WatchlistToastStack

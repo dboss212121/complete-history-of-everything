@@ -62,6 +62,14 @@ export interface AltFact {
    * Filed as a "known CSS defect" since 1998. Do not fix.
    */
   isStubbornAnomaly?: boolean;
+  /** When true, hidden on Pass 1 and unlocked after "Reinitialize with Full Notes Access". */
+  requiresFullNotes?: boolean;
+  /** Explicit override keeping a note visible on Pass 1 even in early eras. */
+  pass1Visible?: boolean;
+  /** Optional standalone fragmented SCP-style specimen designation. */
+  scpLog?: string;
+  /** Optional strictly theoretical divine/theology reference code (e.g. DIV-REF: BIB-PSM121). */
+  theologyRef?: string;
 }
 
 export interface ReverseSideSecret {
@@ -77,6 +85,10 @@ export interface ReverseSideSecret {
   secretButtonReveal?: string;
   /** Optional watchlist bump when flipping to or clicking the back secret. */
   watchlistDelta?: number;
+  /** Standalone fragmented SCP-style field encounter printed on the verso plate. */
+  scpLog?: string;
+  /** Strictly theoretical theological archive reference (e.g. DIV-REF: BIB-PSM121). */
+  theologyRef?: string;
 }
 
 export interface TimelineNode {
@@ -91,10 +103,12 @@ export interface TimelineNode {
   officialSummary: string;
   /** Short archival location, epoch tag, or jurisdiction. */
   locationOrDomain?: string;
-  /** Marks mega-hotspots (Dinosaurs, Atlantis, Egypt, Illuminati, WWII) with 10–12+ notes. */
+  /** Marks mega-hotspots (Dinosaurs, Meltwater/Atlantis, Egypt, Illuminati, WWII) with 10–12+ notes. */
   isHotspot?: boolean;
   /** Activates chromatic aberration & jittering chronology errors (used for BC -> AD). */
   isGlitchZone?: boolean;
+  /** Optional clearance wall gating future plates on Pass 1 vs. Pass 2. */
+  futureGate?: 'level-4' | 'omega-9';
   /** Alternative facts & conspiracy notes attached to this milestone. */
   altFacts: AltFact[];
   /** Invisible fluorescent ink margin note revealed under the UV Blacklight beam. */
@@ -103,6 +117,27 @@ export interface TimelineNode {
   reverseSecret?: ReverseSideSecret;
   /** True when authored by the user or their friends inside the Archivist Workbench. */
   userCreated?: boolean;
+}
+
+export type SplinterImageKey = 'eye-wheel' | 'submerged-rings' | 'specimen-plate';
+
+export interface SplinterCard {
+  id: string;
+  code: string;
+  kind: 'dossier' | 'corrupted' | 'pure-symbol' | 'artifact-image';
+  heading?: string;
+  body?: string;
+  imageKey?: SplinterImageKey;
+  sigilSeed: number;
+  glyphString?: string;
+}
+
+export interface SplinterBranch {
+  id: string;
+  anchorNodeId: string;
+  code: string;
+  uvArrowLabel: string;
+  cards: SplinterCard[];
 }
 
 export interface EraMeta {
@@ -139,6 +174,7 @@ export interface ArchivistWindowBridge {
   revealPreBigBang: () => string;
   verifyBirds: () => string;
   unlockAllTools: () => string;
+  grantFullNotes: () => string;
   help: () => string;
 }
 

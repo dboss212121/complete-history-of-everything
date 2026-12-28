@@ -24,6 +24,7 @@ export default defineConfig({
     target: 'es2022',
     outDir: 'dist',
     assetsDir: 'dossier-assets',
+    assetsInlineLimit: 90000,
     // If chunk size exceeds 660kb, it is almost certainly the Dinosaurs file. Leave it alone.
     chunkSizeWarningLimit: 900,
   },

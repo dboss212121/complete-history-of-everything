@@ -1,20 +1,21 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { RotateCw, ArrowUpRight, Lock, Unlock } from 'lucide-react';
-import type { AltFact, SymbolType, TimelineNode } from '../types/timeline';
+import type { AltFact, SplinterBranch, SymbolType, TimelineNode } from '../types/timeline';
 import { getMysteryGlyphEntry, getSymbolMeta } from '../data/symbols';
 import { RedactedText } from './RedactedText';
+import { CryptoSigilSvg } from './CryptoSigilSvg';
+import { SplinterTrack } from './SplinterTrack';
 import { soundEngine } from '../utils/soundEngine';
 
 /**
  * ╔══════════════════════════════════════════════════════════════════════════╗
- * ║  TIMELINE NODE PLATE: src/components/TimelineNodeCard.tsx                ║
- * ║  Handles:                                                                ║
- * ║   - Interactive 3D horizontal drag-tilt & 180° reverse-side flip         ║
- * ║   - Dedicated "Rotate Plate" button (never fights text selection)        ║
- * ║   - Core 8 symbols + Annex 9-Q mystery glyphs with unhelpful tooltips    ║
- * ║   - Consensus-Only mode with "stubborn anomalies" refusing to hide       ║
- * ║   - Inline `[REDACTED:...]` 3-click censorship bars                      ║
- * ║   - UV Blacklight margin ink note                                        ║
+ * ║  TIMELINE NODE PLATE v2: src/components/TimelineNodeCard.tsx             ║
+ * ║  Upgrades:                                                               ║
+ * ║   - Subtler dry blank cardstock backs ("Nothing here. Just cardstock.")  ║
+ * ║   - UV-only scattered crypto-hieroglyphics on ALL card backs             ║
+ * ║   - Standalone SCP specimen logs & strictly theoretical DIV-REFs         ║
+ * ║   - Pass 1 vs. Pass 2 ("Full Notes Access") progressive disclosure       ║
+ * ║   - UV-only Splinter arrow opening inline horizontal alternate timelines ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
 
@@ -22,20 +23,41 @@ interface TimelineNodeCardProps {
   node: TimelineNode;
   symbolFilter: SymbolType | 'all';
   consensusOnly: boolean;
+  fullNotesAccess: boolean;
   inspect3dMode: boolean;
   isThreadTarget: boolean;
+  splinterBranch?: SplinterBranch;
   nodeTitleMap: Record<string, string>;
   onWatchlistBump: (delta: number, reason: string, customToast?: string) => void;
   onJumpToNode: (targetId: string) => void;
-  onUserInteraction: () => void;
+  onUserInteraction: (logMessage?: string) => void;
+}
+
+const SUBTLE_BLANK_VERSO = [
+  'Nothing here. Just cardstock.',
+  'Blank reverse stock.',
+  'Unprinted folio verso.',
+  'Cardstock. Nothing indexed.',
+  'Reverse surface left intentionally blank.',
+];
+
+function hashString(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
 }
 
 export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
   node,
   symbolFilter,
   consensusOnly,
+  fullNotesAccess,
   inspect3dMode,
   isThreadTarget,
+  splinterBranch,
   nodeTitleMap,
   onWatchlistBump,
   onJumpToNode,
@@ -44,23 +66,52 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
   const [openFactIds, setOpenFactIds] = useState<string[]>([]);
   const [flipped, setFlipped] = useState(false);
   const [secretRevealed, setSecretRevealed] = useState(false);
+  const [splinterOpen, setSplinterOpen] = useState(false);
   const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
   const [dragging, setDragging] = useState(false);
 
   const dragStart = useRef<{ x: number; y: number; baseRy: number } | null>(null);
   const flippedOnce = useRef(false);
 
+  const nodeHash = useMemo(() => hashString(node.id), [node.id]);
+  const blankVersoLine = SUBTLE_BLANK_VERSO[nodeHash % SUBTLE_BLANK_VERSO.length];
+
   const visibleFacts = useMemo(() => {
-    return node.altFacts.filter((fact) => {
+    const filtered = node.altFacts.filter((fact) => {
       if (consensusOnly && !fact.isStubbornAnomaly) return false;
       if (symbolFilter !== 'all' && fact.symbol !== symbolFilter) return false;
+      if (!fullNotesAccess) {
+        if (fact.requiresFullNotes) return false;
+        if (
+          (node.era === 'cosmic-dawn' || node.era === 'prehistory' || node.era === 'ancient') &&
+          fact.symbol !== 'footnote' &&
+          !fact.pass1Visible
+        ) {
+          return false;
+        }
+      }
       return true;
     });
-  }, [node.altFacts, consensusOnly, symbolFilter]);
+
+    if (!fullNotesAccess && !consensusOnly && symbolFilter === 'all') {
+      if (node.era === 'cosmic-dawn' || node.era === 'prehistory' || node.era === 'ancient') {
+        return filtered.slice(0, 2);
+      }
+      if (node.era === 'glitch-medieval') {
+        return filtered.slice(0, 3);
+      }
+    }
+
+    return filtered;
+  }, [node.altFacts, node.era, consensusOnly, symbolFilter, fullNotesAccess]);
+
+  const hiddenCount = node.altFacts.length - visibleFacts.length;
 
   const toggleFact = (fact: AltFact) => {
-    onUserInteraction();
     const isOpening = !openFactIds.includes(fact.id);
+    onUserInteraction(
+      isOpening ? `opened note: ${fact.label.toLowerCase()} (${node.id})` : undefined
+    );
     setOpenFactIds((prev) =>
       isOpening ? [...prev, fact.id] : prev.filter((id) => id !== fact.id)
     );
@@ -98,8 +149,10 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
   };
 
   const handleToggleFlip = () => {
-    onUserInteraction();
     const nextFlipped = !flipped;
+    onUserInteraction(
+      nextFlipped ? `rotated plate: ${node.id}` : `returned plate: ${node.id}`
+    );
     setFlipped(nextFlipped);
     setTilt({ rx: 0, ry: 0 });
     soundEngine.playPaperFlip();
@@ -144,7 +197,6 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
     dragStart.current = null;
     setDragging(false);
     setTilt({ rx: 0, ry: 0 });
-    // Snap flip cleanly when dragged past ~32° horizontally
     if (Math.abs(dragRy) > 32) {
       handleToggleFlip();
     }
@@ -155,13 +207,17 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
 
   const transformString = `rotateX(${tilt.rx}deg) rotateY(${(flipped ? 180 : 0) + tilt.ry}deg)`;
 
+  // Subtle corner sigil angles derived deterministically from node ID
+  const sigilRotA = ((nodeHash % 29) - 14);
+  const sigilRotB = (((nodeHash >> 4) % 35) - 17);
+
   return (
     <article
       id={`node-${node.id}`}
       data-node-id={node.id}
       className={[
         'node-slot',
-        node.isHotspot ? 'is-hotspot' : '',
+        node.isHotspot && fullNotesAccess ? 'is-hotspot' : '',
         node.isGlitchZone ? 'is-glitch-zone' : '',
         isThreadTarget ? 'is-thread-target' : '',
       ]
@@ -182,7 +238,7 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
       >
         {/* ─── FRONT PLATE ─────────────────────────────────────────────────── */}
         <div className="node-plate-face node-plate-front">
-          {node.reverseSecret && (
+          {node.reverseSecret && fullNotesAccess && (
             <span
               className="node-dogear-hint"
               title="Reverse-side inscription detected — drag header or click Rotate Plate"
@@ -203,20 +259,42 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
               {node.locationOrDomain && (
                 <span className="node-domain">· {node.locationOrDomain}</span>
               )}
-              {node.isHotspot && <span className="node-hotspot-tag">Deep Dossier</span>}
+              {node.isHotspot && fullNotesAccess && (
+                <span className="node-hotspot-tag">Deep Dossier</span>
+              )}
               {node.userCreated && <span className="node-hotspot-tag">Friend Entry</span>}
             </div>
 
             <div className="node-actions-row">
+              {splinterBranch && (
+                <button
+                  type="button"
+                  id={`splinter-btn-${node.id}`}
+                  className={`uv-splinter-trigger uv-reveal-target ${splinterOpen ? 'is-open' : ''}`}
+                  onClick={() => {
+                    const next = !splinterOpen;
+                    setSplinterOpen(next);
+                    soundEngine.playMysteryChime();
+                    onUserInteraction(
+                      next
+                        ? `entered splinter ${splinterBranch.code} (${node.id})`
+                        : `closed splinter ${splinterBranch.code}`
+                    );
+                  }}
+                >
+                  {splinterBranch.uvArrowLabel}
+                </button>
+              )}
+
               <button
                 type="button"
                 id={`flip-btn-${node.id}`}
-                className={`node-rotate-btn ${node.reverseSecret ? 'has-secret' : ''}`}
+                className={`node-rotate-btn ${node.reverseSecret && fullNotesAccess ? 'has-secret' : ''}`}
                 onClick={handleToggleFlip}
                 aria-label={`Rotate plate for ${node.title}`}
               >
                 <RotateCw size={12} aria-hidden="true" />
-                {node.reverseSecret ? 'Rotate Plate ⊘' : 'Rotate'}
+                {node.reverseSecret && fullNotesAccess ? 'Rotate Plate ⊘' : 'Rotate'}
               </button>
             </div>
           </div>
@@ -241,14 +319,16 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
                     ? `${visibleFacts.length} Stubborn Anomal${
                         visibleFacts.length === 1 ? 'y' : 'ies'
                       } (Refused Suppression)`
-                    : `${visibleFacts.length} Attached Note${visibleFacts.length === 1 ? '' : 's'}`}
+                    : `${visibleFacts.length} Attached Note${visibleFacts.length === 1 ? '' : 's'}${
+                        !fullNotesAccess && hiddenCount > 0 ? ` · ${hiddenCount} withheld` : ''
+                      }`}
                 </span>
                 {visibleFacts.length > 1 && (
                   <button
                     type="button"
                     className="altfacts-expand-all"
                     onClick={() => {
-                      onUserInteraction();
+                      onUserInteraction(`expanded all notes (${node.id})`);
                       if (allOpen) {
                         setOpenFactIds([]);
                       } else {
@@ -330,15 +410,21 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
                           <p className="altfact-drawer-body">
                             <RedactedText
                               text={fact.body}
-                              onUnredact={(excerpt) =>
+                              onUnredact={(excerpt) => {
+                                onUserInteraction(`unredacted clause (${node.id})`);
                                 onWatchlistBump(
                                   1,
                                   `Unredacted phrase on "${node.title}"`,
                                   `Redaction peeled ("${excerpt}…"). Logged softly.`
-                                )
-                              }
+                                );
+                              }}
                             />
                           </p>
+
+                          {fact.scpLog && <div className="scp-stamp-line">{fact.scpLog}</div>}
+                          {fact.theologyRef && (
+                            <div className="theo-ref-line">{fact.theologyRef}</div>
+                          )}
 
                           {mystery && (
                             <div className="altfact-mystery-note">
@@ -370,7 +456,7 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
           )}
 
           {node.uvMarginNote && (
-            <div className="uv-ink-note" aria-label="Invisible ink margin note">
+            <div className="uv-ink-note uv-reveal-target" aria-label="Invisible ink margin note">
               [UV INK] {node.uvMarginNote}
             </div>
           )}
@@ -381,69 +467,88 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
           className="node-plate-face node-plate-back"
           aria-hidden={!flipped}
         >
-          <div>
-            <span className="back-stamp">
-              {node.reverseSecret ? node.reverseSecret.stamp : 'BLANK REVERSE PLATE'}
+          {/* Random UV-only crypto-hieroglyphics scattered across BOTH blank and classified backs */}
+          <div className="uv-back-sigils uv-reveal-target" data-uv-mirrored="true" aria-hidden="true">
+            <div className="uv-sigil-slot slot-a" style={{ transform: `rotate(${sigilRotA}deg)` }}>
+              <CryptoSigilSvg seed={nodeHash + 11} variant="margin-scatter" />
+            </div>
+            <div className="uv-sigil-slot slot-b" style={{ transform: `rotate(${sigilRotB}deg)` }}>
+              <CryptoSigilSvg seed={nodeHash + 73} variant="margin-scatter" />
+            </div>
+          </div>
+
+          <div style={{ position: 'relative', zIndex: 2 }}>
+            <span className={`back-stamp ${node.reverseSecret ? '' : 'is-plain'}`}>
+              {node.reverseSecret ? node.reverseSecret.stamp : 'VERSO · UNPRINTED'}
             </span>
-            <h4>
-              {node.reverseSecret
-                ? node.reverseSecret.heading
-                : 'Nothing to See on the Back of This Plate'}
-            </h4>
-            <p>
-              <RedactedText
-                text={
-                  node.reverseSecret
-                    ? node.reverseSecret.body
-                    : 'Seriously, this entry is just cardstock on the reverse. Please stop rotating every single historical milestone hoping to catch the committee slipping—wait, actually keep checking, we definitely hid some.'
-                }
-                onUnredact={(excerpt) =>
-                  onWatchlistBump(
-                    1,
-                    `Unredacted reverse side of "${node.title}"`,
-                    `Back-face redaction lifted ("${excerpt}…").`
-                  )
-                }
-              />
-            </p>
 
-            {node.reverseSecret?.secretButtonLabel && (
-              <div>
-                <button
-                  type="button"
-                  id={`secret-btn-${node.id}`}
-                  className="secret-reveal-btn"
-                  onClick={() => {
-                    const next = !secretRevealed;
-                    setSecretRevealed(next);
-                    if (next) {
-                      soundEngine.playGeigerClick();
+            {node.reverseSecret ? (
+              <>
+                <h4>{node.reverseSecret.heading}</h4>
+                <p>
+                  <RedactedText
+                    text={node.reverseSecret.body}
+                    onUnredact={(excerpt) => {
+                      onUserInteraction(`unredacted verso (${node.id})`);
                       onWatchlistBump(
-                        2,
-                        `Pressed classified reverse button on "${node.title}"`,
-                        `Classified memo opened: ${node.reverseSecret?.secretButtonLabel}.`
+                        1,
+                        `Unredacted reverse side of "${node.title}"`,
+                        `Back-face redaction lifted ("${excerpt}…").`
                       );
-                    }
-                  }}
-                >
-                  {secretRevealed ? (
-                    <Unlock size={13} aria-hidden="true" />
-                  ) : (
-                    <Lock size={13} aria-hidden="true" />
-                  )}
-                  {node.reverseSecret.secretButtonLabel}
-                </button>
+                    }}
+                  />
+                </p>
 
-                {secretRevealed && node.reverseSecret.secretButtonReveal && (
-                  <div className="secret-reveal-box" id={`secret-reveal-${node.id}`}>
-                    {node.reverseSecret.secretButtonReveal}
+                {node.reverseSecret.scpLog && (
+                  <div className="scp-stamp-line">{node.reverseSecret.scpLog}</div>
+                )}
+
+                {node.reverseSecret.theologyRef && (
+                  <div className="theo-ref-line">{node.reverseSecret.theologyRef}</div>
+                )}
+
+                {node.reverseSecret.secretButtonLabel && (
+                  <div style={{ marginTop: '0.75rem' }}>
+                    <button
+                      type="button"
+                      id={`secret-btn-${node.id}`}
+                      className="secret-reveal-btn"
+                      onClick={() => {
+                        const next = !secretRevealed;
+                        setSecretRevealed(next);
+                        if (next) {
+                          soundEngine.playGeigerClick();
+                          onUserInteraction(`pressed secret button (${node.id})`);
+                          onWatchlistBump(
+                            2,
+                            `Pressed classified reverse button on "${node.title}"`,
+                            `Classified memo opened: ${node.reverseSecret?.secretButtonLabel}.`
+                          );
+                        }
+                      }}
+                    >
+                      {secretRevealed ? (
+                        <Unlock size={13} aria-hidden="true" />
+                      ) : (
+                        <Lock size={13} aria-hidden="true" />
+                      )}
+                      {node.reverseSecret.secretButtonLabel}
+                    </button>
+
+                    {secretRevealed && node.reverseSecret.secretButtonReveal && (
+                      <div className="secret-reveal-box" id={`secret-reveal-${node.id}`}>
+                        {node.reverseSecret.secretButtonReveal}
+                      </div>
+                    )}
                   </div>
                 )}
-              </div>
+              </>
+            ) : (
+              <p className="blank-verso-line">{blankVersoLine}</p>
             )}
           </div>
 
-          <div className="back-folio-footer">
+          <div className="back-folio-footer" style={{ position: 'relative', zIndex: 2 }}>
             <span>FOLIO REV · {node.id.toUpperCase()}</span>
             <button
               type="button"
@@ -457,6 +562,17 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Inline horizontal alternate-timeline Splinter track */}
+      {splinterOpen && splinterBranch && (
+        <SplinterTrack
+          branch={splinterBranch}
+          onClose={() => {
+            setSplinterOpen(false);
+            onUserInteraction(`closed splinter ${splinterBranch.code}`);
+          }}
+        />
+      )}
     </article>
   );
 };

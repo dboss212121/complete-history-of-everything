@@ -13,16 +13,10 @@ import {
   ShieldAlert,
   ChevronDown,
   ChevronUp,
+  KeyRound,
 } from 'lucide-react';
 import type { SymbolType } from '../types/timeline';
 import { CORE_SYMBOLS, getWatchlistLevel } from '../data/symbols';
-
-/**
- * Implements the "Slow-Burn Masquerade":
- * Stays quietly tucked in the bottom-right corner on initial Big Bang load so
- * the site feels eerily legitimate—then wakes smoothly once you scroll past
- * Era I, trip a warning, rotate a card, or click "Archivist Tools".
- */
 
 interface ArchivalDeckProps {
   awakened: boolean;
@@ -30,6 +24,8 @@ interface ArchivalDeckProps {
   watchlistScore: number;
   watchlistLogCount: number;
   onOpenWatchlistLog: () => void;
+  fullNotesAccess: boolean;
+  onToggleFullNotes: () => void;
   uvActive: boolean;
   onToggleUv: () => void;
   threadsActive: boolean;
@@ -57,6 +53,8 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
   watchlistScore,
   watchlistLogCount,
   onOpenWatchlistLog,
+  fullNotesAccess,
+  onToggleFullNotes,
   uvActive,
   onToggleUv,
   threadsActive,
@@ -87,7 +85,7 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
         type="button"
         className="archival-deck-tucked"
         onClick={onWake}
-        title="Open archival tools, UV blacklight, Red-String Web, and filters"
+        title="Open archival tools, 365nm UV lamp, Red-String Web, and filters"
       >
         <SlidersHorizontal size={14} aria-hidden="true" />
         Archivist Tools
@@ -108,9 +106,21 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
           >
             <ShieldAlert size={13} aria-hidden="true" />
             <span>
-              LVL {level.level}: {level.title} ({watchlistScore})
+              LVL {level.level} ({watchlistScore})
             </span>
             {watchlistLogCount > 0 && <span style={{ opacity: 0.7 }}>· Log</span>}
+          </button>
+
+          <button
+            type="button"
+            id="toggle-full-notes-btn"
+            className={`deck-btn ${fullNotesAccess ? 'is-active' : ''}`}
+            onClick={onToggleFullNotes}
+            aria-pressed={fullNotesAccess}
+            title="Toggle Pass 2 Full Notes Access (also unlocked by reinitializing at Level 4 wall)"
+          >
+            <KeyRound size={12} aria-hidden="true" />
+            {fullNotesAccess ? 'Full Notes' : 'Pass 1'}
           </button>
 
           <button
@@ -132,7 +142,7 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
             aria-pressed={threadsActive}
           >
             <Share2 size={13} aria-hidden="true" />
-            Red Strings
+            Threads
           </button>
 
           <button
@@ -143,7 +153,7 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
             aria-pressed={inspect3dMode}
           >
             <Box size={13} aria-hidden="true" />
-            3D Inspect
+            3D
           </button>
 
           <button
@@ -154,11 +164,11 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
             aria-pressed={consensusOnly}
             title="Attempt to hide all dubious alternative notes"
           >
-            Consensus Only
+            Consensus
           </button>
           {consensusOnly && (
             <span className="consensus-stubborn-badge">
-              {stubbornCount} anomalies refused suppression
+              {stubbornCount} refused
             </span>
           )}
         </div>
@@ -170,9 +180,9 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
             className={`deck-btn ${searchExpanded || searchQuery || symbolFilter !== 'all' ? 'is-active' : ''}`}
             onClick={() => setSearchExpanded((v) => !v)}
           >
-            <Search size={13} aria-hidden="true" />
+            <Search size={12} aria-hidden="true" />
             Filter
-            {searchExpanded ? <ChevronDown size={12} /> : <ChevronUp size={12} />}
+            {searchExpanded ? <ChevronDown size={11} /> : <ChevronUp size={11} />}
           </button>
 
           <button
@@ -181,8 +191,8 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
             className="deck-btn"
             onClick={onRandomRabbitHole}
           >
-            <Shuffle size={13} aria-hidden="true" />
-            Rabbit Hole
+            <Shuffle size={12} aria-hidden="true" />
+            Jump
           </button>
 
           <button
@@ -191,7 +201,7 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
             className="deck-btn"
             onClick={onOpenLegend}
           >
-            <BookOpen size={13} aria-hidden="true" />
+            <BookOpen size={12} aria-hidden="true" />
             Symbols
           </button>
 
@@ -201,7 +211,7 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
             className="deck-btn"
             onClick={onOpenWorkbench}
           >
-            <Plus size={13} aria-hidden="true" />
+            <Plus size={12} aria-hidden="true" />
             Workbench
           </button>
 
@@ -218,13 +228,17 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
         </div>
       </div>
 
+      <div className="deck-subtle-hint">
+        inspect era transitions, card backs &amp; splinter marks under 365nm
+      </div>
+
       {searchExpanded && (
         <div className="deck-search-row">
           <input
             id="archive-search-input"
             type="search"
             className="deck-search-input"
-            placeholder="Search events, theories, Atlantis, pigeons, Year 0…"
+            placeholder="Search events, Meltwater, pigeons, Year 0, HT188…"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             aria-label="Search timeline events and notes"

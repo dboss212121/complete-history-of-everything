@@ -99,6 +99,8 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Application status: DENIED. Reason: You clicked a spinning card in a public browser window and forgot to bring a polite owl. Try again in a dimmer hallway.',
       watchlistDelta: 3,
+      scpLog: 'SPECIMEN DL-908 — Unmarked wax seal bearing an extra inner facet found inside Ingolstadt drawer.',
+      theologyRef: 'DIV-REF: APOC-13 (purely symbolic numbering coincidence noted by clerk — strictly non-canonical)',
     },
     altFacts: [
       {
@@ -470,6 +472,7 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Tesla famously cared for a white pigeon he claimed visited his window daily to receive secret attention. Yes—even Tesla’s life circles cleanly back into the Avian Telemetry thread.',
       watchlistDelta: 2,
+      scpLog: 'OBJ-1908-T — Copper-wound resonance coil recorded ambient drift without connected load during 1943 inventory.',
     },
     altFacts: [
       {
@@ -487,7 +490,7 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
         label: 'Cross-Era Thread',
         title: 'Tesla’s Suspiciously Intelligent White Pigeon',
         body: 'Tesla spent his final years feeding and confiding in one remarkably attentive white pigeon on the 33rd floor of the Hotel New Yorker. Notice the floor number. Notice the bird.',
-        linkedNodeIds: ['birds-arent-real-transition'],
+        linkedNodeIds: ['cold-war-ornithology-surveys'],
         threadLabel: 'Avian Telemetry',
       },
       {
@@ -558,6 +561,8 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Wardenclyffe lacked power in June 1908—yet newspapers still loved blaming Tesla for practically every unexplained bang until 1945.',
       watchlistDelta: 1,
+      scpLog: 'SPECIMEN NR-47 — Upright pine core sample contains micro-crystalline silica droplets of unknown symmetry.',
+      theologyRef: 'DIV-REF: APOC-08 (stratospheric brass-like acoustic wave briefly compared in margin — unconfirmed)',
     },
     altFacts: [
       {
@@ -656,27 +661,37 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
     ],
   },
   {
-    id: 'finland-doesnt-exist',
+    id: 'baltic-maritime-borders-1917',
     era: 'enlightenment',
     displayDate: 'Dec 6, 1917',
-    title: '"Finland" Declares Independence',
+    title: 'Baltic Sovereignty & Maritime Border Redrawing',
     officialSummary:
-      'Finland declares sovereignty from Russia following the 1917 revolution, becoming a high-literacy Nordic republic globally celebrated for saunas, metal bands, and mobile phones.',
-    locationOrDomain: 'Eastern Baltic (Allegedly)',
-    uvMarginNote: 'Population is 0.07% of humanity—exact margin of error on every world census.',
+      'Following the collapse of the Russian Empire, parliamentary delegates in Helsinki proclaim territorial independence, initiating formal diplomatic delimitation of eastern Baltic sea lanes and trade corridors.',
+    locationOrDomain: 'Eastern Baltic Sea',
+    uvMarginNote: 'Wait: census fraction 0.07%. Check reverse side regarding "Finnish" landmass rumors.',
     reverseSecret: {
       stamp: 'MARITIME FISHING TREATY',
-      heading: 'Japanese–Russian Cod Allocation Zone (Formerly "Suomi")',
-      body: 'According to Reddit’s cleanest deadpan satire theory, the Baltic map hole labeled "Finland" is actually open ocean used by Japan and Russia for discreet fish processing, shipped inland via the Trans-Siberian Railway disguised as Nokia boxes. [REDACTED:People who claim they live in Helsinki are actually stationed in charming eastern Sweden.]',
+      heading: 'Japanese–Russian Cod Allocation Rumor (Formerly "Suomi")',
+      body: 'A deadpan counter-cartography file claims no land mass exists east of Sweden—only open Baltic waters leased quietly for fish processing shipped along the Trans-Siberian Railway inside Nokia-labeled crates. [REDACTED:People insisting they live in Helsinki are allegedly stationed in charming eastern Sweden.]',
       secretButtonLabel: 'Verify Helsinki Ferry Schedule',
       secretButtonReveal:
         'Census sanity check: 5.5 million people divided by 8 billion equals 0.068%. Statistical rounding literally eats whole nations smaller than 0.1%. Sleep well.',
       watchlistDelta: 1,
+      scpLog: 'INSTANCE F-812 — Maritime boundary buoy reported returning identical coordinates on two sides of the Gulf simultaneously.',
     },
     altFacts: [
       {
+        id: 'fin-border-calm',
+        symbol: 'footnote',
+        pass1Visible: true,
+        label: 'Academic Footnote',
+        title: 'Formalized by the Treaty of Tartu (1920)',
+        body: 'Delimiting northern Arctic harbors and Baltic islands required three years of tense cartographic arbitration between newly independent ministries and Soviet delegates.',
+      },
+      {
         id: 'fin-ocean',
         symbol: 'footnote',
+        requiresFullNotes: true,
         label: 'Academic Footnote',
         title: 'Zero Landmass — Pure Secret Fishing Lagoon',
         body: 'Ever actually met someone from Finland who wasn’t suspiciously polite, fluent in English, and weirdly good at rally driving? That’s because "Finland" is an empty expanse of Baltic water jointly maintained by Tokyo and Moscow for off-ledger seafood shipping.',
@@ -685,6 +700,7 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
       {
         id: 'fin-nokia',
         symbol: 'outside-knowledge',
+        requiresFullNotes: true,
         label: 'Outside Knowledge',
         title: 'Nokia Exists Solely to Label Cargo Crates',
         body: 'Japan happens to be the world’s largest consumer of salmon—and suspiciously the largest importer of unbreakable brick-shaped "Nokia" handsets shipped straight along the Trans-Siberian Railway. Connect the tuna.',

@@ -2,20 +2,23 @@ import React, { useEffect, useRef } from 'react';
 import { SunMedium } from 'lucide-react';
 
 /**
- * Zero-re-render pointer tracker for the UV Blacklight flashlight.
- * Uses `requestAnimationFrame` + IntersectionObserver so glowing invisible-ink
- * notes stay silky fast across 118+ cards and readable on both light and dark eras.
+ * Zero-re-render pointer tracker for the 365nm UV Blacklight flashlight.
+ * Observes ALL `.uv-reveal-target` layers (front margin ink, back scattered
+ * crypto-hieroglyphics, UV-only era divider stamps, and Splinter triggers).
+ * Handles mirrored X calculation inside 3D-rotated back faces cleanly.
  */
 
 interface UvBlacklightOverlayProps {
   active: boolean;
   floodMode: boolean;
+  refreshKey: string;
   onToggleFlood: () => void;
 }
 
 export const UvBlacklightOverlay: React.FC<UvBlacklightOverlayProps> = ({
   active,
   floodMode,
+  refreshKey,
   onToggleFlood,
 }) => {
   const vignetteRef = useRef<HTMLDivElement | null>(null);
@@ -23,23 +26,23 @@ export const UvBlacklightOverlay: React.FC<UvBlacklightOverlayProps> = ({
   useEffect(() => {
     if (!active) return;
 
-    const visibleNotes = new Set<HTMLElement>();
+    const visibleTargets = new Set<HTMLElement>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           const el = entry.target as HTMLElement;
           if (entry.isIntersecting) {
-            visibleNotes.add(el);
+            visibleTargets.add(el);
           } else {
-            visibleNotes.delete(el);
+            visibleTargets.delete(el);
           }
         }
       },
-      { rootMargin: '120px 0px' }
+      { rootMargin: '160px 0px' }
     );
 
-    const allNotes = Array.from(document.querySelectorAll<HTMLElement>('.uv-ink-note'));
-    allNotes.forEach((n) => observer.observe(n));
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('.uv-reveal-target'));
+    targets.forEach((n) => observer.observe(n));
 
     let pointerX = window.innerWidth * 0.5;
     let pointerY = window.innerHeight * 0.42;
@@ -51,10 +54,13 @@ export const UvBlacklightOverlay: React.FC<UvBlacklightOverlayProps> = ({
         vignetteRef.current.style.setProperty('--uv-x', `${pointerX}px`);
         vignetteRef.current.style.setProperty('--uv-y', `${pointerY}px`);
       }
-      visibleNotes.forEach((el) => {
+      visibleTargets.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        el.style.setProperty('--card-uv-x', `${pointerX - rect.left}px`);
-        el.style.setProperty('--card-uv-y', `${pointerY - rect.top}px`);
+        const isMirrored = el.getAttribute('data-uv-mirrored') === 'true';
+        const localX = isMirrored ? rect.right - pointerX : pointerX - rect.left;
+        const localY = pointerY - rect.top;
+        el.style.setProperty('--card-uv-x', `${localX}px`);
+        el.style.setProperty('--card-uv-y', `${localY}px`);
       });
     };
 
@@ -79,7 +85,7 @@ export const UvBlacklightOverlay: React.FC<UvBlacklightOverlayProps> = ({
       window.removeEventListener('scroll', onScroll);
       observer.disconnect();
     };
-  }, [active]);
+  }, [active, refreshKey]);
 
   if (!active) return null;
 
@@ -94,8 +100,8 @@ export const UvBlacklightOverlay: React.FC<UvBlacklightOverlayProps> = ({
       >
         <SunMedium size={14} aria-hidden="true" />
         {floodMode
-          ? 'UV Room Flood ON — Click for Spotlight Beam'
-          : 'UV Active — Move Cursor or Click to Illuminate All Ink'}
+          ? '365nm Flood ON — Click for Spotlight Beam'
+          : '365nm UV Active — Sweep Seam/Back or Click to Flood'}
       </button>
     </>
   );

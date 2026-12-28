@@ -97,6 +97,8 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Unverified rumor manifest lists: 200 prefabricated wall panels, absurd quantities of mercury vortex shielding, zero polar bear repellents (there are no polar bears in Antarctica), and three brass compasses labeled "NO NORTH."',
       watchlistDelta: 3,
+      scpLog: 'FIRST ENCOUNTER // SPECIMEN HT188-05 — Task Force 68 logged unidentifiable magnetic void beneath 70° S ice.',
+      theologyRef: 'THEO-INF/ABYSS-09 (sub-glacial cavern acoustic note cross-tagged informally — speculative only)',
     },
     altFacts: [
       {
@@ -121,7 +123,7 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
         label: 'Suppressed Reading',
         title: 'Operation Highjump (4,700 Troops for "Mapping"?)',
         body: 'You rarely send an aircraft carrier, submarine, and thirteen naval vessels purely to take snow photos. [REDACTED:Official logs blamed extreme pack ice for retreating six months early—prompting zero follow-up trips until the 1959 Antarctic Treaty quietly locked the whole continent off-limits.]',
-        linkedNodeIds: ['atlantis', 'hollow-earth-symmes', '2042-antarctic-thaw-receipts'],
+        linkedNodeIds: ['meltwater-pulse-1b', 'hollow-earth-symmes', '2042-antarctic-thaw-receipts'],
         threadLabel: 'Frozen Vaults',
       },
       {
@@ -167,7 +169,7 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
         label: 'Academic Footnote',
         title: 'Bat Bombs & Pigeon-Guided Nosecones',
         body: 'Real declassified Allied experiments included Project Pigeon—strapping tiny trained pigeons inside missile nosecones pecking at target silhouettes on glass screens. The birds performed astonishingly well. Engineers canceled it purely out of embarrassment.',
-        linkedNodeIds: ['birds-arent-real-transition'],
+        linkedNodeIds: ['cold-war-ornithology-surveys'],
         threadLabel: 'Avian Telemetry',
       },
       {
@@ -211,6 +213,7 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Draft v1: "Tell reporters it’s a swamp kite." Editor: "There is no swamp in New Mexico." Draft v2: "Okay, weather balloon."',
       watchlistDelta: 2,
+      scpLog: 'ITEM RW-1947-M — Thin foil scrap regained planar flatness cleanly after triple crease.',
     },
     altFacts: [
       {
@@ -305,14 +308,14 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
     ],
   },
   {
-    id: 'birds-arent-real-transition',
+    id: 'cold-war-ornithology-surveys',
     era: 'modern-dossier',
     displayDate: '1959 → 1986 CE',
-    title: 'The Great Avian Hardware Transition',
+    title: 'Urban Ornithological Telemetry & Avian Migration Surveys',
     officialSummary:
-      'Standard ornithology reports steady global bird populations adapting remarkably well to telephone wires, urban eaves, and parking-lot french fry ecosystems.',
-    locationOrDomain: 'Global Power Lines',
-    uvMarginNote: 'Why do they perch directly on high-voltage cables? Inductive charging. Obviously.',
+      'Expanding suburban power grids prompt federal wildlife agencies to launch systematic avian banding and radar migration tracking programs across North America and Europe.',
+    locationOrDomain: 'Continental Flyways',
+    uvMarginNote: 'Why do they perch directly on high-voltage cables? Inductive charging. Check back.',
     reverseSecret: {
       stamp: 'ORNITHOLOGY FIRMWARE BRIEF',
       heading: 'Power-Line Docking & Legacy Replacement Notice',
@@ -321,11 +324,21 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Next mandatory global migration patch (`v20.31-avian-rc2`) rolls out Spring 2031. Do NOT wave toast crumbs at geese during reboot windows.',
       watchlistDelta: 2,
+      scpLog: 'SUBJECT AV-61 — Banded rooftop pigeon logged emitting pulsed 2.4 GHz burst near municipal substation.',
     },
     altFacts: [
       {
+        id: 'brd-banding-calm',
+        symbol: 'footnote',
+        pass1Visible: true,
+        label: 'Academic Footnote',
+        title: 'Nexrad Weather Radar Regularly Picks Up Flocks',
+        body: 'Meteorologists routinely filter dense ring-shaped dawn radar blooms caused by millions of songbirds rising simultaneously during spring and autumn migrations.',
+      },
+      {
         id: 'brd-charge',
         symbol: 'watchlist',
+        requiresFullNotes: true,
         label: 'Watchlist Hazard',
         title: 'They Literally Sit on Power Lines All Day',
         body: 'Biologists say "safe vantage point." Electrical engineers stare quietly at inductive charging coils. Ever notice you never see a baby pigeon? Think calmly about that for nine seconds.',
@@ -436,6 +449,12 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
     officialSummary:
       'Ohio State’s Big Ear radio telescope logs a blindingly strong narrowband spike right on the 1420 MHz hydrogen line—prompting astronomer Jerry Ehman to circle `6EQUJ5` and scribble "Wow!" in red ink.',
     locationOrDomain: 'Sagittarius Direction',
+    reverseSecret: {
+      stamp: '1420 MHZ LOG',
+      heading: 'Unrepeated Narrowband Carrier (6EQUJ5)',
+      body: 'Signal intensity climbed 30× above background noise for 72 seconds and cut cleanly off. Zero terrestrial craft accounted for the exact azimuth.',
+      theologyRef: 'THEO-CEL/VOX-14 (strictly speculative comparison to unattributed celestial-signal motifs)',
+    },
     altFacts: [
       {
         id: 'wow-never',
@@ -667,6 +686,7 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Check mentally: "Berenst__n Bears." Whatever vowel appeared instantly is your native branch. No refunds or transfers back.',
       watchlistDelta: 2,
+      scpLog: 'INSTANCE YK-2012 — Dual-branch checksum variance persisted past cold restart.',
     },
     altFacts: [
       {

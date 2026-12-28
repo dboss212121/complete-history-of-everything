@@ -11,6 +11,7 @@
 interface ConsoleCallbacks {
   onUnlockAllTools: () => void;
   onRevealPreBigBang: () => void;
+  onGrantFullNotes: () => void;
   getStatus: () => {
     nodeCount: number;
     altFactCount: number;
@@ -47,9 +48,10 @@ export function initConsoleEasterEggs(callbacks: ConsoleCallbacks): () => void {
       '  • __ARCHIVIST__.help()\n' +
       '  • __ARCHIVIST__.status()\n' +
       '  • __ARCHIVIST__.unlockAllTools()\n' +
+      '  • __ARCHIVIST__.grantFullNotes()\n' +
       '  • __ARCHIVIST__.revealPreBigBang()\n' +
       '  • __ARCHIVIST__.verifyBirds()\n\n' +
-      'P.S. Look closely at `src/data/eras/04-glitch-medieval.ts` and `docs/ANNEX_9Q.md` in the repo.',
+      'P.S. Look closely at `src/data/splinters.ts` and `docs/ANNEX_9Q.md` in the repo.',
     bodyStyle
   );
 
@@ -59,9 +61,10 @@ export function initConsoleEasterEggs(callbacks: ConsoleCallbacks): () => void {
         'ARCHIVIST CONSOLE INDEX (UNOFFICIAL)',
         '  status()           — Current archive telemetry & drawer assignment',
         '  unlockAllTools()   — Bypass the slow-burn masquerade immediately',
+        '  grantFullNotes()   — Jump directly to Pass 2 (Full Notes Access)',
         '  revealPreBigBang() — Force-open the elastic T < 0 chamber stub',
         '  verifyBirds()      — Runs diagnostic ping on local rooftop pigeons',
-        'Tip: Try flipping the Gunpowder (850 CE) plate inside the UI.',
+        'Tip: Sweep 365nm UV over era seams, blank backs, and splinter marks.',
       ].join('\n');
     },
     status() {
@@ -75,6 +78,10 @@ export function initConsoleEasterEggs(callbacks: ConsoleCallbacks): () => void {
     unlockAllTools() {
       callbacks.onUnlockAllTools();
       return 'Archival Deck forced open. Gary heard the drawer scrape.';
+    },
+    grantFullNotes() {
+      callbacks.onGrantFullNotes();
+      return 'Pass 2 elevated: Full Notes Access enabled. Omega-9 remains sealed.';
     },
     revealPreBigBang() {
       callbacks.onRevealPreBigBang();

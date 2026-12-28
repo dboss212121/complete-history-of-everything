@@ -1,11 +1,13 @@
 import { ALL_TIMELINE_NODES, buildConspiracyThreads } from '../src/data/eras/index';
 import { ERAS } from '../src/data/eras/meta';
+import { ALL_SPLINTER_BRANCHES } from '../src/data/splinters';
 
 /**
  * ╔══════════════════════════════════════════════════════════════════════════╗
  * ║  ARCHIVE VALIDATOR: scripts/validate-data.ts                             ║
  * ║  Run via `npm run validate` after adding new theories with friends.      ║
- * ║  Checks node IDs, hotspot quotas, thread links, and hidden-layer density.║
+ * ║  Checks node IDs, hotspot quotas, thread links, splinters, SCP logs,     ║
+ * ║  theoretical theology citations, and hidden-layer density.               ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
 
@@ -20,6 +22,8 @@ let reverseSecrets = 0;
 let uvNotes = 0;
 let mysteryGlyphs = 0;
 let stubbornAnomalies = 0;
+let scpLogs = 0;
+let theologyRefs = 0;
 
 for (const node of ALL_TIMELINE_NODES) {
   if (nodeIds.has(node.id)) {
@@ -28,7 +32,11 @@ for (const node of ALL_TIMELINE_NODES) {
   nodeIds.add(node.id);
   eraCounts.set(node.era, (eraCounts.get(node.era) ?? 0) + 1);
 
-  if (node.reverseSecret) reverseSecrets += 1;
+  if (node.reverseSecret) {
+    reverseSecrets += 1;
+    if (node.reverseSecret.scpLog) scpLogs += 1;
+    if (node.reverseSecret.theologyRef) theologyRefs += 1;
+  }
   if (node.uvMarginNote) uvNotes += 1;
 
   if (node.altFacts.length < 3) {
@@ -43,6 +51,8 @@ for (const node of ALL_TIMELINE_NODES) {
     factIds.add(fact.id);
     if (fact.symbol === 'mystery-glyph') mysteryGlyphs += 1;
     if (fact.isStubbornAnomaly) stubbornAnomalies += 1;
+    if (fact.scpLog) scpLogs += 1;
+    if (fact.theologyRef) theologyRefs += 1;
   }
 }
 
@@ -56,7 +66,7 @@ for (const era of ERAS) {
 // Verify all 5 mega-hotspots have >= 10 altFacts
 const requiredHotspots = [
   'dinosaurs',
-  'atlantis',
+  'meltwater-pulse-1b',
   'ancient-egypt-pyramids',
   'bavarian-illuminati',
   'wwii-occult-tech',
@@ -82,6 +92,25 @@ for (const node of ALL_TIMELINE_NODES) {
   }
 }
 
+// Verify Splinter branches
+if (ALL_SPLINTER_BRANCHES.length < 7) {
+  errors.push(`Splinter branches ${ALL_SPLINTER_BRANCHES.length} is below target 7.`);
+}
+for (const branch of ALL_SPLINTER_BRANCHES) {
+  if (!nodeIds.has(branch.anchorNodeId)) {
+    errors.push(`Splinter "${branch.code}" anchors to missing node "${branch.anchorNodeId}".`);
+  }
+  if (branch.cards.length < 5) {
+    errors.push(`Splinter "${branch.code}" has only ${branch.cards.length} cards (minimum 5).`);
+  }
+  const textlessCount = branch.cards.filter(
+    (c) => c.kind === 'pure-symbol' || c.kind === 'artifact-image'
+  ).length;
+  if (textlessCount < 2) {
+    errors.push(`Splinter "${branch.code}" has only ${textlessCount} textless symbol/image cards (minimum 2).`);
+  }
+}
+
 const threads = buildConspiracyThreads(ALL_TIMELINE_NODES);
 
 // Density checks
@@ -100,8 +129,14 @@ if (mysteryGlyphs < 20) {
 if (stubbornAnomalies < 4) {
   errors.push(`Stubborn anomalies ${stubbornAnomalies} is below target 4.`);
 }
+if (scpLogs < 18) {
+  errors.push(`Standalone SCP logs ${scpLogs} is below target 18.`);
+}
+if (theologyRefs < 12) {
+  errors.push(`Theoretical theology refs ${theologyRefs} is below target 12.`);
+}
 
-console.log('=== DCC ARCHIVE INTEGRITY REPORT ===');
+console.log('=== DCC ARCHIVE INTEGRITY REPORT (v2) ===');
 console.log(`Total Timeline Nodes : ${ALL_TIMELINE_NODES.length}`);
 console.log(`Total AltFacts       : ${totalFacts}`);
 console.log(`Conspiracy Threads   : ${threads.length}`);
@@ -109,6 +144,9 @@ console.log(`Reverse-Side Secrets : ${reverseSecrets}`);
 console.log(`UV Invisible Notes   : ${uvNotes}`);
 console.log(`Mystery-Glyph Notes  : ${mysteryGlyphs}`);
 console.log(`Stubborn Anomalies   : ${stubbornAnomalies}`);
+console.log(`Standalone SCP Logs  : ${scpLogs}`);
+console.log(`Theoretical DIV-REFs : ${theologyRefs}`);
+console.log(`Splinter Branches    : ${ALL_SPLINTER_BRANCHES.length}`);
 console.log('--- Per Era ---');
 for (const era of ERAS) {
   console.log(`  ${era.roman.padEnd(3)} ${era.shortTitle.padEnd(18)} ${eraCounts.get(era.id) ?? 0} nodes`);
@@ -121,5 +159,5 @@ if (errors.length > 0) {
   }
   process.exit(1);
 } else {
-  console.log('\n✓ Archive passed all integrity checks. Proceed without alerting Gary.');
+  console.log('\n✓ Archive passed all v2 integrity checks. Proceed without alerting Gary.');
 }

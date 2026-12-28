@@ -11,7 +11,7 @@ interface EraScrubberRailProps {
 
 const HOTSPOT_BEACONS: Array<{ id: string; label: string }> = [
   { id: 'dinosaurs', label: 'Dinos' },
-  { id: 'atlantis', label: 'Atlantis' },
+  { id: 'meltwater-pulse-1b', label: '9,600 BCE' },
   { id: 'ancient-egypt-pyramids', label: 'Giza' },
   { id: 'bc-ad-glitch', label: '0? ERR' },
   { id: 'gunpowder-outside-knowledge', label: 'Powder' },

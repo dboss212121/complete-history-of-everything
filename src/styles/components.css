@@ -945,7 +945,7 @@
 .uv-touch-banner {
   position: fixed;
   left: 50%;
-  bottom: 6.2rem;
+  bottom: 6.8rem;
   transform: translateX(-50%);
   z-index: calc(var(--z-uv) + 1);
   display: inline-flex;
@@ -1645,5 +1645,636 @@
   .deck-btn {
     padding: 0.34rem 0.5rem;
     font-size: 0.62rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * v2 OVERHAUL STYLES
+ * - Seamless Era Seams + UV-only Rubber-Stamped Transitions
+ * - UV-only Scattered Crypto-Hieroglyphics on Card Backs
+ * - Standalone SCP & Strictly Theoretical DIV-REF Classification Lines
+ * - Subtle Blank Cardstock Verso Styling
+ * - Horizontal Splinter Alternate Timelines & Pure Symbol/Artifact Cards
+ * - Cold Clinical Watcher Scratchpad & Minimized Pulsing Dot
+ * - Tiered ACCESS DENIED (Level 4 & Flippable Omega-9) Plates
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Seamless Era Transition + UV-Only Rubber Stamp ─────────────────────── */
+.era-seam {
+  position: relative;
+  min-height: 1.5rem;
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+.uv-era-stamp {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.72rem 1.25rem;
+  max-width: 580px;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  transform: rotate(-1.8deg);
+  opacity: 0;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 260ms ease;
+}
+
+.archive-shell.is-uv-active .uv-era-stamp {
+  opacity: 1;
+  color: var(--uv-lime);
+  border-color: var(--uv-cyan);
+  background: rgba(7, 20, 22, 0.88);
+  text-shadow: 0 0 8px rgba(183, 255, 100, 0.6);
+  box-shadow: 0 0 18px rgba(84, 246, 220, 0.2) inset;
+  -webkit-mask-image: radial-gradient(
+    circle 250px at var(--card-uv-x, 50%) var(--card-uv-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 250px at var(--card-uv-x, 50%) var(--card-uv-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 55%,
+    transparent 100%
+  );
+}
+
+.archive-shell.is-uv-active.is-uv-flood .uv-era-stamp {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.uv-stamp-code {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.uv-stamp-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.uv-stamp-epigraph {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  opacity: 0.92;
+}
+
+/* ─── Subtle Blank Cardstock Verso ────────────────────────────────────────── */
+.back-stamp.is-plain {
+  border-color: rgba(180, 175, 165, 0.35);
+  color: inherit;
+  opacity: 0.58;
+  transform: none;
+}
+
+.blank-verso-line {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  opacity: 0.65;
+  margin: 1.1rem 0 1.4rem;
+}
+
+/* ─── UV-Only Scattered Crypto-Hieroglyphics on Card Backs ───────────────── */
+.uv-back-sigils {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  color: transparent;
+  overflow: hidden;
+  transition: opacity 240ms ease;
+}
+
+.archive-shell.is-uv-active .uv-back-sigils {
+  opacity: 0.92;
+  color: var(--uv-lime);
+  filter: drop-shadow(0 0 6px rgba(84, 246, 220, 0.55));
+  -webkit-mask-image: radial-gradient(
+    circle 210px at var(--card-uv-x, 50%) var(--card-uv-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 50%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 210px at var(--card-uv-x, 50%) var(--card-uv-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.9) 50%,
+    transparent 100%
+  );
+}
+
+.archive-shell.is-uv-active.is-uv-flood .uv-back-sigils {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.uv-sigil-slot {
+  position: absolute;
+  width: 132px;
+  height: 132px;
+  opacity: 0.82;
+}
+
+.uv-sigil-slot.slot-a {
+  top: 10px;
+  right: 18px;
+}
+
+.uv-sigil-slot.slot-b {
+  bottom: 24px;
+  left: 16px;
+  width: 112px;
+  height: 112px;
+}
+
+.crypto-sigil-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ─── SCP Specimen & Theoretical DIV-REF Classification Lines ────────────── */
+.scp-stamp-line,
+.theo-ref-line {
+  margin-top: 0.55rem;
+  padding: 0.36rem 0.62rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  line-height: 1.45;
+  border-radius: 2px;
+}
+
+.scp-stamp-line {
+  border-left: 2px solid #b84624;
+  background: rgba(184, 70, 36, 0.14);
+  letter-spacing: 0.03em;
+}
+
+.theo-ref-line {
+  border-left: 2px dashed #c7a967;
+  background: rgba(199, 169, 103, 0.11);
+  font-style: italic;
+}
+
+/* ─── UV-Only Splinter Trigger & Horizontal Alternate Timeline ────────────── */
+.uv-splinter-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.54rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  border-radius: 3px;
+  border: 1px dashed transparent;
+  background: transparent;
+  color: transparent;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 220ms ease, background-color 160ms ease;
+}
+
+.archive-shell.is-uv-active .uv-splinter-trigger,
+.uv-splinter-trigger.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  color: var(--uv-lime);
+  border-color: var(--uv-cyan);
+  background: rgba(7, 22, 24, 0.92);
+  text-shadow: 0 0 6px rgba(183, 255, 100, 0.6);
+}
+
+.uv-splinter-trigger:hover {
+  background: rgba(84, 246, 220, 0.2);
+}
+
+.splinter-track {
+  margin-top: 0.95rem;
+  padding: 1rem 1.15rem 1.15rem;
+  background: #0b0f13;
+  color: #dfe9e8;
+  border: 1px solid rgba(84, 246, 220, 0.42);
+  border-left: 3px solid var(--uv-cyan);
+  border-radius: 5px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+
+.splinter-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.splinter-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.splinter-code-pill {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.1em;
+  color: var(--uv-lime);
+}
+
+.splinter-hint {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #7ea6a3;
+}
+
+.splinter-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.splinter-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  color: #dce9e7;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  cursor: pointer;
+}
+
+.splinter-ctrl-btn:hover {
+  border-color: var(--uv-cyan);
+  color: var(--uv-lime);
+}
+
+.splinter-rail {
+  display: flex;
+  gap: 0.9rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.5rem;
+}
+
+.splinter-card {
+  flex: 0 0 285px;
+  min-height: 225px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 0.95rem;
+  background: #12181f;
+  border: 1px solid rgba(215, 178, 109, 0.24);
+  border-radius: 4px;
+}
+
+.splinter-card.kind-corrupted {
+  border-color: rgba(224, 106, 82, 0.48);
+  background: #1a1414;
+}
+
+.splinter-card.kind-pure-symbol {
+  border-color: rgba(84, 246, 220, 0.35);
+  background: #0a1014;
+  color: var(--uv-lime);
+}
+
+.splinter-card.kind-artifact-image {
+  padding: 0.6rem;
+  background: #090c0f;
+}
+
+.splinter-card-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.12em;
+  color: #8ba6a4;
+  margin-bottom: 0.55rem;
+}
+
+.splinter-text-stage h5 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #f0dfbd;
+}
+
+.splinter-text-stage p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #c5d2d0;
+}
+
+.splinter-glyph-inline {
+  margin-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
+  color: #e09f70;
+}
+
+.splinter-symbol-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.splinter-symbol-stage .crypto-sigil-svg {
+  width: 150px;
+  height: 150px;
+}
+
+.splinter-glyph-bar {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.25em;
+  color: var(--uv-cyan);
+}
+
+.splinter-image-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.splinter-artifact-img {
+  width: 100%;
+  height: 195px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ─── Subtle Deck Hint ───────────────────────────────────────────────────── */
+.deck-subtle-hint {
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: rgba(183, 255, 100, 0.62);
+  text-align: center;
+  line-height: 1;
+}
+
+/* ─── Cold Clinical Watcher Scratchpad ───────────────────────────────────── */
+.watcher-pane {
+  position: fixed;
+  right: 6.4rem;
+  bottom: 5.5rem;
+  z-index: 48;
+  width: 248px;
+  padding: 0.55rem 0.68rem;
+  background: rgba(10, 12, 11, 0.9);
+  border: 1px solid rgba(180, 190, 175, 0.28);
+  border-radius: 3px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  color: #b7c2b3;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.42;
+  animation: fade-slide 280ms var(--ease-archival);
+}
+
+.watcher-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.watcher-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c95842;
+}
+
+.watcher-spacer {
+  flex: 1;
+}
+
+.watcher-close {
+  background: none;
+  border: none;
+  color: #889486;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0 0.2rem;
+}
+
+.watcher-close:hover {
+  color: #fff;
+}
+
+.watcher-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.watcher-line {
+  display: flex;
+  gap: 0.45rem;
+  opacity: 0.9;
+}
+
+.watcher-line:nth-child(n+4) {
+  opacity: 0.56;
+}
+
+.watcher-ts {
+  color: #7c8b79;
+  flex-shrink: 0;
+}
+
+.watcher-msg {
+  word-break: break-word;
+}
+
+.watcher-minimized-dot {
+  position: fixed;
+  right: 6.4rem;
+  bottom: 5.5rem;
+  z-index: 48;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #c95842;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(201, 88, 66, 0.65);
+}
+
+/* ─── Tiered ACCESS DENIED Walls (Level 4 & Flippable Omega-9) ───────────── */
+.access-denied-wrap {
+  max-width: var(--spine-max-width);
+  margin: 1rem auto 0;
+  padding: 2rem 2rem 1rem;
+  padding-right: calc(2rem + var(--rail-safe-right));
+}
+
+.access-denied-plate {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 2.2rem 1.8rem;
+  background: #141111;
+  color: #ece3da;
+  border: 1.5px solid #9f352b;
+  border-radius: 5px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
+.access-denied-plate.tier-omega-9 {
+  background: #0c0d10;
+  border-color: #c24b3c;
+}
+
+.ad-hazard-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #a83226,
+    #a83226 12px,
+    #1c1414 12px,
+    #1c1414 24px
+  );
+}
+
+.ad-hazard-strip.omega {
+  background: repeating-linear-gradient(
+    -45deg,
+    #d7b26d,
+    #d7b26d 12px,
+    #121212 12px,
+    #121212 24px
+  );
+}
+
+.ad-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ad-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  color: #e56a5a;
+  margin-bottom: 0.65rem;
+}
+
+.ad-code.omega {
+  color: #e8c373;
+}
+
+.access-denied-plate h3 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  color: #f6efe6;
+}
+
+.access-denied-plate p {
+  margin: 0 0 1.35rem;
+  max-width: 64ch;
+  color: #c7bdb3;
+  line-height: 1.6;
+}
+
+.ad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.ad-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.4rem;
+  background: #d7b26d;
+  color: #141210;
+  border: 1px solid #e7c98d;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.ad-primary-btn:hover {
+  background: #e5c37f;
+  transform: translateY(-1px);
+}
+
+.ad-footnote {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: #8c8279;
+}
+
+.access-denied-back {
+  background: #0b1113;
+  color: #dbe8e4;
+  border-color: #4de0c5;
+}
+
+@media (max-width: 960px) {
+  .watcher-pane,
+  .watcher-minimized-dot {
+    right: 1rem;
+    bottom: 6.4rem;
+  }
+
+  .access-denied-wrap {
+    padding-right: 1.5rem;
+    padding-left: 1.5rem;
   }
 }

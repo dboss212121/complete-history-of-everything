@@ -29,6 +29,8 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Log fragment recovered from cosmic background static: "REBOOT REASON: carbon bonding too enthusiastic; birds missed deadline; try again with slightly weaker gravity."',
       watchlistDelta: 2,
+      scpLog: 'ENTITY Q-114 — Pre-metric harmonic tone logged 0.002s prior to thermal expansion; no containment medium applicable.',
+      theologyRef: 'THEO-INF/GEN-00 (light-onset acoustic correspondence — unverified, theoretical only)',
     },
     altFacts: [
       {
@@ -179,7 +181,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
         label: 'Cross-Era Thread',
         title: 'First Recorded Avian Interference',
         body: 'When Arno Penzias and Robert Wilson cleaned white dielectric material from their Holmdel antenna, they assumed birds were disrupting their cosmic signal. Nobody paused to ask why birds had nested directly inside a microwave receiver calibrated to listen to Creation.',
-        linkedNodeIds: ['birds-arent-real-transition'],
+        linkedNodeIds: ['cold-war-ornithology-surveys'],
         threadLabel: 'Avian Telemetry',
       },
       {
@@ -243,6 +245,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
       secretButtonReveal:
         'A carbon atom forms exactly four covalent bonds—the same number of legs on a standard conference table. This connection has been escalated to the Department of Unhelpful Metaphors.',
       watchlistDelta: 1,
+      scpLog: 'SPECIMEN CA-012-R — Synthetic C-12 crystal sample exhibited non-random 7.654 MeV echo; archived under inert argon.',
     },
     altFacts: [
       {
@@ -274,7 +277,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
         label: 'Cross-Era Thread',
         title: 'From Stellar Ash to Limestone & Black Powder',
         body: 'Carbon-12 forged in dying giants eventually becomes graphite, limestone additives, charcoal in gunpowder, and the carbon-fiber chassis of modern city "wildlife." Follow the atom, not the press release.',
-        linkedNodeIds: ['ancient-egypt-pyramids', 'gunpowder-outside-knowledge', 'birds-arent-real-transition'],
+        linkedNodeIds: ['ancient-egypt-pyramids', 'gunpowder-outside-knowledge', 'cold-war-ornithology-surveys'],
         threadLabel: 'The Carbon Conspiracy',
       },
     ],
@@ -308,7 +311,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
         label: 'Cross-Era Thread',
         title: 'Unlisted Isotopes in the Periodic Table?',
         body: 'Legend says an alloy called Orichalcum shimmered with a reddish glow unknown to standard metallurgy. Suppressed spectroscopy notes hint at a [REDACTED:trace superheavy residue deposited exclusively around one inconveniently sunken Atlantic island].',
-        linkedNodeIds: ['atlantis'],
+        linkedNodeIds: ['meltwater-pulse-1b'],
         threadLabel: 'Exotic Metallurgy',
       },
     ],
@@ -398,6 +401,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Claim #THEIA-01 denied: neither proto-planet possessed valid turn signals.',
       watchlistDelta: 1,
+      theologyRef: 'THEO-INF/SHEOL-04 (deep-mantle thermal province informally cross-indexed — geophysics declined comment)',
     },
     altFacts: [
       {
@@ -560,6 +564,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Mirror-image biology is chemically possible and would taste completely unrecognizable. Anyone selling "organic gluten-free right-handed kale" should be escorted off the property.',
       watchlistDelta: 1,
+      scpLog: 'SPECIMEN PR-07 — Isolated enantiomer vial spontaneously aligned left-handed during blind calibration.',
     },
     altFacts: [
       {

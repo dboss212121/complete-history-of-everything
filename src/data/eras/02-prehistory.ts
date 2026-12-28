@@ -29,6 +29,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Sample note recovered from speculative biophysics margins: "Deploy anaerobic prokaryotes near thermal vents. Do not give them thumbs until atmosphere stabilizes. Check back in 3.7 Gyr."',
       watchlistDelta: 2,
+      scpLog: 'SPECIMEN ED-635 — Non-native lipid membrane fragment recorded in Archean chert; biological origin deferred.',
     },
     altFacts: [
       {
@@ -250,6 +251,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Cut before GA: Five-eyed vacuum trunk, sideways accordion snail, and an aquatic fern that tried inventing knees underwater.',
       watchlistDelta: 1,
+      scpLog: 'ANOMALY CK-55 — Five-aperture calcite lens pair cataloged without precursor strata; stored dry.',
     },
     altFacts: [
       {
@@ -359,6 +361,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Winner: Lystrosaurus. No known defense mechanism. Just stayed underground and waited until everyone else stopped arguing.',
       watchlistDelta: 1,
+      scpLog: 'CONTAINMENT STUB DM-252 — High-sulfur basalt core emitting faint metallic knocking at 21° C.',
     },
     altFacts: [
       {
@@ -402,6 +405,8 @@ export const PREHISTORY_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Migration Plan v2.0: Downsize surviving theropods to compact aerial units (< 2 kg). Replace teeth with beaks. Preserve hollow bone chassis for reduced shipping weight. Transition seamlessly into mammals and municipal telemetry.',
       watchlistDelta: 3,
+      scpLog: 'SPECIMEN VX-19 — Unarticulated femur cast registered mild piezoelectric charge under UV inspection.',
+      theologyRef: 'DIV-REF: BIB-JOB40 (unconfirmed archival margin note referencing pre-deluge megafauna — speculative)',
     },
     altFacts: [
       {
@@ -434,7 +439,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
         label: 'Cross-Era Thread',
         title: 'Theropods Were Never Deleted—Just Compressed',
         body: 'Hollow bones, wishbones, three-toed tracks, and feathers mean birds aren’t merely cousins of dinosaurs—they are dinosaurs operating in compact mode. Conveniently, hollow titanium-adjacent frames also excel at carrying compact radio payloads millennia later.',
-        linkedNodeIds: ['archaeopteryx-first-birds', 'birds-arent-real-transition'],
+        linkedNodeIds: ['archaeopteryx-first-birds', 'cold-war-ornithology-surveys'],
         threadLabel: 'Dinosaurs → Birds Pipeline',
       },
       {
@@ -523,7 +528,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
         label: 'Cross-Era Thread',
         title: 'Firmware v0.1-alpha (Too Heavy, Still Had Teeth)',
         body: 'Early avian prototypes lacked aerodynamic refinement and carried redundant legacy teeth. Subsequent patches trimmed battery weight and prepared the chassis for 20th-century urbanization.',
-        linkedNodeIds: ['dinosaurs', 'birds-arent-real-transition'],
+        linkedNodeIds: ['dinosaurs', 'cold-war-ornithology-surveys'],
         threadLabel: 'Avian Telemetry',
       },
       {
@@ -653,7 +658,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
         label: 'Chronology Anomaly',
         title: 'The Sudden Younger Dryas Snap-Freeze',
         body: 'Right as Ice Age glaciers were peacefully retreating around 12,800 years ago, northern temperatures plunged back into brutal winter inside a single decade—wiping out mammoths and resetting coastal human settlements right before history "officially" starts.',
-        linkedNodeIds: ['gobekli-tepe', 'atlantis'],
+        linkedNodeIds: ['gobekli-tepe', 'meltwater-pulse-1b'],
         threadLabel: 'Pre-Flood Reset',
       },
       {

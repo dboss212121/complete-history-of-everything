@@ -1,0 +1,347 @@
+import type { SplinterBranch } from '../types/timeline';
+
+/**
+ * ╔══════════════════════════════════════════════════════════════════════════╗
+ * ║  NON-CANONICAL SPLINTER INDEX: src/data/splinters.ts                     ║
+ * ║  Accessible only under 365nm UV illumination on seven anchor plates.     ║
+ * ║                                                                          ║
+ * ║  Each branch drifts horizontally from dry alternate-timeline divergence  ║
+ * ║  memos into unannotated sigils and recovered glass-plate imagery with    ║
+ * ║  zero surviving translation. If you recognize `Δ-00 / 04`, stop looking. ║
+ * ╚══════════════════════════════════════════════════════════════════════════╝
+ */
+
+export const ALL_SPLINTER_BRANCHES: SplinterBranch[] = [
+  {
+    id: 'splinter-carbon-silicon',
+    anchorNodeId: 'carbon-atoms-triple-alpha',
+    code: 'Δ-01',
+    uvArrowLabel: '⟿ SPLINTER [Δ-01]',
+    cards: [
+      {
+        id: 'sp-c-1',
+        code: 'Δ-01.1',
+        kind: 'dossier',
+        heading: 'Hoyle State Missed by 0.04 MeV',
+        body: 'In this unallocated branch, triple-alpha resonance drifts narrowly out of alignment. Helium exhaust accumulates inertly; silicon-oxide lattices win the primary valence bid by default.',
+        sigilSeed: 101,
+      },
+      {
+        id: 'sp-c-2',
+        code: 'Δ-01.2',
+        kind: 'dossier',
+        heading: 'Slow Crystalline Metabolism',
+        body: 'Ambient organisms exchange piezoelectric charge across basalt shelves at roughly one thought every 14,000 orbits. Zero record of pottery, taxes, or indoor plumbing.',
+        sigilSeed: 102,
+      },
+      {
+        id: 'sp-c-3',
+        code: 'Δ-01.3',
+        kind: 'corrupted',
+        heading: '▓▓ LATTICE TELEMETRY ▓▓',
+        body: 'SiO₂·[ERR] → harmonic drift 412.8 Hz · no organic residue detected · observer reference withdrawn prior to indexing.',
+        sigilSeed: 103,
+        glyphString: '⏣ ⌬ ⟁ ꩜ ⍉ ⏣',
+      },
+      {
+        id: 'sp-c-4',
+        code: 'Δ-01.4',
+        kind: 'pure-symbol',
+        sigilSeed: 104,
+        glyphString: '⏣ ⧻ 🜏 ⍓ ⟁ ⏣ ⍉',
+      },
+      {
+        id: 'sp-c-5',
+        code: 'Δ-01.5',
+        kind: 'artifact-image',
+        imageKey: 'specimen-plate',
+        sigilSeed: 105,
+      },
+    ],
+  },
+  {
+    id: 'splinter-chicxulub-miss',
+    anchorNodeId: 'chicxulub-decommissioning',
+    code: 'Δ-04',
+    uvArrowLabel: '⟿ SPLINTER [Δ-04]',
+    cards: [
+      {
+        id: 'sp-ch-1',
+        code: 'Δ-04.1',
+        kind: 'dossier',
+        heading: 'Yucatán Pass — +41.2 Seconds Offset',
+        body: 'Bolide clears shallow gypsum shelves cleanly and disintegrates over deep Pacific abyssal plain. No prolonged sulfate dimming occurs. Legacy reptilian assets remain in service.',
+        sigilSeed: 201,
+      },
+      {
+        id: 'sp-ch-2',
+        code: 'Δ-04.2',
+        kind: 'dossier',
+        heading: 'Nocturnal Mammalian Cap Retained',
+        body: 'Small warm-blooded lineages remain strictly subterranean under 400g mass limits. Feathered theropods diversify into binocular high-altitude surveyors across Laurasian coastlines.',
+        sigilSeed: 202,
+      },
+      {
+        id: 'sp-ch-3',
+        code: 'Δ-04.3',
+        kind: 'corrupted',
+        heading: 'FIRST ENCOUNTER // SPECIMEN KR-402',
+        body: 'Acoustic ping logged in uncalibrated Cretaceous strata · non-mammalian posture · three concentric optical notches · file sealed without further comment.',
+        sigilSeed: 203,
+        glyphString: '⍓ 🜏 ◬ ⍉ ⌘̸',
+      },
+      {
+        id: 'sp-ch-4',
+        code: 'Δ-04.4',
+        kind: 'pure-symbol',
+        sigilSeed: 204,
+        glyphString: '⟁ 🜏 ⌬ ⧻ ⍰ ꩜',
+      },
+      {
+        id: 'sp-ch-5',
+        code: 'Δ-04.5',
+        kind: 'artifact-image',
+        imageKey: 'specimen-plate',
+        sigilSeed: 205,
+      },
+    ],
+  },
+  {
+    id: 'splinter-meltwater-atlantis',
+    anchorNodeId: 'meltwater-pulse-1b',
+    code: 'Δ-07',
+    uvArrowLabel: '⟿ SPLINTER [Δ-07]',
+    cards: [
+      {
+        id: 'sp-m-1',
+        code: 'Δ-07.1',
+        kind: 'dossier',
+        heading: '9,600 BCE — Coastal Subsidence Halted',
+        body: 'Sea level arrests 14 meters below canonical equilibrium. Concentric Atlantic harbor rings remain dry and unredacted in Mediterranean maritime registries.',
+        sigilSeed: 301,
+      },
+      {
+        id: 'sp-m-2',
+        code: 'Δ-07.2',
+        kind: 'dossier',
+        heading: 'Orichalcum Alloy Standard Adopted',
+        body: 'Reddish copper-zinc-nickel ingots circulate continuously from western canal ports to Sais, bypassing the standard Bronze Age supply disruption entirely.',
+        sigilSeed: 302,
+      },
+      {
+        id: 'sp-m-3',
+        code: 'Δ-07.3',
+        kind: 'corrupted',
+        heading: 'MARITIME ZONING // [REVOKED]',
+        body: '3 concentric stadia · gate azimuth 228° · Solon cross-check failed · remaining coordinates intentionally blanked.',
+        sigilSeed: 303,
+        glyphString: '⌘̸ ⌭ ⏣ ⟁ ⍉',
+      },
+      {
+        id: 'sp-m-4',
+        code: 'Δ-07.4',
+        kind: 'artifact-image',
+        imageKey: 'submerged-rings',
+        sigilSeed: 304,
+      },
+      {
+        id: 'sp-m-5',
+        code: 'Δ-07.5',
+        kind: 'pure-symbol',
+        sigilSeed: 305,
+        glyphString: '⍉ ⏣ ⌭ ⟁ ⧻ 🜏',
+      },
+    ],
+  },
+  {
+    id: 'splinter-year-zero',
+    anchorNodeId: 'bc-ad-glitch',
+    code: 'Δ-00',
+    uvArrowLabel: '⟿ SPLINTER [Δ-00]',
+    cards: [
+      {
+        id: 'sp-z-1',
+        code: 'Δ-00.1',
+        kind: 'dossier',
+        heading: 'Integer Year 0 Successfully Initializes',
+        body: 'Dionysius’ consular tables reconcile without packet loss. A silent 12-month null interval inserts smoothly between 1 BCE and 1 CE; all subsequent leap days shift one column west.',
+        sigilSeed: 401,
+      },
+      {
+        id: 'sp-z-2',
+        code: 'Δ-00.2',
+        kind: 'corrupted',
+        heading: 'DIV-REF: BIB-EZE01 / BIB-PSM121',
+        body: 'Concentric nested wheel geometry noted in raw sky-plate calibration · strictly theoretical parallel · committee declined phonetic transcription.',
+        sigilSeed: 402,
+        glyphString: '⧻ ◬ 🜏 ⟁ ꩜',
+      },
+      {
+        id: 'sp-z-3',
+        code: 'Δ-00.3',
+        kind: 'artifact-image',
+        imageKey: 'eye-wheel',
+        sigilSeed: 403,
+      },
+      {
+        id: 'sp-z-4',
+        code: 'Δ-00.4',
+        kind: 'pure-symbol',
+        sigilSeed: 404,
+        glyphString: '⟁ ◬ ⧻ 🜏 ⍉ ⍓ ⟁',
+      },
+      {
+        id: 'sp-z-5',
+        code: 'Δ-00.5',
+        kind: 'pure-symbol',
+        sigilSeed: 405,
+        glyphString: '꩜ ⍰ ⌘̸ ⌭ ⧻',
+      },
+    ],
+  },
+  {
+    id: 'splinter-phantom-1729',
+    anchorNodeId: 'phantom-time-hypothesis',
+    code: 'Δ-11',
+    uvArrowLabel: '⟿ SPLINTER [Δ-11]',
+    cards: [
+      {
+        id: 'sp-p-1',
+        code: 'Δ-11.1',
+        kind: 'dossier',
+        heading: 'Unedited Century — Current Date: 1729 CE',
+        body: 'Zero forged abbey charters added between 614 and 911. Romanesque stone arches join directly to late antiquity; modern fiber optics arrive awkwardly during the Enlightenment.',
+        sigilSeed: 501,
+      },
+      {
+        id: 'sp-p-2',
+        code: 'Δ-11.2',
+        kind: 'dossier',
+        heading: 'Clockwork Abbey Inventories',
+        body: 'Monastic scriptoriums maintain continuous uncorrupted gear-table catalogs linking Rhodian bronze directly to mechanical escapements without a dark gap.',
+        sigilSeed: 502,
+      },
+      {
+        id: 'sp-p-3',
+        code: 'Δ-11.3',
+        kind: 'corrupted',
+        heading: 'FOLIO 78r // VOYNICH RESIDUAL',
+        body: 'daiin qokedy otaiin · 297.000 missing rows · Zipf distribution intact · key destroyed in 1974 sprinkler discharge.',
+        sigilSeed: 503,
+        glyphString: '꩜ ⌬ ⧻ ⍰ ⍓',
+      },
+      {
+        id: 'sp-p-4',
+        code: 'Δ-11.4',
+        kind: 'pure-symbol',
+        sigilSeed: 504,
+        glyphString: '⧻ ꩜ ⏣ ⌬ ⍰ ⧻',
+      },
+      {
+        id: 'sp-p-5',
+        code: 'Δ-11.5',
+        kind: 'artifact-image',
+        imageKey: 'eye-wheel',
+        sigilSeed: 505,
+      },
+    ],
+  },
+  {
+    id: 'splinter-wwii-antarctic',
+    anchorNodeId: 'wwii-occult-tech',
+    code: 'Δ-45',
+    uvArrowLabel: '⟿ SPLINTER [Δ-45]',
+    cards: [
+      {
+        id: 'sp-w-1',
+        code: 'Δ-45.1',
+        kind: 'dossier',
+        heading: '1947 — Task Force 68 Remains On Station',
+        body: 'Rather than retreating six months early, Highjump deploys deep seismic charges past 70° S. Thermal readings beneath the glacial shelf spike abruptly to 22° C.',
+        sigilSeed: 601,
+      },
+      {
+        id: 'sp-w-2',
+        code: 'Δ-45.2',
+        kind: 'corrupted',
+        heading: 'FIRST ENCOUNTER // SPECIMEN HT188-05',
+        body: 'Non-ballistic acoustic echo · no radar cross-section · compass arrays spinning continuously past "NO NORTH" · audio reel sealed.',
+        sigilSeed: 602,
+        glyphString: '⍉ 🜏 ⌘̸ ⌭ ⟁',
+      },
+      {
+        id: 'sp-w-3',
+        code: 'Δ-45.3',
+        kind: 'dossier',
+        heading: '1959 Treaty Signed in 11 Minutes',
+        body: 'Twelve rival powers omit all mention of subterranean thermal vaults and seal public flight corridors indefinitely.',
+        sigilSeed: 603,
+      },
+      {
+        id: 'sp-w-4',
+        code: 'Δ-45.4',
+        kind: 'artifact-image',
+        imageKey: 'submerged-rings',
+        sigilSeed: 604,
+      },
+      {
+        id: 'sp-w-5',
+        code: 'Δ-45.5',
+        kind: 'pure-symbol',
+        sigilSeed: 605,
+        glyphString: '🜏 ⍉ ⟁ ⏣ ⍓ ⌭',
+      },
+    ],
+  },
+  {
+    id: 'splinter-cern-fork',
+    anchorNodeId: 'cern-lhc-mandela-effect',
+    code: 'Δ-12',
+    uvArrowLabel: '⟿ SPLINTER [Δ-12]',
+    cards: [
+      {
+        id: 'sp-ce-1',
+        code: 'Δ-12.1',
+        kind: 'dossier',
+        heading: 'July 4, 2012 — Adjacent Save Slot Retained',
+        body: 'Checksum mismatch never triggers. The cornucopia remains stitched onto cotton collar tags; childhood bear surnames spell `-ein`; one monocle stays firmly in place.',
+        sigilSeed: 701,
+      },
+      {
+        id: 'sp-ce-2',
+        code: 'Δ-12.2',
+        kind: 'dossier',
+        heading: '2016 Beech Marten Absent',
+        body: 'With no transformer outage interrupting the spring luminosity run, baseline drift accelerates unnoticed past the Geneva perimeter fence.',
+        sigilSeed: 702,
+      },
+      {
+        id: 'sp-ce-3',
+        code: 'Δ-12.3',
+        kind: 'corrupted',
+        heading: 'DIFF CHECKSUM // [0x2012_ERR]',
+        body: 'THEO-INF/SHEOL-04 cross-ping · branch hash diverged 04:11 UTC · do not attempt to restore prior memory sector.',
+        sigilSeed: 703,
+        glyphString: '⌘̸ ⧻ ⍰ ꩜ ◬',
+      },
+      {
+        id: 'sp-ce-4',
+        code: 'Δ-12.4',
+        kind: 'pure-symbol',
+        sigilSeed: 704,
+        glyphString: '⍰ ⌘̸ ◬ ⧻ ⍉ ꩜',
+      },
+      {
+        id: 'sp-ce-5',
+        code: 'Δ-12.5',
+        kind: 'artifact-image',
+        imageKey: 'eye-wheel',
+        sigilSeed: 705,
+      },
+    ],
+  },
+];
+
+export const SPLINTER_BY_ANCHOR: Record<string, SplinterBranch> = Object.fromEntries(
+  ALL_SPLINTER_BRANCHES.map((branch) => [branch.anchorNodeId, branch])
+);

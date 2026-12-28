@@ -19,6 +19,12 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
     officialSummary:
       'A 340-meter rocky asteroid swings safely within 32,000 kilometers of Earth’s surface—passing closer than geostationary TV satellites and shining visibly across the Eastern Hemisphere.',
     locationOrDomain: 'Geosynchronous Belt',
+    reverseSecret: {
+      stamp: 'PROVISIONAL FLYBY SHEET',
+      heading: 'Last Publicly Cleared Entry Prior to Level 4 Wall',
+      body: 'Pass distance confirmed safely inside geostationary belt on Friday, April 13, 2029. Telemetry beyond this horizon requires elevated archive clearance.',
+      theologyRef: 'DIV-REF: BIB-REV810 (public naming coincidence logged strictly as folklore — unverified)',
+    },
     altFacts: [
       {
         id: 'apo29-friday',
@@ -46,6 +52,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '2031-avian-firmware-update',
     era: 'future-reboot',
+    futureGate: 'level-4',
     displayDate: 'Spring 2031 CE',
     title: 'The Great Avian Firmware Update (v20.31)',
     officialSummary:
@@ -68,7 +75,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
         label: 'Cross-Era Thread',
         title: 'End of the 150-Million-Year Carbon → Dino → Bird Arc',
         body: 'Trace the continuous manufacturing thread right back from stellar carbon through *Archaeopteryx* straight onto your neighbor’s car hood.',
-        linkedNodeIds: ['birds-arent-real-transition', 'carbon-atoms-triple-alpha'],
+        linkedNodeIds: ['cold-war-ornithology-surveys', 'carbon-atoms-triple-alpha'],
         threadLabel: 'Avian Telemetry',
       },
       {
@@ -85,6 +92,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '2038-unix-epoch-overflow',
     era: 'future-reboot',
+    futureGate: 'level-4',
     displayDate: 'Jan 19, 2038 · 03:14:07 UTC',
     title: 'The 32-Bit Unix Time Overflow',
     officialSummary:
@@ -119,6 +127,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '2042-antarctic-thaw-receipts',
     era: 'future-reboot',
+    futureGate: 'level-4',
     displayDate: '2042 CE',
     title: 'First Unpermitted Antarctic Thaw Receipts Surface',
     officialSummary:
@@ -131,7 +140,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
         label: 'Cross-Era Thread',
         title: 'Wait—Base 211 AND Atlantis Shared One Breakroom?',
         body: 'Satellite radar sweeps abruptly get replaced by "routine cloud cover" patches the moment square masonry corners peek out under the shelf.',
-        linkedNodeIds: ['atlantis', 'wwii-occult-tech', 'snowball-earth'],
+        linkedNodeIds: ['meltwater-pulse-1b', 'wwii-occult-tech', 'snowball-earth'],
         threadLabel: 'Frozen Vaults',
       },
       {
@@ -154,6 +163,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '2048-lunar-lease-expiration',
     era: 'future-reboot',
+    futureGate: 'level-4',
     displayDate: '2048 CE',
     title: 'Lunar Megastructure Lease Non-Renewal',
     officialSummary:
@@ -167,6 +177,8 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Notice warns: "If unrenewed, lunar recession accelerates from 3.8 cm/year to 3.8 km/year. Please check spam folder for renewal PDF."',
       watchlistDelta: 2,
+      scpLog: 'SPECIMEN LN-2048 — Low-frequency orbital chime logged at 3.8 cm/yr drift marker.',
+      theologyRef: 'DIV-REF: BIB-JOS10 (nocturnal illumination pause note — strictly theoretical)',
     },
     altFacts: [
       {
@@ -197,6 +209,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '2061-halleys-comet-audit',
     era: 'future-reboot',
+    futureGate: 'level-4',
     displayDate: 'July 28, 2061',
     title: 'Halley’s Comet Returns for Scheduled Audit',
     officialSummary:
@@ -233,6 +246,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '2079-mars-hoa-annexation',
     era: 'future-reboot',
+    futureGate: 'level-4',
     displayDate: '2079 CE',
     title: 'First Martian Homeowners Association Formed',
     officialSummary:
@@ -265,6 +279,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '2099-phantom-time-reconciliation',
     era: 'future-reboot',
+    futureGate: 'level-4',
     displayDate: 'Dec 31, 2099 (or 1802?)',
     title: 'Global Phantom-Time Reconciliation Summit',
     officialSummary:
@@ -299,6 +314,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '2140-timeline-rotation',
     era: 'future-reboot',
+    futureGate: 'omega-9',
     displayDate: '2140 CE',
     title: 'Humanity Discovers How to Rotate the Timeline From Inside',
     officialSummary:
@@ -344,6 +360,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '2500-finland-officially-constructed',
     era: 'future-reboot',
+    futureGate: 'omega-9',
     displayDate: '2500 CE',
     title: 'Finland Physically Constructed to Satisfy Cartographers',
     officialSummary:
@@ -363,7 +380,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
         label: 'Cross-Era Thread',
         title: 'Resolves the 1917 Maritime Mystery',
         body: 'Replaces the secret Russo-Japanese salmon processing hub with a genuinely lovely peninsula—quietly keeping the fish factories neatly underneath.',
-        linkedNodeIds: ['finland-doesnt-exist'],
+        linkedNodeIds: ['baltic-maritime-borders-1917'],
         threadLabel: 'Nordic Cartography',
       },
       {
@@ -378,6 +395,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '10000-long-now-clock',
     era: 'future-reboot',
+    futureGate: 'omega-9',
     displayDate: '10,000 CE',
     title: 'The Clock of the Long Now Chimes 10,000',
     officialSummary:
@@ -397,7 +415,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
         label: 'Watchlist Hazard',
         title: 'Wait—Yes, It Has a Mechanical Cuckoo Bird',
         body: 'Even ten thousand years in the future, nobody can build a monument without sneaking one tiny automated bird inside it.',
-        linkedNodeIds: ['birds-arent-real-transition'],
+        linkedNodeIds: ['cold-war-ornithology-surveys'],
         threadLabel: 'Avian Telemetry',
       },
       {
@@ -412,6 +430,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '5000000000-sun-red-giant',
     era: 'future-reboot',
+    futureGate: 'omega-9',
     displayDate: '5,000,000,000 AD',
     title: 'The Sun Expands into a Red Giant',
     officialSummary:
@@ -446,6 +465,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: 'heat-death-reboot',
     era: 'future-reboot',
+    futureGate: 'omega-9',
     displayDate: '10¹⁰⁰ AD · T = END',
     title: 'Heat Death & Simulation Garbage Collection',
     officialSummary:
@@ -460,6 +480,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
       secretButtonReveal:
         'v13.8.0002 changelog: Fixed Year 0 off-by-one error. Added slightly fewer mattress stores. Kept Atlantis commented out for suspense. Birds unchanged.',
       watchlistDelta: 1,
+      theologyRef: 'THEO-INF/OMEGA-00 (post-entropy reset parallels noted in margin — unverified)',
     },
     altFacts: [
       {

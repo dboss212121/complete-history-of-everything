@@ -30,6 +30,8 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Ground-penetrating radar confirms at least sixteen additional buried stone enclosures still untouched beneath wheat fields. Excavators are pacing themselves carefully.',
       watchlistDelta: 1,
+      scpLog: 'OBJ-771-C — Pillar carving refused radiocarbon curve reconciliation three consecutive cycles; stored under clean gravel.',
+      theologyRef: 'DIV-REF: BIB-PSM121 (strange barometric shelter marking consistent with unverified divine-ref note — theoretical)',
     },
     altFacts: [
       {
@@ -58,35 +60,47 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
     ],
   },
   {
-    id: 'atlantis',
+    id: 'meltwater-pulse-1b',
     era: 'ancient',
-    displayDate: '9,600 BCE (Reported)',
-    title: 'Atlantis — The Submerged Metropolis',
+    displayDate: '9,600 BCE',
+    title: 'Meltwater Pulse 1B & Global Coastal Submergence',
     officialSummary:
-      'Described by Plato in *Timaeus* and *Critias* as an advanced concentric island civilization situated beyond the Pillars of Heracles, said to have sunk beneath the sea in a single day and night.',
-    locationOrDomain: 'Atlantic / Richat / Unlisted',
+      'Rapid post-glacial ice-sheet collapse releases enormous volumes of freshwater into the Atlantic and global basins, lifting mean sea levels by roughly 14–28 meters across a few centuries and submerging wide continental shelves.',
+    locationOrDomain: 'North Atlantic · Continental Shelves',
     isHotspot: true,
-    uvMarginNote: 'Zoning permit revoked due to aggressive canal expansion. Check Antarctica too.',
+    uvMarginNote: 'Temporal overlap with claimed "Atlantis" subsidence window. Inspect ⟿ SPLINTER.',
     reverseSecret: {
-      stamp: 'SUBMERGED REGISTRY',
-      heading: 'Maritime Zoning Archive — File #ATL-0',
-      body: 'Concentric canal rings measuring three stadia wide, lined in brass, tin, and luminous Orichalcum. [REDACTED:Current relocation petitions list three competing coordinates: Mid-Atlantic Ridge, Richat Structure in Mauritania, and Sector 211 under Antarctic glacial sheet.]',
+      stamp: 'OVERLAP MEMO // UNCONFIRMED',
+      heading: 'Claimed "Atlantis" Subsidence Overlap & Zoning File',
+      body: 'Note: This exact paleoclimate sea-level spike coincides within error margins with the claimed 9,600 BCE sinking of Plato’s concentric metropolis ("Atlantis"). [REDACTED:Competing files cross-index Mid-Atlantic Ridge bathymetry, Mauritania’s Richat Structure, and Sector 211 beneath East Antarctic ice.]',
       secretButtonLabel: 'Pull Plato’s FOIA Request',
       secretButtonReveal:
-        'Plato cited his ancestor Solon, who allegedly copied the account from Egyptian priests at Sais—the exact same institution that kept careful inventories of everything nobody else remembers.',
+        'Plato cited Solon, who allegedly copied the account from Egyptian priests at Sais—the exact institution keeping multi-millennial flood inventories while neighboring Mediterranean ports submerged.',
       watchlistDelta: 2,
+      scpLog: 'FIRST ENCOUNTER // ANOMALY ATL-009 — Concentric bathymetric sonar echo; file retained under submerged-shelf hold.',
+      theologyRef: 'DIV-REF: BIB-GEN06 (pre-submergence coastal lineage claim — strictly theoretical)',
     },
     altFacts: [
       {
+        id: 'mwp-geology-calm',
+        symbol: 'footnote',
+        pass1Visible: true,
+        label: 'Academic Footnote',
+        title: 'Barbados Coral Cores Record the Sudden Jump',
+        body: 'Radiometric dating of drowned coral reefs off Barbados demonstrates sea levels surged dramatically faster than modern averages—redrawing coastlines within a few human lifetimes and stranding early harbor settlements offshore.',
+      },
+      {
         id: 'atl-plato-foia',
         symbol: 'footnote',
+        pass1Visible: true,
         label: 'Academic Footnote',
-        title: 'Plato Swore Five Times It Was Not Fiction',
-        body: 'Scholars insist Atlantis is an allegory for Athens. Annoyingly, Plato repeatedly pauses mid-dialogue to clarify: "This is not a story, it is completely true"—before dropping hyper-specific measurements down to harbor dimensions and elephant populations.',
+        title: 'Regional Flood Traditions Cluster Near 9,600 BCE',
+        body: 'Curiously, dozens of unrelated Mediterranean and Near Eastern accounts place a catastrophic coastal loss within centuries of this exact meltwater spike. Cautious historians cite oral memory; others whisper about one very specific island suburb.',
       },
       {
         id: 'atl-richat',
         symbol: 'outside-knowledge',
+        requiresFullNotes: true,
         label: 'Outside Knowledge',
         title: 'The Richat Structure ("Eye of the Sahara")',
         body: 'In western Mauritania sits a colossal concentric ring formation visible from orbit, matching Plato’s exact kilometer diameter, salt flats, northern mountain ridge, and openings to the south—stranded awkwardly in the desert after an ancient mega-tsunami scrubbed the coast clean.',
@@ -283,6 +297,8 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Latitude of the apex: 29.9792458° N. Speed of light in vacuum: 299,792,458 m/s. Yes, meters were invented in 1790s France—which makes this either hilarious numerical coincidence or proof French surveyors owed somebody a huge favor.',
       watchlistDelta: 3,
+      scpLog: 'ASSET KR-402-B — Provisional acoustic hold initiated following 438 Hz emission near North Shaft plug.',
+      theologyRef: 'DIV-REF: BIB-ISA19 (border-pillar geometric alignment cross-tagged strictly as historical coincidence)',
     },
     altFacts: [
       {
@@ -354,7 +370,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
         label: 'Cross-Era Thread',
         title: 'Emergency Refuge After the Flood',
         body: 'According to Egyptian priests cited by Solon, older Nile temples served as dry-land archives safeguarding math from an erased western island nation.',
-        linkedNodeIds: ['atlantis'],
+        linkedNodeIds: ['meltwater-pulse-1b'],
         threadLabel: 'Lost Archive Network',
       },
       {
@@ -425,6 +441,12 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
     officialSummary:
       'A maritime Bronze Age civilization constructs sprawling multi-story frescoed complexes featuring light wells, flushing clay plumbing, and vivid bull-leaping artwork.',
     locationOrDomain: 'Crete, Aegean Sea',
+    reverseSecret: {
+      stamp: 'UNCONFIRMED OVERLAP',
+      heading: 'Secondary Coastal-Loss Cross-Reference (Thera / Atlantis)',
+      body: 'While Thera’s eruption occurred roughly 8,000 years after 9,600 BCE, internal memos frequently conflate Minoan harbor engineering with the older submerged-ring account filed behind Meltwater Pulse 1B.',
+      scpLog: 'ANOMALY MC-1600 — Linear A tablet edge contains concentric ring stamp unmatched elsewhere in Aegean strata.',
+    },
     altFacts: [
       {
         id: 'min-linear-a',
@@ -448,7 +470,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
         label: 'Cross-Era Thread',
         title: 'The Convenient Atlantis Stand-In',
         body: 'When Thera blew up violently around 1600 BCE, scholars eagerly declared Atlantis solved. Curious readers immediately pointed out Thera had no elephant herds and sat slightly inside the wrong hemisphere.',
-        linkedNodeIds: ['atlantis'],
+        linkedNodeIds: ['meltwater-pulse-1b'],
         threadLabel: 'Lost Archive Network',
       },
     ],
@@ -720,7 +742,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
         label: 'Backup Server Theory',
         title: 'Relocated to Private "Backup Servers"',
         body: 'Why burn priceless star charts and steam-engine prototypes when you can quietly crate them to monastic basements and pretend the building caught fire? That’s just basic archival continuity.',
-        linkedNodeIds: ['atlantis', 'antikythera-mechanism'],
+        linkedNodeIds: ['meltwater-pulse-1b', 'antikythera-mechanism'],
         threadLabel: 'Lost Archive Network',
       },
       {
@@ -749,6 +771,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Partial micro-engraved text warns about "Venus retrogrades and eclipse colors." Still missing the troubleshooting page for what happens if dropped into the Aegean.',
       watchlistDelta: 1,
+      scpLog: 'ARTIFACT BX-33 — Corroded bronze differential gear emitted brief clockwise tick while unpowered in saline tray.',
     },
     altFacts: [
       {
