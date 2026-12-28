@@ -6,7 +6,7 @@ import { ALL_SPLINTER_BRANCHES } from '../src/data/splinters';
  * ╔══════════════════════════════════════════════════════════════════════════╗
  * ║  ARCHIVE VALIDATOR: scripts/validate-data.ts                             ║
  * ║  Run via `npm run validate` after adding new theories with friends.      ║
- * ║  Checks node IDs, hotspot quotas, thread links, splinters, SCP logs,     ║
+ * ║  Checks node IDs, hotspot quotas, thread links, splinters, field logs,     ║
  * ║  theoretical theology citations, and hidden-layer density.               ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
@@ -22,7 +22,7 @@ let reverseSecrets = 0;
 let uvNotes = 0;
 let mysteryGlyphs = 0;
 let stubbornAnomalies = 0;
-let scpLogs = 0;
+let specimenLogs = 0;
 let theologyRefs = 0;
 
 for (const node of ALL_TIMELINE_NODES) {
@@ -34,7 +34,7 @@ for (const node of ALL_TIMELINE_NODES) {
 
   if (node.reverseSecret) {
     reverseSecrets += 1;
-    if (node.reverseSecret.scpLog) scpLogs += 1;
+    if (node.reverseSecret.specimenLog) specimenLogs += 1;
     if (node.reverseSecret.theologyRef) theologyRefs += 1;
   }
   if (node.uvMarginNote) uvNotes += 1;
@@ -51,7 +51,7 @@ for (const node of ALL_TIMELINE_NODES) {
     factIds.add(fact.id);
     if (fact.symbol === 'mystery-glyph') mysteryGlyphs += 1;
     if (fact.isStubbornAnomaly) stubbornAnomalies += 1;
-    if (fact.scpLog) scpLogs += 1;
+    if (fact.specimenLog) specimenLogs += 1;
     if (fact.theologyRef) theologyRefs += 1;
   }
 }
@@ -129,8 +129,8 @@ if (mysteryGlyphs < 20) {
 if (stubbornAnomalies < 4) {
   errors.push(`Stubborn anomalies ${stubbornAnomalies} is below target 4.`);
 }
-if (scpLogs < 18) {
-  errors.push(`Standalone SCP logs ${scpLogs} is below target 18.`);
+if (specimenLogs < 18) {
+  errors.push(`Standalone field logs ${specimenLogs} is below target 18.`);
 }
 if (theologyRefs < 12) {
   errors.push(`Theoretical theology refs ${theologyRefs} is below target 12.`);
@@ -144,7 +144,7 @@ console.log(`Reverse-Side Secrets : ${reverseSecrets}`);
 console.log(`UV Invisible Notes   : ${uvNotes}`);
 console.log(`Mystery-Glyph Notes  : ${mysteryGlyphs}`);
 console.log(`Stubborn Anomalies   : ${stubbornAnomalies}`);
-console.log(`Standalone SCP Logs  : ${scpLogs}`);
+console.log(`Standalone Field Logs  : ${specimenLogs}`);
 console.log(`Theoretical DIV-REFs : ${theologyRefs}`);
 console.log(`Splinter Branches    : ${ALL_SPLINTER_BRANCHES.length}`);
 console.log('--- Per Era ---');

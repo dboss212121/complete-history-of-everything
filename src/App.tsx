@@ -17,6 +17,7 @@ import { SymbolLegendModal } from './components/SymbolLegendModal';
 import { ArchivistWorkbench } from './components/ArchivistWorkbench';
 import { WatcherLog, type WatcherEntry } from './components/WatcherLog';
 import { AccessDeniedPlate } from './components/AccessDeniedPlate';
+import { LightsOutOverlay } from './components/LightsOutOverlay';
 import {
   clearUserAdditions,
   loadUserAdditions,
@@ -28,13 +29,13 @@ import { soundEngine } from './utils/soundEngine';
 
 /**
  * ╔══════════════════════════════════════════════════════════════════════════╗
- * ║  ROOT ORCHESTRATOR v2: src/App.tsx                                       ║
+ * ║  ROOT ORCHESTRATOR v3: src/App.tsx                                       ║
  * ║  The Complete & Verified History of Everything (Unabridged)              ║
  * ║                                                                          ║
  * ║  Pass 1 opens deceptively restrained and stops after 2029 Apophis at     ║
  * ║  ACCESS DENIED (Level 4). Reinitializing with Full Notes Access unlocks  ║
- * ║  suppressed early notes, standalone SCP/DIV-REF cards, and 2031–2099 up  ║
- * ║  to the permanently sealed Omega-9 plate (check its reverse surface).    ║
+ * ║  suppressed early notes, standalone field/DIV-REF cards, and 2031–2099   ║
+ * ║  up to the permanently sealed Omega-9 plate (probe its edge).            ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
  */
 
@@ -78,6 +79,9 @@ export function App() {
   const [consensusOnly, setConsensusOnly] = useState(false);
   const [audioEnabled, setAudioEnabled] = useState(false);
   const [preBigBangUnlocked, setPreBigBangUnlocked] = useState(false);
+  const [lightsOut, setLightsOut] = useState(false);
+  const [tearY, setTearY] = useState<number | null>(null);
+  const tearTimerRef = useRef<number | null>(null);
 
   // Unexplained bottom-right Watcher scratchpad (materializes after 5 interactions)
   const [interactionCount, setInteractionCount] = useState(0);
@@ -178,7 +182,7 @@ export function App() {
       if (node.uvMarginNote?.toLowerCase().includes(q)) return true;
       if (node.reverseSecret?.heading.toLowerCase().includes(q)) return true;
       if (node.reverseSecret?.body.toLowerCase().includes(q)) return true;
-      if (node.reverseSecret?.scpLog?.toLowerCase().includes(q)) return true;
+      if (node.reverseSecret?.specimenLog?.toLowerCase().includes(q)) return true;
       if (node.reverseSecret?.theologyRef?.toLowerCase().includes(q)) return true;
       return node.altFacts.some(
         (f) => f.title.toLowerCase().includes(q) || f.body.toLowerCase().includes(q)
@@ -407,6 +411,26 @@ export function App() {
     setAdditions(clean);
   };
 
+  const handleButtonMicroGlitch = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const btn = (e.target as HTMLElement | null)?.closest('button');
+    if (!btn) return;
+    if (btn.id === 'toggle-lights-out-btn' || btn.id === 'lights-on-btn') return;
+    if (Math.random() > 0.28) return;
+
+    btn.classList.remove('is-btn-glitch');
+    // Force reflow so rapid repeat clicks replay the twitch smoothly.
+    void btn.offsetWidth;
+    btn.classList.add('is-btn-glitch');
+    window.setTimeout(() => btn.classList.remove('is-btn-glitch'), 200);
+
+    if (Math.random() < 0.48) {
+      setTearY(12 + Math.random() * 74);
+      soundEngine.playGlitchStatic();
+      if (tearTimerRef.current) window.clearTimeout(tearTimerRef.current);
+      tearTimerRef.current = window.setTimeout(() => setTearY(null), 175);
+    }
+  }, []);
+
   return (
     <div
       className={[
@@ -416,6 +440,7 @@ export function App() {
       ]
         .filter(Boolean)
         .join(' ')}
+      onClickCapture={handleButtonMicroGlitch}
     >
       <HeaderHero
         totalNodes={allNodes.length}
@@ -572,7 +597,7 @@ export function App() {
             pushToast(
               next ? 'FULL NOTES ACTIVE' : 'PASS 1 RESTORED',
               next
-                ? 'All early notes, SCP fragments & 2031–2099 unlocked.'
+                ? 'All early notes, field fragments & 2031–2099 unlocked.'
                 : 'Timeline returned to restrained Public Mirror view.'
             );
             return next;
@@ -640,7 +665,27 @@ export function App() {
           recordInteraction('opened workbench drawer');
           setWorkbenchOpen(true);
         }}
+        onToggleLightsOut={() => {
+          setLightsOut(true);
+          recordInteraction('lights turned off');
+        }}
         matchCount={filteredNodes.length}
+      />
+
+      {tearY !== null && (
+        <div
+          className="viewport-glitch-tear"
+          style={{ top: `${tearY}%` }}
+          aria-hidden="true"
+        />
+      )}
+
+      <LightsOutOverlay
+        active={lightsOut}
+        onExit={(elapsedSeconds) => {
+          setLightsOut(false);
+          recordInteraction(`lights off ${elapsedSeconds.toFixed(1)}s — inconclusive`);
+        }}
       />
 
       <UvBlacklightOverlay

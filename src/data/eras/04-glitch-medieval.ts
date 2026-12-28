@@ -32,7 +32,7 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
       secretButtonReveal:
         'ERROR 0x0000BCAD: `Year 0` does not exist in Julian or Gregorian indexing. Request redirected to astronomical integer `+0`, which several committees refuse to acknowledge indoors.',
       watchlistDelta: 2,
-      scpLog: 'INSTANCE ZT-009 — Unallocated twelve-month calendar stub detected between 1 BCE and 1 CE.',
+      specimenLog: 'INSTANCE ZT-009 — Unallocated twelve-month calendar stub detected between 1 BCE and 1 CE.',
       theologyRef: 'DIV-REF: BIB-EZE01 (concentric celestial wheel-matrix cross-ref — unverified, strictly theoretical)',
     },
     altFacts: [
@@ -120,7 +120,7 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Test confirmed: you can awkwardly knit a miniature wool finger-sock on one—though nobody in history spends six ounces of expensive frontier bronze solely to knit mittens in June.',
       watchlistDelta: 1,
-      scpLog: 'INSTANCE MN-04 — Recovered intact from Hadrianic frontier ditch; emits 14 Hz hum on overcast Tuesdays.',
+      specimenLog: 'INSTANCE MN-04 — Recovered intact from Hadrianic frontier ditch; emits 14 Hz hum on overcast Tuesdays.',
     },
     altFacts: [
       {
@@ -197,7 +197,7 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Adjusted Phantom-Time Date: ~1729 CE. Please ignore Wi-Fi routers, LEDs, and satellites—those simply arrived early via sloppy scheduling.',
       watchlistDelta: 2,
-      scpLog: 'ENTITY GR-1582 — Missing 297-year ledger interval produces checksum parity mismatch across European charters.',
+      specimenLog: 'ENTITY GR-1582 — Missing 297-year ledger interval produces checksum parity mismatch across European charters.',
     },
     altFacts: [
       {
@@ -252,7 +252,7 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
       secretButtonReveal:
         'CLASSIFIED CONCLUSION: It is wildly unlikely gunpowder could have been discovered and stabilized into repeatable military rations purely by sipping tea and burning herbs without "outside knowledge"—whether an uncredited visiting engineer, a dropped future notebook, or one remarkably impatient time-traveling hobbyist.',
       watchlistDelta: 3,
-      scpLog: 'SPECIMEN GP-850-K — First documented nitrate-sulfur residue mismatch outside East Asian kiln baseline.',
+      specimenLog: 'SPECIMEN GP-850-K — First documented nitrate-sulfur residue mismatch outside East Asian kiln baseline.',
       theologyRef: 'THEO-CEL/ANG-07 (margin note alleging unattributed external transmission — sealed pending review)',
     },
     altFacts: [
@@ -261,7 +261,7 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
         symbol: 'reverse-only',
         label: 'Reverse-Side Restricted',
         title: '⊘ Rotate This Plate to See the Suppressed Button',
-        body: 'Our editorial team officially advises leaving this card face-up. Drag horizontally—or click **Rotate Plate**—if you insist on finding out why 75:15:10 raises eyebrows.',
+        body: 'Our editorial team officially advises leaving this card face-up. Drag horizontally in 3D—or probe the upper-right corner—if you insist on finding out why 75:15:10 raises eyebrows.',
         watchlistDelta: 1,
         watchlistToast: 'Wait—why are you hovering near the corner dog-ear?',
       },
@@ -483,7 +483,7 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Rough AI hallucination: "Insert wooden peg (B) into damp green nymph cistern. Do NOT tighten hex key past Tuesday. Two imaginary zucchinis required. Missing screw? Contact Prague."',
       watchlistDelta: 2,
-      scpLog: 'DOC-VN-404 — Vellum ink absorbs 365nm ultraviolet wavelengths inconsistently near folio 78r.',
+      specimenLog: 'DOC-VN-404 — Vellum ink absorbs 365nm ultraviolet wavelengths inconsistently near folio 78r.',
       theologyRef: 'THEO-CEL/SERAPH-? (six-axis floral diagram loosely cross-filed under unverified angelic taxonomy)',
     },
     altFacts: [

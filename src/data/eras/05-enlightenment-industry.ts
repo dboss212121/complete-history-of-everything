@@ -99,7 +99,7 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Application status: DENIED. Reason: You clicked a spinning card in a public browser window and forgot to bring a polite owl. Try again in a dimmer hallway.',
       watchlistDelta: 3,
-      scpLog: 'SPECIMEN DL-908 — Unmarked wax seal bearing an extra inner facet found inside Ingolstadt drawer.',
+      specimenLog: 'SPECIMEN DL-908 — Unmarked wax seal bearing an extra inner facet found inside Ingolstadt drawer.',
       theologyRef: 'DIV-REF: APOC-13 (purely symbolic numbering coincidence noted by clerk — strictly non-canonical)',
     },
     altFacts: [
@@ -472,7 +472,7 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Tesla famously cared for a white pigeon he claimed visited his window daily to receive secret attention. Yes—even Tesla’s life circles cleanly back into the Avian Telemetry thread.',
       watchlistDelta: 2,
-      scpLog: 'OBJ-1908-T — Copper-wound resonance coil recorded ambient drift without connected load during 1943 inventory.',
+      specimenLog: 'OBJ-1908-T — Copper-wound resonance coil recorded ambient drift without connected load during 1943 inventory.',
     },
     altFacts: [
       {
@@ -561,7 +561,7 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Wardenclyffe lacked power in June 1908—yet newspapers still loved blaming Tesla for practically every unexplained bang until 1945.',
       watchlistDelta: 1,
-      scpLog: 'SPECIMEN NR-47 — Upright pine core sample contains micro-crystalline silica droplets of unknown symmetry.',
+      specimenLog: 'SPECIMEN NR-47 — Upright pine core sample contains micro-crystalline silica droplets of unknown symmetry.',
       theologyRef: 'DIV-REF: APOC-08 (stratospheric brass-like acoustic wave briefly compared in margin — unconfirmed)',
     },
     altFacts: [
@@ -677,7 +677,7 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Census sanity check: 5.5 million people divided by 8 billion equals 0.068%. Statistical rounding literally eats whole nations smaller than 0.1%. Sleep well.',
       watchlistDelta: 1,
-      scpLog: 'INSTANCE F-812 — Maritime boundary buoy reported returning identical coordinates on two sides of the Gulf simultaneously.',
+      specimenLog: 'INSTANCE F-812 — Maritime boundary buoy reported returning identical coordinates on two sides of the Gulf simultaneously.',
     },
     altFacts: [
       {

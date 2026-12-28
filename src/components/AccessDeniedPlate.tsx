@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Lock, RotateCw, RotateCcw } from 'lucide-react';
 import { soundEngine } from '../utils/soundEngine';
 import { CryptoSigilSvg } from './CryptoSigilSvg';
@@ -7,9 +7,9 @@ import { CryptoSigilSvg } from './CryptoSigilSvg';
  * Tiered future clearance wall:
  *  - `level-4` (Pass 1): Stops cleanly after 2029 Apophis with a prominent
  *    "Reinitialize Archive — Enable Full Notes Access" button below.
- *  - `omega-9` (Pass 2): Permanently sealed post-2099 plate — yet anyone bold
- *    enough to rotate an ACCESS DENIED wall 180° uncovers the hidden
- *    10^100 AD Heat Death Reboot summary & loop button on the verso!
+ *  - `omega-9` (Pass 2): Permanently sealed post-2099 plate — yet dragging
+ *    horizontally or probing its upper-right corner flips it 180° to uncover
+ *    the hidden 10^100 AD Heat Death Reboot summary & loop button!
  */
 
 interface AccessDeniedPlateProps {
@@ -26,6 +26,17 @@ export const AccessDeniedPlate: React.FC<AccessDeniedPlateProps> = ({
   onInspectFlip,
 }) => {
   const [flipped, setFlipped] = useState(false);
+  const [dragRy, setDragRy] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const dragStartX = useRef<number | null>(null);
+
+  const toggleFlip = () => {
+    const next = !flipped;
+    setFlipped(next);
+    setDragRy(0);
+    soundEngine.playPaperFlip();
+    if (next) onInspectFlip?.('omega-9');
+  };
 
   if (tier === 'level-4') {
     return (
@@ -71,31 +82,50 @@ export const AccessDeniedPlate: React.FC<AccessDeniedPlateProps> = ({
     <section className="access-denied-wrap" id="access-denied-omega-9">
       <div className="node-slot" style={{ perspective: '1600px' }}>
         <div
-          className={`node-tilt-shell ${flipped ? 'is-flipped' : ''}`}
-          style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
+          className={`node-tilt-shell ${dragging ? 'is-dragging' : ''} ${flipped ? 'is-flipped' : ''}`}
+          style={{ transform: `rotateY(${(flipped ? 180 : 0) + dragRy}deg)` }}
+          onPointerDown={(e) => {
+            if ((e.target as HTMLElement).closest('button')) return;
+            dragStartX.current = e.clientX;
+            setDragging(true);
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            if (dragStartX.current === null) return;
+            const dx = e.clientX - dragStartX.current;
+            setDragRy(Math.max(-75, Math.min(75, dx * 0.45)));
+          }}
+          onPointerUp={() => {
+            if (dragStartX.current === null) return;
+            const delta = dragRy;
+            dragStartX.current = null;
+            setDragging(false);
+            setDragRy(0);
+            if (Math.abs(delta) > 32) {
+              toggleFlip();
+            }
+          }}
+          onPointerCancel={() => {
+            dragStartX.current = null;
+            setDragging(false);
+            setDragRy(0);
+          }}
         >
-          {/* Front sealed Omega-9 barrier */}
+          {/* Front sealed Omega-9 barrier — NO visible rotate button */}
           <div className="node-plate-face node-plate-front access-denied-plate tier-omega-9">
             <div className="ad-hazard-strip omega" aria-hidden="true" />
+            <button
+              id="flip-btn-omega-9"
+              type="button"
+              className="hidden-flip-hotspot"
+              onClick={toggleFlip}
+              aria-label="Inspect reverse surface of Omega-9 seal"
+            />
             <div className="ad-top-row">
               <div className="ad-code omega">
                 <Lock size={14} aria-hidden="true" />
                 ACCESS DENIED · CLEARANCE OMEGA-9 REQUIRED
               </div>
-              <button
-                id="flip-btn-omega-9"
-                type="button"
-                className="node-rotate-btn has-secret"
-                onClick={() => {
-                  const next = !flipped;
-                  setFlipped(next);
-                  soundEngine.playPaperFlip();
-                  if (next) onInspectFlip?.('omega-9');
-                }}
-              >
-                <RotateCw size={12} aria-hidden="true" />
-                Rotate Plate ⊘
-              </button>
             </div>
 
             <h3>Post-2099 Chronology Permanently Sealed</h3>
@@ -148,10 +178,7 @@ export const AccessDeniedPlate: React.FC<AccessDeniedPlateProps> = ({
                 type="button"
                 className="node-rotate-btn"
                 style={{ color: 'inherit', borderColor: 'currentColor' }}
-                onClick={() => {
-                  setFlipped(false);
-                  soundEngine.playPaperFlip();
-                }}
+                onClick={toggleFlip}
               >
                 <RotateCw size={12} aria-hidden="true" />
                 Return to Seal

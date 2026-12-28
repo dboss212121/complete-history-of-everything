@@ -97,7 +97,7 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Unverified rumor manifest lists: 200 prefabricated wall panels, absurd quantities of mercury vortex shielding, zero polar bear repellents (there are no polar bears in Antarctica), and three brass compasses labeled "NO NORTH."',
       watchlistDelta: 3,
-      scpLog: 'FIRST ENCOUNTER // SPECIMEN HT188-05 — Task Force 68 logged unidentifiable magnetic void beneath 70° S ice.',
+      specimenLog: 'FIRST ENCOUNTER // SPECIMEN HT188-05 — Task Force 68 logged unidentifiable magnetic void beneath 70° S ice.',
       theologyRef: 'THEO-INF/ABYSS-09 (sub-glacial cavern acoustic note cross-tagged informally — speculative only)',
     },
     altFacts: [
@@ -213,7 +213,7 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Draft v1: "Tell reporters it’s a swamp kite." Editor: "There is no swamp in New Mexico." Draft v2: "Okay, weather balloon."',
       watchlistDelta: 2,
-      scpLog: 'ITEM RW-1947-M — Thin foil scrap regained planar flatness cleanly after triple crease.',
+      specimenLog: 'ITEM RW-1947-M — Thin foil scrap regained planar flatness cleanly after triple crease.',
     },
     altFacts: [
       {
@@ -324,7 +324,7 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Next mandatory global migration patch (`v20.31-avian-rc2`) rolls out Spring 2031. Do NOT wave toast crumbs at geese during reboot windows.',
       watchlistDelta: 2,
-      scpLog: 'SUBJECT AV-61 — Banded rooftop pigeon logged emitting pulsed 2.4 GHz burst near municipal substation.',
+      specimenLog: 'SUBJECT AV-61 — Banded rooftop pigeon logged emitting pulsed 2.4 GHz burst near municipal substation.',
     },
     altFacts: [
       {
@@ -686,7 +686,7 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Check mentally: "Berenst__n Bears." Whatever vowel appeared instantly is your native branch. No refunds or transfers back.',
       watchlistDelta: 2,
-      scpLog: 'INSTANCE YK-2012 — Dual-branch checksum variance persisted past cold restart.',
+      specimenLog: 'INSTANCE YK-2012 — Dual-branch checksum variance persisted past cold restart.',
     },
     altFacts: [
       {

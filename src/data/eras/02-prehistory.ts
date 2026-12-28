@@ -29,7 +29,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Sample note recovered from speculative biophysics margins: "Deploy anaerobic prokaryotes near thermal vents. Do not give them thumbs until atmosphere stabilizes. Check back in 3.7 Gyr."',
       watchlistDelta: 2,
-      scpLog: 'SPECIMEN ED-635 — Non-native lipid membrane fragment recorded in Archean chert; biological origin deferred.',
+      specimenLog: 'SPECIMEN ED-635 — Non-native lipid membrane fragment recorded in Archean chert; biological origin deferred.',
     },
     altFacts: [
       {
@@ -251,7 +251,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Cut before GA: Five-eyed vacuum trunk, sideways accordion snail, and an aquatic fern that tried inventing knees underwater.',
       watchlistDelta: 1,
-      scpLog: 'ANOMALY CK-55 — Five-aperture calcite lens pair cataloged without precursor strata; stored dry.',
+      specimenLog: 'ANOMALY CK-55 — Five-aperture calcite lens pair cataloged without precursor strata; stored dry.',
     },
     altFacts: [
       {
@@ -361,7 +361,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Winner: Lystrosaurus. No known defense mechanism. Just stayed underground and waited until everyone else stopped arguing.',
       watchlistDelta: 1,
-      scpLog: 'CONTAINMENT STUB DM-252 — High-sulfur basalt core emitting faint metallic knocking at 21° C.',
+      specimenLog: 'CONTAINMENT STUB DM-252 — High-sulfur basalt core emitting faint metallic knocking at 21° C.',
     },
     altFacts: [
       {
@@ -405,7 +405,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Migration Plan v2.0: Downsize surviving theropods to compact aerial units (< 2 kg). Replace teeth with beaks. Preserve hollow bone chassis for reduced shipping weight. Transition seamlessly into mammals and municipal telemetry.',
       watchlistDelta: 3,
-      scpLog: 'SPECIMEN VX-19 — Unarticulated femur cast registered mild piezoelectric charge under UV inspection.',
+      specimenLog: 'SPECIMEN VX-19 — Unarticulated femur cast registered mild piezoelectric charge under UV inspection.',
       theologyRef: 'DIV-REF: BIB-JOB40 (unconfirmed archival margin note referencing pre-deluge megafauna — speculative)',
     },
     altFacts: [

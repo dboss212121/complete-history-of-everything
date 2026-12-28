@@ -66,8 +66,8 @@ export interface AltFact {
   requiresFullNotes?: boolean;
   /** Explicit override keeping a note visible on Pass 1 even in early eras. */
   pass1Visible?: boolean;
-  /** Optional standalone fragmented SCP-style specimen designation. */
-  scpLog?: string;
+  /** Optional standalone fragmented fragmented specimen designation. */
+  specimenLog?: string;
   /** Optional strictly theoretical divine/theology reference code (e.g. DIV-REF: BIB-PSM121). */
   theologyRef?: string;
 }
@@ -85,8 +85,8 @@ export interface ReverseSideSecret {
   secretButtonReveal?: string;
   /** Optional watchlist bump when flipping to or clicking the back secret. */
   watchlistDelta?: number;
-  /** Standalone fragmented SCP-style field encounter printed on the verso plate. */
-  scpLog?: string;
+  /** Standalone fragmented fragmented field encounter printed on the verso plate. */
+  specimenLog?: string;
   /** Strictly theoretical theological archive reference (e.g. DIV-REF: BIB-PSM121). */
   theologyRef?: string;
 }

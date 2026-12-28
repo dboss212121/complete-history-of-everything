@@ -177,7 +177,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Notice warns: "If unrenewed, lunar recession accelerates from 3.8 cm/year to 3.8 km/year. Please check spam folder for renewal PDF."',
       watchlistDelta: 2,
-      scpLog: 'SPECIMEN LN-2048 — Low-frequency orbital chime logged at 3.8 cm/yr drift marker.',
+      specimenLog: 'SPECIMEN LN-2048 — Low-frequency orbital chime logged at 3.8 cm/yr drift marker.',
       theologyRef: 'DIV-REF: BIB-JOS10 (nocturnal illumination pause note — strictly theoretical)',
     },
     altFacts: [
@@ -323,7 +323,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
     reverseSecret: {
       stamp: 'META-ARCHIVE VIOLATION',
       heading: 'Oh Look — You Already Did It Early',
-      body: 'Wait. If you flipped this card in 2026 by clicking **Rotate Plate**, you technically jumped 114 years ahead of scheduled clearance. [REDACTED:Well done. Tell nobody in Marketing.]',
+      body: 'Wait. If you rotated this plate in 2026 by probing its edge, you technically jumped 114 years ahead of scheduled clearance. [REDACTED:Well done. Tell nobody in Marketing.]',
       secretButtonLabel: 'Acknowledge Fourth-Wall Breach',
       secretButtonReveal:
         'Logged: Reader exhibited premature 3D spatial curiosity. Assigned complimentary lanyard (virtual, imaginary, non-refundable).',

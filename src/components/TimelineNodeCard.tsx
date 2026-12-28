@@ -13,7 +13,7 @@ import { soundEngine } from '../utils/soundEngine';
  * ║  Upgrades:                                                               ║
  * ║   - Subtler dry blank cardstock backs ("Nothing here. Just cardstock.")  ║
  * ║   - UV-only scattered crypto-hieroglyphics on ALL card backs             ║
- * ║   - Standalone SCP specimen logs & strictly theoretical DIV-REFs         ║
+ * ║   - Standalone Field specimen logs & strictly theoretical DIV-REFs         ║
  * ║   - Pass 1 vs. Pass 2 ("Full Notes Access") progressive disclosure       ║
  * ║   - UV-only Splinter arrow opening inline horizontal alternate timelines ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
@@ -238,13 +238,14 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
       >
         {/* ─── FRONT PLATE ─────────────────────────────────────────────────── */}
         <div className="node-plate-face node-plate-front">
-          {node.reverseSecret && fullNotesAccess && (
-            <span
-              className="node-dogear-hint"
-              title="Reverse-side inscription detected — drag header or click Rotate Plate"
-              aria-hidden="true"
-            />
-          )}
+          {/* Completely invisible corner flip target — no visual indicator or cursor giveaway */}
+          <button
+            type="button"
+            id={`flip-btn-${node.id}`}
+            className="hidden-flip-hotspot"
+            onClick={handleToggleFlip}
+            aria-label={`Inspect reverse surface for ${node.title}`}
+          />
 
           <div
             className="node-drag-bar"
@@ -252,7 +253,6 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
             onPointerMove={!inspect3dMode ? moveDrag : undefined}
             onPointerUp={!inspect3dMode ? endDrag : undefined}
             onPointerCancel={!inspect3dMode ? endDrag : undefined}
-            title="Drag horizontally to tilt or flip plate in 3D"
           >
             <div className="node-date-row">
               <span>{node.displayDate}</span>
@@ -285,17 +285,6 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
                   {splinterBranch.uvArrowLabel}
                 </button>
               )}
-
-              <button
-                type="button"
-                id={`flip-btn-${node.id}`}
-                className={`node-rotate-btn ${node.reverseSecret && fullNotesAccess ? 'has-secret' : ''}`}
-                onClick={handleToggleFlip}
-                aria-label={`Rotate plate for ${node.title}`}
-              >
-                <RotateCw size={12} aria-hidden="true" />
-                {node.reverseSecret && fullNotesAccess ? 'Rotate Plate ⊘' : 'Rotate'}
-              </button>
             </div>
           </div>
 
@@ -421,7 +410,7 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
                             />
                           </p>
 
-                          {fact.scpLog && <div className="scp-stamp-line">{fact.scpLog}</div>}
+                          {fact.specimenLog && <div className="specimen-stamp-line">{fact.specimenLog}</div>}
                           {fact.theologyRef && (
                             <div className="theo-ref-line">{fact.theologyRef}</div>
                           )}
@@ -499,8 +488,8 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
                   />
                 </p>
 
-                {node.reverseSecret.scpLog && (
-                  <div className="scp-stamp-line">{node.reverseSecret.scpLog}</div>
+                {node.reverseSecret.specimenLog && (
+                  <div className="specimen-stamp-line">{node.reverseSecret.specimenLog}</div>
                 )}
 
                 {node.reverseSecret.theologyRef && (

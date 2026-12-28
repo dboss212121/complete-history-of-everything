@@ -91,7 +91,7 @@ export const CORE_SYMBOLS: Record<Exclude<SymbolType, 'mystery-glyph'>, SymbolDe
     name: 'Reverse-Side Restricted',
     deptCode: 'BAK-00',
     shortDesc: 'Important material was printed upside-down on the rear of the plate.',
-    interactionHint: 'Drag horizontally or click "Rotate Plate" to flip 180°.',
+    interactionHint: 'Drag horizontally in 3D—or probe the upper-right corner of a plate—to inspect the reverse surface.',
     accentHex: '#4f5d66',
   },
 };
@@ -220,8 +220,8 @@ export const WATCHLIST_LEVELS: WatchlistLevel[] = [
   {
     level: 5,
     minScore: 20,
-    title: 'Please Close This Tab',
-    agencyNote: 'Courtesy Notice issued. Consider taking a pleasant walk without birds.',
+    title: 'Classified — Escalated to Delta Team',
+    agencyNote: 'Session transcript transferred out of Drawer B. Delta Team duty officer notified; please remain seated.',
   },
 ];
 

@@ -29,7 +29,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Log fragment recovered from cosmic background static: "REBOOT REASON: carbon bonding too enthusiastic; birds missed deadline; try again with slightly weaker gravity."',
       watchlistDelta: 2,
-      scpLog: 'ENTITY Q-114 — Pre-metric harmonic tone logged 0.002s prior to thermal expansion; no containment medium applicable.',
+      specimenLog: 'ENTITY Q-114 — Pre-metric harmonic tone logged 0.002s prior to thermal expansion; no containment medium applicable.',
       theologyRef: 'THEO-INF/GEN-00 (light-onset acoustic correspondence — unverified, theoretical only)',
     },
     altFacts: [
@@ -245,7 +245,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
       secretButtonReveal:
         'A carbon atom forms exactly four covalent bonds—the same number of legs on a standard conference table. This connection has been escalated to the Department of Unhelpful Metaphors.',
       watchlistDelta: 1,
-      scpLog: 'SPECIMEN CA-012-R — Synthetic C-12 crystal sample exhibited non-random 7.654 MeV echo; archived under inert argon.',
+      specimenLog: 'SPECIMEN CA-012-R — Synthetic C-12 crystal sample exhibited non-random 7.654 MeV echo; archived under inert argon.',
     },
     altFacts: [
       {
@@ -564,7 +564,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Mirror-image biology is chemically possible and would taste completely unrecognizable. Anyone selling "organic gluten-free right-handed kale" should be escorted off the property.',
       watchlistDelta: 1,
-      scpLog: 'SPECIMEN PR-07 — Isolated enantiomer vial spontaneously aligned left-handed during blind calibration.',
+      specimenLog: 'SPECIMEN PR-07 — Isolated enantiomer vial spontaneously aligned left-handed during blind calibration.',
     },
     altFacts: [
       {

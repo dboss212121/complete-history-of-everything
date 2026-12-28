@@ -1,7 +1,8 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { SplinterBranch, SplinterImageKey } from '../types/timeline';
 import { CryptoSigilSvg } from './CryptoSigilSvg';
+import { soundEngine } from '../utils/soundEngine';
 import eyeWheelImg from '../assets/splinters/splinter_eye_wheel.webp';
 import submergedRingsImg from '../assets/splinters/splinter_submerged_rings.webp';
 import specimenPlateImg from '../assets/splinters/splinter_specimen_plate.webp';
@@ -18,29 +19,50 @@ interface SplinterTrackProps {
 }
 
 /**
- * Horizontal alternate-timeline rail opened strictly from UV-only splinter arrows.
- * Drifts left-to-right from eerie divergence memos into textless unknown symbols
- * and unannotated monochrome artifact plates.
+ * Glitch-destabilized horizontal alternate-timeline schism opened strictly from
+ * UV-only arrows. Emits subtle shear bursts when scrolling or navigating left/right.
  */
 export const SplinterTrack: React.FC<SplinterTrackProps> = ({ branch, onClose }) => {
   const railRef = useRef<HTMLDivElement | null>(null);
+  const [jolting, setJolting] = useState(false);
+  const joltTimerRef = useRef<number | null>(null);
+
+  const triggerJolt = (chance = 0.72) => {
+    if (Math.random() > chance) return;
+    setJolting(true);
+    soundEngine.playGlitchStatic();
+    if (joltTimerRef.current) window.clearTimeout(joltTimerRef.current);
+    joltTimerRef.current = window.setTimeout(() => setJolting(false), 185);
+  };
+
+  useEffect(() => {
+    triggerJolt(1);
+    return () => {
+      if (joltTimerRef.current) window.clearTimeout(joltTimerRef.current);
+    };
+  }, []);
 
   const scrollByDir = (dir: -1 | 1) => {
     if (!railRef.current) return;
+    triggerJolt(0.9);
     railRef.current.scrollBy({ left: dir * 320, behavior: 'smooth' });
   };
 
+  const labelText = `⟿ NON-CANONICAL BRANCH ${branch.code}`;
+
   return (
     <div
-      className="splinter-track"
+      className={`splinter-track ${jolting ? 'is-schism-jolting' : ''}`}
       id={`splinter-track-${branch.id}`}
       role="region"
       aria-label={`Alternate timeline splinter branch ${branch.code}`}
     >
       <div className="splinter-header">
         <div className="splinter-title-row">
-          <span className="splinter-code-pill">⟿ NON-CANONICAL BRANCH {branch.code}</span>
-          <span className="splinter-hint">scroll horizontally →</span>
+          <span className="splinter-code-pill" data-text={labelText}>
+            {labelText}
+          </span>
+          <span className="splinter-hint">signal unstable · scroll horizontally →</span>
         </div>
 
         <div className="splinter-controls">
@@ -71,7 +93,13 @@ export const SplinterTrack: React.FC<SplinterTrackProps> = ({ branch, onClose })
         </div>
       </div>
 
-      <div className="splinter-rail" ref={railRef}>
+      <div
+        className="splinter-rail"
+        ref={railRef}
+        onScroll={() => {
+          if (!jolting) triggerJolt(0.22);
+        }}
+      >
         {branch.cards.map((card, idx) => (
           <div
             key={card.id}

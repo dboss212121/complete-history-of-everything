@@ -16,7 +16,7 @@ Live GitHub Pages mirror: **https://dboss212121.github.io/complete-history-of-ev
 The interface opens looking suspiciously legitimate. Scroll downward, poke around, or click **Archivist Tools** to wake the full suite:
 
 - **Elastic "Before T = 0" Overscroll:** Pull upward past the Big Bang (scroll wheel at the top, drag downward, or hold **Pull Above T = 0**) to fight rubber-band resistance and recover the Preceding Instance Stub.
-- **3D Reverse-Side Inspection:** Drag horizontally along any card header (or toggle **3D Inspect**) or click **Rotate Plate ⊘** to flip cards 180° and uncover **36+ reverse-side classified stamps & secret buttons**—starting with the **850 CE Gunpowder** plate (`THEY DON'T WANT YOU TO KNOW THIS`).
+- **3D Reverse-Side Inspection:** Drag horizontally in 3D—or quietly probe the upper-right corner of any plate—to flip cards 180° and uncover **39+ reverse-side classified stamps & secret buttons**—starting with the **850 CE Gunpowder** plate (`THEY DON'T WANT YOU TO KNOW THIS`).
 - **The BC → AD Glitch Zone:** Year `0? [ERR: UNALLOCATED]` warps gently with chromatic aberration and corrupted date notices to dodge controversy in style.
 - **8 Core Symbols + 12 Unexplainable Annex 9-Q Glyphs:** `?`, `⚠`, `👁`, `✦`, `⧖`, `❖`, `☍`, `⊘`, plus baffling mystery stamps (`⌬`, `⍉`, `⟁`, `꩜`, `⏣`, `🜏`, `⌘̸`, etc.) with circular bureaucratic tooltips. (See [`docs/ANNEX_9Q.md`](./docs/ANNEX_9Q.md) if you insist.)
 - **3-Click `[REDACTED]` Bars:** Peel black censorship bars open through escalating logged confirmations.

@@ -14,6 +14,7 @@ import {
   ChevronDown,
   ChevronUp,
   KeyRound,
+  LightbulbOff,
 } from 'lucide-react';
 import type { SymbolType } from '../types/timeline';
 import { CORE_SYMBOLS, getWatchlistLevel } from '../data/symbols';
@@ -44,6 +45,7 @@ interface ArchivalDeckProps {
   onRandomRabbitHole: () => void;
   onOpenLegend: () => void;
   onOpenWorkbench: () => void;
+  onToggleLightsOut: () => void;
   matchCount: number;
 }
 
@@ -73,6 +75,7 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
   onRandomRabbitHole,
   onOpenLegend,
   onOpenWorkbench,
+  onToggleLightsOut,
   matchCount,
 }) => {
   const [searchExpanded, setSearchExpanded] = useState(false);
@@ -213,6 +216,17 @@ export const ArchivalDeck: React.FC<ArchivalDeckProps> = ({
           >
             <Plus size={12} aria-hidden="true" />
             Workbench
+          </button>
+
+          <button
+            type="button"
+            id="toggle-lights-out-btn"
+            className="deck-btn"
+            onClick={onToggleLightsOut}
+            title="Turn off the lights"
+          >
+            <LightbulbOff size={12} aria-hidden="true" />
+            Lights
           </button>
 
           <button

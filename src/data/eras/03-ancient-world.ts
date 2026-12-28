@@ -30,7 +30,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Ground-penetrating radar confirms at least sixteen additional buried stone enclosures still untouched beneath wheat fields. Excavators are pacing themselves carefully.',
       watchlistDelta: 1,
-      scpLog: 'OBJ-771-C — Pillar carving refused radiocarbon curve reconciliation three consecutive cycles; stored under clean gravel.',
+      specimenLog: 'OBJ-771-C — Pillar carving refused radiocarbon curve reconciliation three consecutive cycles; stored under clean gravel.',
       theologyRef: 'DIV-REF: BIB-PSM121 (strange barometric shelter marking consistent with unverified divine-ref note — theoretical)',
     },
     altFacts: [
@@ -77,7 +77,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Plato cited Solon, who allegedly copied the account from Egyptian priests at Sais—the exact institution keeping multi-millennial flood inventories while neighboring Mediterranean ports submerged.',
       watchlistDelta: 2,
-      scpLog: 'FIRST ENCOUNTER // ANOMALY ATL-009 — Concentric bathymetric sonar echo; file retained under submerged-shelf hold.',
+      specimenLog: 'FIRST ENCOUNTER // ANOMALY ATL-009 — Concentric bathymetric sonar echo; file retained under submerged-shelf hold.',
       theologyRef: 'DIV-REF: BIB-GEN06 (pre-submergence coastal lineage claim — strictly theoretical)',
     },
     altFacts: [
@@ -297,7 +297,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Latitude of the apex: 29.9792458° N. Speed of light in vacuum: 299,792,458 m/s. Yes, meters were invented in 1790s France—which makes this either hilarious numerical coincidence or proof French surveyors owed somebody a huge favor.',
       watchlistDelta: 3,
-      scpLog: 'ASSET KR-402-B — Provisional acoustic hold initiated following 438 Hz emission near North Shaft plug.',
+      specimenLog: 'ASSET KR-402-B — Provisional acoustic hold initiated following 438 Hz emission near North Shaft plug.',
       theologyRef: 'DIV-REF: BIB-ISA19 (border-pillar geometric alignment cross-tagged strictly as historical coincidence)',
     },
     altFacts: [
@@ -445,7 +445,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
       stamp: 'UNCONFIRMED OVERLAP',
       heading: 'Secondary Coastal-Loss Cross-Reference (Thera / Atlantis)',
       body: 'While Thera’s eruption occurred roughly 8,000 years after 9,600 BCE, internal memos frequently conflate Minoan harbor engineering with the older submerged-ring account filed behind Meltwater Pulse 1B.',
-      scpLog: 'ANOMALY MC-1600 — Linear A tablet edge contains concentric ring stamp unmatched elsewhere in Aegean strata.',
+      specimenLog: 'ANOMALY MC-1600 — Linear A tablet edge contains concentric ring stamp unmatched elsewhere in Aegean strata.',
     },
     altFacts: [
       {
@@ -771,7 +771,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
       secretButtonReveal:
         'Partial micro-engraved text warns about "Venus retrogrades and eclipse colors." Still missing the troubleshooting page for what happens if dropped into the Aegean.',
       watchlistDelta: 1,
-      scpLog: 'ARTIFACT BX-33 — Corroded bronze differential gear emitted brief clockwise tick while unpowered in saline tray.',
+      specimenLog: 'ARTIFACT BX-33 — Corroded bronze differential gear emitted brief clockwise tick while unpowered in saline tray.',
     },
     altFacts: [
       {
