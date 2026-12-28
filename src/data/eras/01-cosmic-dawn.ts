@@ -15,6 +15,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
   {
     id: 't-zero-big-bang',
     era: 'cosmic-dawn',
+    visualMotif: 'milky-way',
     displayDate: '13.8 BYA · T = 0.000s',
     title: 'The Big Bang (Allegedly First Event)',
     officialSummary:
@@ -231,6 +232,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
   {
     id: 'carbon-atoms-triple-alpha',
     era: 'cosmic-dawn',
+    visualMotif: 'carbon-lattice',
     displayDate: '13.5 BYA',
     title: 'Carbon Atoms Synthesized (Triple-Alpha Process)',
     officialSummary:
@@ -319,6 +321,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
   {
     id: 'milky-way-coalesces',
     era: 'cosmic-dawn',
+    visualMotif: 'milky-way',
     displayDate: '12.5 BYA',
     title: 'The Milky Way Galaxy Assembles',
     officialSummary:
@@ -523,6 +526,13 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
     officialSummary:
       'As Earth’s crust cools beneath the boiling point of water, massive steam atmospheres rain down over millennia, pooling into the earliest liquid oceans.',
     locationOrDomain: 'Hadean Basins',
+    reverseSecret: {
+      stamp: 'BATHYMETRY ANNEX // UNVERIFIED',
+      heading: 'Abyssal Acoustic Anomalies & Sea-Monster Hold',
+      body: 'Deep-hydrophone arrays logged ultra-low vocalizations (1997 "Bloop", "Julia", "Upsweep") exceeding known baleen whale decibel ceilings. Official updates attribute them to icequakes—[REDACTED:though maritime logbooks spanning four centuries continue flagging non-cetacean silhouettes below 800m].',
+      specimenLog: 'HYDRO-097-B — Unexplained low-frequency echo persisted 6 minutes across Pacific basin.',
+      watchlistDelta: 1,
+    },
     altFacts: [
       {
         id: 'ocean-rain',
@@ -544,6 +554,15 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
         label: 'Outside Knowledge',
         title: 'Salinity Stays Weirdly Consistent',
         body: 'Rivers continuously wash fresh minerals into the ocean, yet sea salinity holds steady at roughly 3.5%—almost identical to the tonicity of human blood. Definitely nothing unsettling about bringing the ocean inside your skin.',
+      },
+      {
+        id: 'crypto-bloop-chip',
+        symbol: 'watchlist',
+        requiresFullNotes: true,
+        label: 'Abyssal Fauna',
+        title: 'Sea Monsters & The 1997 "Bloop" Hydrophone Spike',
+        body: 'Every maritime culture drew tentacled monsters before cameras existed—and over 75% of the seafloor remains unmapped today. Rotate this plate quietly if you want the unredacted hydrophone margin note.',
+        watchlistDelta: 1,
       },
     ],
   },

@@ -1,25 +1,20 @@
 import React, { useEffect, useRef } from 'react';
-import { SunMedium } from 'lucide-react';
 
 /**
- * Zero-re-render pointer tracker for the 365nm UV Blacklight flashlight.
- * Observes ALL `.uv-reveal-target` layers (front margin ink, back scattered
- * crypto-hieroglyphics, UV-only era divider stamps, and Splinter triggers).
- * Handles mirrored X calculation inside 3D-rotated back faces cleanly.
+ * Handheld 365nm UV Blacklight spotlight only — zero "keep totally on" floodlight.
+ * Sweep the cursor across era seams, margins, card backs, and Splinter edges
+ * to illuminate invisible markings. Uses `requestAnimationFrame` + IntersectionObserver
+ * for zero-re-render tracking and handles mirrored X on 3D-rotated back faces.
  */
 
 interface UvBlacklightOverlayProps {
   active: boolean;
-  floodMode: boolean;
   refreshKey: string;
-  onToggleFlood: () => void;
 }
 
 export const UvBlacklightOverlay: React.FC<UvBlacklightOverlayProps> = ({
   active,
-  floodMode,
   refreshKey,
-  onToggleFlood,
 }) => {
   const vignetteRef = useRef<HTMLDivElement | null>(null);
 
@@ -89,20 +84,5 @@ export const UvBlacklightOverlay: React.FC<UvBlacklightOverlayProps> = ({
 
   if (!active) return null;
 
-  return (
-    <>
-      {!floodMode && <div ref={vignetteRef} className="uv-room-vignette" aria-hidden="true" />}
-      <button
-        type="button"
-        id="uv-flood-toggle-btn"
-        className="uv-touch-banner"
-        onClick={onToggleFlood}
-      >
-        <SunMedium size={14} aria-hidden="true" />
-        {floodMode
-          ? '365nm Flood ON — Click for Spotlight Beam'
-          : '365nm UV Active — Sweep Seam/Back or Click to Flood'}
-      </button>
-    </>
-  );
+  return <div ref={vignetteRef} className="uv-room-vignette" aria-hidden="true" />;
 };

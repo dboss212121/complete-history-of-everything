@@ -17,6 +17,7 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
   {
     id: 'bc-ad-glitch',
     era: 'glitch-medieval',
+    visualMotif: 'broken-dial',
     displayDate: '0? [ERR: UNALLOCATED]',
     title: '▓▓ BC ⟿ AD Transition [SIGNAL UNSTABLE] ▓▓',
     officialSummary:
@@ -238,6 +239,7 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
   {
     id: 'gunpowder-outside-knowledge',
     era: 'glitch-medieval',
+    visualMotif: 'alchemical-spark',
     displayDate: '850 CE',
     title: 'Gunpowder Formulated in Tang Dynasty Labs',
     officialSummary:
@@ -302,6 +304,13 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
     officialSummary:
       'Leif Erikson and Norse voyagers land at L’Anse aux Meadows in Newfoundland—nearly five centuries before Columbus—establishing brief timber outposts.',
     locationOrDomain: 'Newfoundland',
+    reverseSecret: {
+      stamp: 'NORTH ATLANTIC LOG // 1000 CE',
+      heading: 'Hafgufa & Kraken Maritime Advisories',
+      body: 'Norse sagas and the *Konungs skuggsjá* warn navigators of immense island-backed sea monsters trapping fish schools vertically before submerging. [REDACTED:Modern biologists finally filmed trap-feeding whales and giant squid—yet several 17th-century deck sketches still include too many arms.]',
+      specimenLog: 'MAR-1004-K — Crew reported bioluminescent wake wider than two knarr hulls under flat calm.',
+      watchlistDelta: 1,
+    },
     altFacts: [
       {
         id: 'vik-maps',
@@ -410,6 +419,13 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
     officialSummary:
       'Genghis and Ögedei Khan establish a relay postal network of fresh horses spanning from Eastern Europe to the Pacific, carrying dispatches up to 300 kilometers a day.',
     locationOrDomain: 'Eurasian Steppe',
+    reverseSecret: {
+      stamp: 'STEPPE COURIER ADVISORY',
+      heading: 'Gobi Sand Hazard — "Olgoi-Khorkhoi"',
+      body: 'Relay riders skirting the southern Gobi avoided crimson dune hollows during humid summer storms, reporting legless scarlet burrows discharging sharp electrostatic shocks. [REDACTED:Known informally as the Mongolian Death Worm; survey teams declined digging deeper than two feet.]',
+      specimenLog: 'STEPPE-1240-W — Unconfirmed dry-sand thermal spike; horses refused transit for 4 km.',
+      watchlistDelta: 1,
+    },
     altFacts: [
       {
         id: 'yam-bandwidth',

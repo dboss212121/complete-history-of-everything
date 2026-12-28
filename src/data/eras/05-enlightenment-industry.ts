@@ -84,6 +84,7 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
   {
     id: 'bavarian-illuminati',
     era: 'enlightenment',
+    visualMotif: 'lodge-seal',
     displayDate: 'May 1, 1776',
     title: 'The Bavarian Illuminati Founded',
     officialSummary:
@@ -211,6 +212,13 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
     officialSummary:
       'Speculative Freemasonry formalizes in London (1717) and spreads across Atlantic elites, influencing civic architecture including Pierre L’Enfant’s street geometry for Washington, D.C.',
     locationOrDomain: 'London & Washington, D.C.',
+    reverseSecret: {
+      stamp: 'PINE BARRENS FIELD NOTE',
+      heading: '1735 Leeds Point Anomaly ("Jersey Devil")',
+      body: 'Regional gazettes from 1735 onward—culminating in the 1909 week of hundreds of witnesses—catalog narrow cloven hoofprints running cleanly across frozen New Jersey swamps and abruptly ending atop pitched cedar roofs. [REDACTED:State officials blamed kangaroos with painted wings.]',
+      specimenLog: 'PB-1735-J — Rooftop track spacing impossible for quadruped gait; zero nesting debris.',
+      watchlistDelta: 1,
+    },
     altFacts: [
       {
         id: 'fm-pentagram',
@@ -245,6 +253,13 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
     officialSummary:
       'Joseph and Jacques Montgolfier launch paper-and-silk balloons above Paris carrying a sheep, a duck, and a rooster—followed weeks later by human passengers.',
     locationOrDomain: 'Paris, France',
+    reverseSecret: {
+      stamp: 'PRE-AVIATION SKY RECORD',
+      heading: 'Thunderbird & Giant Winged Sightings',
+      body: 'Frontier newspapers and oral histories across the Plains describe dark-winged silhouettes spanning 4–6 meters riding storm updrafts decades prior to steel monoplanes. [REDACTED:Curiously, the classic 1890 Arizona photo nobody can cleanly relocate keeps popping up in everyone’s false memory.]',
+      specimenLog: 'AIR-1784-T — Silent wing shadow recorded 12 seconds over wet prairie; zero feather drop.',
+      watchlistDelta: 1,
+    },
     altFacts: [
       {
         id: 'bal-animals',
@@ -458,6 +473,7 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
   {
     id: 'nikola-tesla-wardenclyffe',
     era: 'enlightenment',
+    visualMotif: 'wardenclyffe',
     displayDate: '1901 CE',
     title: 'Nikola Tesla Begins Wardenclyffe Tower',
     officialSummary:

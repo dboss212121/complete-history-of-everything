@@ -5,6 +5,7 @@ import { getMysteryGlyphEntry, getSymbolMeta } from '../data/symbols';
 import { RedactedText } from './RedactedText';
 import { CryptoSigilSvg } from './CryptoSigilSvg';
 import { SplinterTrack } from './SplinterTrack';
+import { CardBackdropArt } from './CardBackdropArt';
 import { soundEngine } from '../utils/soundEngine';
 
 /**
@@ -237,7 +238,13 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
         onPointerCancel={inspect3dMode ? endDrag : undefined}
       >
         {/* ─── FRONT PLATE ─────────────────────────────────────────────────── */}
-        <div className="node-plate-face node-plate-front">
+        <div
+          className={`node-plate-face node-plate-front ${
+            node.visualMotif ? `has-motif motif-surface-${node.visualMotif}` : 'is-matte-plate'
+          }`}
+        >
+          {node.visualMotif && <CardBackdropArt motif={node.visualMotif} />}
+
           {/* Completely invisible corner flip target — no visual indicator or cursor giveaway */}
           <button
             type="button"
@@ -445,111 +452,143 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
           )}
 
           {node.uvMarginNote && (
-            <div className="uv-ink-note uv-reveal-target" aria-label="Invisible ink margin note">
-              [UV INK] {node.uvMarginNote}
+            <div className="uv-ink-note uv-reveal-target" aria-label="Invisible margin annotation">
+              {node.uvMarginNote}
             </div>
           )}
         </div>
 
         {/* ─── REVERSE SIDE PLATE (3D FLIP) ────────────────────────────────── */}
-        <div
-          className="node-plate-face node-plate-back"
-          aria-hidden={!flipped}
-        >
-          {/* Random UV-only crypto-hieroglyphics scattered across BOTH blank and classified backs */}
-          <div className="uv-back-sigils uv-reveal-target" data-uv-mirrored="true" aria-hidden="true">
-            <div className="uv-sigil-slot slot-a" style={{ transform: `rotate(${sigilRotA}deg)` }}>
-              <CryptoSigilSvg seed={nodeHash + 11} variant="margin-scatter" />
-            </div>
-            <div className="uv-sigil-slot slot-b" style={{ transform: `rotate(${sigilRotB}deg)` }}>
-              <CryptoSigilSvg seed={nodeHash + 73} variant="margin-scatter" />
-            </div>
-          </div>
+        {(() => {
+          const isErasedBlank = !node.reverseSecret && nodeHash % 5 < 2;
+          const sigilLayout = `layout-${nodeHash % 4}`;
+          return (
+            <div
+              className={`node-plate-face node-plate-back ${isErasedBlank ? 'is-erased-blank' : ''}`}
+              aria-hidden={!flipped}
+            >
+              {/* Varied UV-only crypto-hieroglyphics across 6 connected sigil families */}
+              <div
+                className={`uv-back-sigils uv-reveal-target ${sigilLayout}`}
+                data-uv-mirrored="true"
+                aria-hidden="true"
+              >
+                <div className="uv-sigil-slot slot-a" style={{ transform: `rotate(${sigilRotA}deg)` }}>
+                  <CryptoSigilSvg seed={nodeHash} variant="margin-scatter" />
+                </div>
+                <div className="uv-sigil-slot slot-b" style={{ transform: `rotate(${sigilRotB}deg)` }}>
+                  <CryptoSigilSvg seed={nodeHash + 3} variant="margin-scatter" />
+                </div>
+              </div>
 
-          <div style={{ position: 'relative', zIndex: 2 }}>
-            <span className={`back-stamp ${node.reverseSecret ? '' : 'is-plain'}`}>
-              {node.reverseSecret ? node.reverseSecret.stamp : 'VERSO · UNPRINTED'}
-            </span>
-
-            {node.reverseSecret ? (
-              <>
-                <h4>{node.reverseSecret.heading}</h4>
-                <p>
-                  <RedactedText
-                    text={node.reverseSecret.body}
-                    onUnredact={(excerpt) => {
-                      onUserInteraction(`unredacted verso (${node.id})`);
-                      onWatchlistBump(
-                        1,
-                        `Unredacted reverse side of "${node.title}"`,
-                        `Back-face redaction lifted ("${excerpt}…").`
-                      );
-                    }}
+              {isErasedBlank ? (
+                <>
+                  {/* Literally erased — zero words, zero stamps, zero folio labels */}
+                  <button
+                    type="button"
+                    className="erased-return-hotspot"
+                    onClick={handleToggleFlip}
+                    aria-label={`Return ${node.title} to front`}
                   />
-                </p>
+                  <button
+                    type="button"
+                    className="erased-ghost-return"
+                    onClick={handleToggleFlip}
+                    aria-label="Return to front"
+                  >
+                    ↺
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div style={{ position: 'relative', zIndex: 2 }}>
+                    <span className={`back-stamp ${node.reverseSecret ? '' : 'is-plain'}`}>
+                      {node.reverseSecret ? node.reverseSecret.stamp : 'VERSO · UNPRINTED'}
+                    </span>
 
-                {node.reverseSecret.specimenLog && (
-                  <div className="specimen-stamp-line">{node.reverseSecret.specimenLog}</div>
-                )}
+                    {node.reverseSecret ? (
+                      <>
+                        <h4>{node.reverseSecret.heading}</h4>
+                        <p>
+                          <RedactedText
+                            text={node.reverseSecret.body}
+                            onUnredact={(excerpt) => {
+                              onUserInteraction(`unredacted verso (${node.id})`);
+                              onWatchlistBump(
+                                1,
+                                `Unredacted reverse side of "${node.title}"`,
+                                `Back-face redaction lifted ("${excerpt}…").`
+                              );
+                            }}
+                          />
+                        </p>
 
-                {node.reverseSecret.theologyRef && (
-                  <div className="theo-ref-line">{node.reverseSecret.theologyRef}</div>
-                )}
+                        {node.reverseSecret.specimenLog && (
+                          <div className="specimen-stamp-line">{node.reverseSecret.specimenLog}</div>
+                        )}
 
-                {node.reverseSecret.secretButtonLabel && (
-                  <div style={{ marginTop: '0.75rem' }}>
-                    <button
-                      type="button"
-                      id={`secret-btn-${node.id}`}
-                      className="secret-reveal-btn"
-                      onClick={() => {
-                        const next = !secretRevealed;
-                        setSecretRevealed(next);
-                        if (next) {
-                          soundEngine.playGeigerClick();
-                          onUserInteraction(`pressed secret button (${node.id})`);
-                          onWatchlistBump(
-                            2,
-                            `Pressed classified reverse button on "${node.title}"`,
-                            `Classified memo opened: ${node.reverseSecret?.secretButtonLabel}.`
-                          );
-                        }
-                      }}
-                    >
-                      {secretRevealed ? (
-                        <Unlock size={13} aria-hidden="true" />
-                      ) : (
-                        <Lock size={13} aria-hidden="true" />
-                      )}
-                      {node.reverseSecret.secretButtonLabel}
-                    </button>
+                        {node.reverseSecret.theologyRef && (
+                          <div className="theo-ref-line">{node.reverseSecret.theologyRef}</div>
+                        )}
 
-                    {secretRevealed && node.reverseSecret.secretButtonReveal && (
-                      <div className="secret-reveal-box" id={`secret-reveal-${node.id}`}>
-                        {node.reverseSecret.secretButtonReveal}
-                      </div>
+                        {node.reverseSecret.secretButtonLabel && (
+                          <div style={{ marginTop: '0.75rem' }}>
+                            <button
+                              type="button"
+                              id={`secret-btn-${node.id}`}
+                              className="secret-reveal-btn"
+                              onClick={() => {
+                                const next = !secretRevealed;
+                                setSecretRevealed(next);
+                                if (next) {
+                                  soundEngine.playGeigerClick();
+                                  onUserInteraction(`pressed secret button (${node.id})`);
+                                  onWatchlistBump(
+                                    2,
+                                    `Pressed classified reverse button on "${node.title}"`,
+                                    `Classified memo opened: ${node.reverseSecret?.secretButtonLabel}.`
+                                  );
+                                }
+                              }}
+                            >
+                              {secretRevealed ? (
+                                <Unlock size={13} aria-hidden="true" />
+                              ) : (
+                                <Lock size={13} aria-hidden="true" />
+                              )}
+                              {node.reverseSecret.secretButtonLabel}
+                            </button>
+
+                            {secretRevealed && node.reverseSecret.secretButtonReveal && (
+                              <div className="secret-reveal-box" id={`secret-reveal-${node.id}`}>
+                                {node.reverseSecret.secretButtonReveal}
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <p className="blank-verso-line">{blankVersoLine}</p>
                     )}
                   </div>
-                )}
-              </>
-            ) : (
-              <p className="blank-verso-line">{blankVersoLine}</p>
-            )}
-          </div>
 
-          <div className="back-folio-footer" style={{ position: 'relative', zIndex: 2 }}>
-            <span>FOLIO REV · {node.id.toUpperCase()}</span>
-            <button
-              type="button"
-              className="node-rotate-btn"
-              style={{ color: 'inherit', borderColor: 'currentColor' }}
-              onClick={handleToggleFlip}
-            >
-              <RotateCw size={12} aria-hidden="true" />
-              Return to Front
-            </button>
-          </div>
-        </div>
+                  <div className="back-folio-footer" style={{ position: 'relative', zIndex: 2 }}>
+                    <span>FOLIO REV · {node.id.toUpperCase()}</span>
+                    <button
+                      type="button"
+                      className="node-rotate-btn"
+                      style={{ color: 'inherit', borderColor: 'currentColor' }}
+                      onClick={handleToggleFlip}
+                    >
+                      <RotateCw size={12} aria-hidden="true" />
+                      Return to Front
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          );
+        })()}
       </div>
 
       {/* Inline horizontal alternate-timeline Splinter track */}

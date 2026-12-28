@@ -924,10 +924,6 @@
   );
 }
 
-.archive-shell.is-uv-active.is-uv-flood .uv-ink-note {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
 
 .uv-room-vignette {
   position: fixed;
@@ -942,24 +938,6 @@
   );
 }
 
-.uv-touch-banner {
-  position: fixed;
-  left: 50%;
-  bottom: 6.8rem;
-  transform: translateX(-50%);
-  z-index: calc(var(--z-uv) + 1);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.9rem;
-  background: #0d1c1e;
-  color: var(--uv-lime);
-  border: 1px solid var(--uv-cyan);
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  cursor: pointer;
-}
 
 /* ─── Red-String Conspiracy Web Overlay ───────────────────────────────────── */
 .red-string-svg {
@@ -1708,10 +1686,6 @@
   );
 }
 
-.archive-shell.is-uv-active.is-uv-flood .uv-era-stamp {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
 
 .uv-stamp-code {
   font-family: var(--font-mono);
@@ -1781,10 +1755,6 @@
   );
 }
 
-.archive-shell.is-uv-active.is-uv-flood .uv-back-sigils {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
 
 .uv-sigil-slot {
   position: absolute;
@@ -2525,4 +2495,196 @@
 
 .splinter-artifact-img {
   transition: filter 160ms ease, transform 160ms ease;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+ * v4 POLISH STYLES
+ * - Showcase Card Backdrop Art (Milky Way WebP + 11 SVG Museum Engravings)
+ * - 4 Varied UV Sigil Layouts (6 Connected Families)
+ * - Truly Blank / "Erased" Verso Card Backs
+ * - Subtle Pulsing UV Splinter Arrow Cue
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+/* Lift foreground card content cleanly above optional backdrop illustrations */
+.node-plate-front > *:not(.card-backdrop-art):not(.hidden-flip-hotspot) {
+  position: relative;
+  z-index: 2;
+}
+
+.node-plate-front.is-matte-plate {
+  opacity: 0.94;
+}
+
+.node-plate-front.has-motif {
+  overflow: hidden;
+}
+
+.card-backdrop-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+  color: var(--accent-primary);
+  opacity: 0.16;
+}
+
+.card-backdrop-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.card-backdrop-art.motif-dinosaurs {
+  opacity: 0.24;
+  color: #d9a468;
+}
+
+.card-backdrop-art.motif-pyramids,
+.card-backdrop-art.motif-submerged-contours,
+.card-backdrop-art.motif-broken-dial,
+.card-backdrop-art.motif-alchemical-spark,
+.card-backdrop-art.motif-lodge-seal,
+.card-backdrop-art.motif-wardenclyffe {
+  opacity: 0.14;
+}
+
+.card-backdrop-art.motif-milky-way {
+  opacity: 0.72;
+}
+
+.backdrop-milky-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.65) 48%, #000 100%);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.65) 48%, #000 100%);
+}
+
+/* Give showcase Milky Way plates extra contrast and celestial rim depth */
+.node-plate-front.motif-surface-milky-way {
+  background: #080d14;
+  border-color: rgba(215, 178, 109, 0.42);
+}
+
+.node-plate-front.motif-surface-milky-way .node-summary,
+.node-plate-front.motif-surface-milky-way .node-domain {
+  color: #d3dce4;
+}
+
+.node-plate-front.motif-surface-dinosaurs {
+  border-color: rgba(201, 136, 75, 0.56);
+}
+
+/* ─── 4 Varied Back-of-Card UV Sigil Layouts ─────────────────────────────── */
+.uv-back-sigils.layout-0 .slot-a {
+  top: 10px;
+  right: 18px;
+  left: auto;
+  bottom: auto;
+}
+.uv-back-sigils.layout-0 .slot-b {
+  bottom: 20px;
+  left: 16px;
+  right: auto;
+  top: auto;
+}
+
+.uv-back-sigils.layout-1 .slot-a {
+  top: 16px;
+  left: 22px;
+  right: auto;
+  bottom: auto;
+}
+.uv-back-sigils.layout-1 .slot-b {
+  top: 44%;
+  right: 26px;
+  left: auto;
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+.uv-back-sigils.layout-2 .slot-a {
+  bottom: 22px;
+  right: 28px;
+  top: auto;
+  left: auto;
+}
+.uv-back-sigils.layout-2 .slot-b {
+  top: 32%;
+  left: 24px;
+  right: auto;
+  bottom: auto;
+}
+
+.uv-back-sigils.layout-3 .slot-a {
+  top: 18px;
+  left: 52%;
+  right: auto;
+  bottom: auto;
+}
+.uv-back-sigils.layout-3 .slot-b {
+  bottom: 14px;
+  left: 34%;
+  right: auto;
+  top: auto;
+}
+
+/* ─── Truly Blank / "Erased" Verso Cardstock ─────────────────────────────── */
+.node-plate-back.is-erased-blank {
+  min-height: 180px;
+  justify-content: center;
+  align-items: center;
+  background-image: none;
+}
+
+.erased-return-hotspot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 62px;
+  height: 46px;
+  background: transparent;
+  border: none;
+  opacity: 0;
+  cursor: default;
+  z-index: 4;
+}
+
+.erased-ghost-return {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 5;
+  background: transparent;
+  border: none;
+  color: inherit;
+  opacity: 0.14;
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 0.35rem;
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+
+.node-plate-back.is-erased-blank:hover .erased-ghost-return,
+.erased-ghost-return:focus-visible {
+  opacity: 0.65;
+}
+
+/* Subtle pulsing UV glow on the 7 Splinter anchor triggers when UV beam is ON */
+.archive-shell.is-uv-active .uv-splinter-trigger {
+  animation: splinter-uv-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes splinter-uv-pulse {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(84, 246, 220, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(183, 255, 100, 0.55);
+  }
 }

@@ -91,6 +91,20 @@ export interface ReverseSideSecret {
   theologyRef?: string;
 }
 
+export type CardVisualMotif =
+  | 'milky-way'
+  | 'carbon-lattice'
+  | 'dinosaurs'
+  | 'submerged-contours'
+  | 'pyramids'
+  | 'broken-dial'
+  | 'alchemical-spark'
+  | 'lodge-seal'
+  | 'wardenclyffe'
+  | 'polar-radar'
+  | 'lunar-trajectory'
+  | 'orbital-flyby';
+
 export interface TimelineNode {
   /** Canonical node ID (used for anchor jumps, URL hashes, and red-string threads). */
   id: string;
@@ -109,6 +123,8 @@ export interface TimelineNode {
   isGlitchZone?: boolean;
   /** Optional clearance wall gating future plates on Pass 1 vs. Pass 2. */
   futureGate?: 'level-4' | 'omega-9';
+  /** Optional understated museum-plate backdrop illustration for showcase milestones. */
+  visualMotif?: CardVisualMotif;
   /** Alternative facts & conspiracy notes attached to this milestone. */
   altFacts: AltFact[];
   /** Invisible fluorescent ink margin note revealed under the UV Blacklight beam. */

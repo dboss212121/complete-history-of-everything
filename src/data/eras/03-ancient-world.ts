@@ -62,6 +62,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
   {
     id: 'meltwater-pulse-1b',
     era: 'ancient',
+    visualMotif: 'submerged-contours',
     displayDate: '9,600 BCE',
     title: 'Meltwater Pulse 1B & Global Coastal Submergence',
     officialSummary:
@@ -282,6 +283,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
   {
     id: 'ancient-egypt-pyramids',
     era: 'ancient',
+    visualMotif: 'pyramids',
     displayDate: '2,580 BCE',
     title: 'Ancient Egypt & The Great Pyramid of Giza',
     officialSummary:

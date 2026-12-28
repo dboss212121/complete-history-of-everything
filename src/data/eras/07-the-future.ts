@@ -14,6 +14,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
   {
     id: '2029-apophis-flyby',
     era: 'future-reboot',
+    visualMotif: 'orbital-flyby',
     displayDate: 'April 13, 2029',
     title: 'Asteroid 99942 Apophis Skims Earth',
     officialSummary:

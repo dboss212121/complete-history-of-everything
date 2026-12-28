@@ -73,7 +73,6 @@ export function App() {
 
   // Interactive conspiracy tools
   const [uvActive, setUvActive] = useState(false);
-  const [uvFlood, setUvFlood] = useState(false);
   const [threadsActive, setThreadsActive] = useState(false);
   const [inspect3dMode, setInspect3dMode] = useState(false);
   const [consensusOnly, setConsensusOnly] = useState(false);
@@ -436,7 +435,6 @@ export function App() {
       className={[
         'archive-shell',
         uvActive ? 'is-uv-active' : '',
-        uvActive && uvFlood ? 'is-uv-flood' : '',
       ]
         .filter(Boolean)
         .join(' ')}
@@ -610,7 +608,6 @@ export function App() {
             recordInteraction(next ? `365nm UV active (${activeEra})` : '365nm UV extinguished');
             return next;
           });
-          setUvFlood(false);
         }}
         threadsActive={threadsActive}
         onToggleThreads={() => {
@@ -690,14 +687,7 @@ export function App() {
 
       <UvBlacklightOverlay
         active={uvActive}
-        floodMode={uvFlood}
-        refreshKey={`${fullNotesAccess}-${filteredNodes.length}-${uvFlood}`}
-        onToggleFlood={() => {
-          setUvFlood((v) => {
-            recordInteraction(!v ? 'UV room floodlight engaged' : 'UV spotlight restored');
-            return !v;
-          });
-        }}
+        refreshKey={`${fullNotesAccess}-${filteredNodes.length}`}
       />
 
       <WatcherLog

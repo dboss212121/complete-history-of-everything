@@ -390,6 +390,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
   {
     id: 'dinosaurs',
     era: 'prehistory',
+    visualMotif: 'dinosaurs',
     displayDate: '233 → 66 MYA',
     title: 'Mesozoic Era & Reign of the Dinosaurs',
     officialSummary:
@@ -551,6 +552,13 @@ export const PREHISTORY_NODES: TimelineNode[] = [
       'A roughly 10-kilometer bolide strikes the Yucatán Peninsula at tremendous velocity, leaving an iridium-rich clay layer globally and ending the non-avian dinosaur reign.',
     locationOrDomain: 'Yucatán Shelf',
     uvMarginNote: 'Exact sulfur target. Zero collateral damage to small burrowing shrews. Clean wipe.',
+    reverseSecret: {
+      stamp: 'FRESHWATER EXCEPTION LOG',
+      heading: 'Surviving Aquatic Silhouettes (Glacial Lochs)',
+      body: 'Deep, silt-darkened glacial lakes (Loch Ness, Lake Champlain, Lake Nahuel Huapi) repeatedly return transient sonar targets moving counter-current between thermoclines. [REDACTED:If non-avian marine reptiles missed the 66 MYA removal pass, cold northern basins are the exact place they would stay quiet.]',
+      specimenLog: 'INSTANCE LN-1934 — Sonar sweep logged 8-meter arc beneath peat-dark water; surface calm.',
+      watchlistDelta: 1,
+    },
     altFacts: [
       {
         id: 'chic-iridium',
@@ -617,6 +625,13 @@ export const PREHISTORY_NODES: TimelineNode[] = [
     officialSummary:
       'Across shifting African savannas, ancestral hominins transition to habitual bipedalism, freeing their hands for tools while gradually expanding cranial capacity.',
     locationOrDomain: 'East African Rift',
+    reverseSecret: {
+      stamp: 'UNINDEXED HOMININ FILE',
+      heading: 'Relict Bipedal Trackways — Bigfoot / Sasquatch / Yeti',
+      body: 'Across Pacific Northwest temperate rainforests and Himalayan snowlines, plaster casts record 43 cm dermal-ridged bipedal footprints exhibiting mid-tarsal flex absent in human arches or known bears. [REDACTED:Zero confirmed skeletal recoveries; curiously, every modern lens still switches to 240p whenever one crosses a logging road.]',
+      specimenLog: 'SPECIMEN PNW-67 — High-stride bipedal audio knock logged 02:14 PST; thermal trail vanished at tree line.',
+      watchlistDelta: 1,
+    },
     altFacts: [
       {
         id: 'hom-back-pain',
@@ -639,6 +654,14 @@ export const PREHISTORY_NODES: TimelineNode[] = [
         title: 'Human Brains Tripled in Size Suspiciously Fast',
         body: 'From roughly 2.5 MYA to 300,000 years ago, hominin cranial volume vaulted upward far faster than standard mammalian averages. Cooking, social gossip, mushrooms, or [REDACTED:a quiet midnight firmware flag] all remain hotly argued.',
         watchlistDelta: 1,
+      },
+      {
+        id: 'crypto-bigfoot-chip',
+        symbol: 'outside-knowledge',
+        requiresFullNotes: true,
+        label: 'Timberline Note',
+        title: 'Residual Bipedalism? (Sasquatch / Yeti)',
+        body: 'Anthropologists point to extinct *Gigantopithecus* standing three meters tall alongside humans in Asia. Check the reverse face for why forest service plaster casts still annoy primate anatomists.',
       },
     ],
   },

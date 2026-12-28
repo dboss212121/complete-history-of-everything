@@ -82,6 +82,7 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
   {
     id: 'wwii-occult-tech',
     era: 'modern-dossier',
+    visualMotif: 'polar-radar',
     displayDate: '1939 → 1947 CE',
     title: 'WWII — Strange Science, Occult Projects & Secret Tech',
     officialSummary:
@@ -282,6 +283,13 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
     officialSummary:
       'CIA surveyors choose a remote dry lakebed in Nevada to test high-altitude reconnaissance aircraft including the U-2, A-12 Oxcart, and stealth prototypes—refusing to publicly confirm the base’s existence until 2013.',
     locationOrDomain: 'Lincoln County, Nevada',
+    reverseSecret: {
+      stamp: 'POINT PLEASANT ANNEX // 1966',
+      heading: 'Mothman & The Silver Bridge Window',
+      body: 'Between November 1966 and December 1967, over one hundred West Virginia residents near abandoned WWII TNT bunkers logged a wing-folded two-meter biped sporting reflective crimson eyes pursuing sedans at 100 mph—ending abruptly the week the Silver Bridge collapsed. [REDACTED:Sandhill cranes do not outrun Chevrolets with their wings locked.]',
+      specimenLog: 'WV-1966-M — Radio static burst accompanied rooftop silhouette; eye reflection measured non-tapetum.',
+      watchlistDelta: 2,
+    },
     altFacts: [
       {
         id: 'a51-2013',
@@ -303,6 +311,15 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
         label: 'Watchlist Hazard',
         title: 'The 2019 "Naruto Run" Peace Treaty',
         body: 'Two million people RSVP’d to sprint sideways at the front gate in 2019 hoping bullets would miss. Roughly 150 showed up, threw a lovely music festival, and bonded with slightly amused base guards.',
+        watchlistDelta: 1,
+      },
+      {
+        id: 'crypto-mothman-chip',
+        symbol: 'redacted',
+        requiresFullNotes: true,
+        label: '1966–67 Annex',
+        title: 'Point Pleasant Winged Sightings (Mothman)',
+        body: 'Unconnected to Nevada deserts—except both files landed in the same weird [REDACTED:1966 federal binder alongside unverified "men in dark wool hats" asking witnesses for polaroids].',
         watchlistDelta: 1,
       },
     ],
@@ -408,6 +425,7 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
   {
     id: 'apollo-11-moon-landing',
     era: 'modern-dossier',
+    visualMotif: 'lunar-trajectory',
     displayDate: 'July 20, 1969',
     title: 'Apollo 11 Lunar Landing',
     officialSummary:
@@ -632,6 +650,15 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
         label: 'Academic Footnote',
         title: 'They Put a Literal Talking Animatronic Gargoyle in the Terminal',
         body: 'Tired of answering conspiracy emails, Denver Airport mounted a wisecracking animated gargoyle inside a suitcase joking straight at tourists about lizard tunnels. Best PR judo of the decade.',
+      },
+      {
+        id: 'crypto-chupacabra-chip',
+        symbol: 'watchlist',
+        requiresFullNotes: true,
+        label: '1995 Field File',
+        title: 'Simultaneous 1995 Puerto Rico Chupacabra Reports',
+        body: 'The exact spring Denver opened its subterranean corridors, rural Puerto Rico logged bizarre spiny-dorsal silhouettes and drained livestock leaving twin puncture marks. Texas wildlife agencies later pinned everything neatly on coyotes with mange—and closed the binder suspiciously fast.',
+        watchlistDelta: 1,
       },
     ],
   },
