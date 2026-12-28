@@ -1,0 +1,61 @@
+# ╔══════════════════════════════════════════════════════════════════════════╗
+# ║  DEPARTMENT OF CHRONOLOGICAL CONTINUITY — PAGES DEPLOYMENT WORKFLOW      ║
+# ║  Deploys `dist/` cleanly to GitHub Pages on push to `main`.              ║
+# ║  If this job skips Years 614–911 CE, that is expected behavior.          ║
+# ╚══════════════════════════════════════════════════════════════════════════╝
+name: Deploy Archive to GitHub Pages
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout archive mirror
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies (no pigeons included)
+        run: npm ci
+
+      - name: Verify chronological integrity
+        run: npm run validate
+
+      - name: Build production plates
+        run: npm run build
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact from Drawer B
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Publish mirror to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

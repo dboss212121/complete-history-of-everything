@@ -1,0 +1,500 @@
+import type { TimelineNode } from '../../types/timeline';
+
+/**
+ * ╔══════════════════════════════════════════════════════════════════════════╗
+ * ║  ERA VII: THE FUTURE & SCHEDULED REBOOT (2027 CE → 10¹⁰⁰ AD)             ║
+ * ║  Clearance: FORWARD TELEMETRY (Provisional Estimates Only)               ║
+ * ║                                                                          ║
+ * ║  NOTE: If you are reading this from 2048 and the Moon actually bounced   ║
+ * ║  a check, please open a GitHub issue labeled `priority: orbital`.        ║
+ * ╚══════════════════════════════════════════════════════════════════════════╝
+ */
+
+export const FUTURE_REBOOT_NODES: TimelineNode[] = [
+  {
+    id: '2029-apophis-flyby',
+    era: 'future-reboot',
+    displayDate: 'April 13, 2029',
+    title: 'Asteroid 99942 Apophis Skims Earth',
+    officialSummary:
+      'A 340-meter rocky asteroid swings safely within 32,000 kilometers of Earth’s surface—passing closer than geostationary TV satellites and shining visibly across the Eastern Hemisphere.',
+    locationOrDomain: 'Geosynchronous Belt',
+    altFacts: [
+      {
+        id: 'apo29-friday',
+        symbol: 'chronology-anomaly',
+        label: 'Chronology Anomaly',
+        title: 'Yes — It Really Falls on a Friday the 13th',
+        body: 'Named after an Egyptian serpent of chaos, arriving literally on Friday, April 13, 2029 inside our satellite belt. Astronomers assure us zero risk of impact—just terrific screenwriting.',
+      },
+      {
+        id: 'apo29-check',
+        symbol: 'outside-knowledge',
+        label: 'Outside Knowledge',
+        title: 'Earth’s Gravity Will Audibly Stretch the Rock',
+        body: 'As Apophis skims past, terrestrial tides will reshape its surface rubble and trigger tiny asteroid-quakes. Think of it as Earth politely tapping a visitor on the shoulder.',
+      },
+      {
+        id: 'apo29-tv',
+        symbol: 'footnote',
+        label: 'Academic Footnote',
+        title: 'Mild Risk to Pay-Per-View Packages',
+        body: 'Officials promise zero casualties—though nobody guaranteed your favorite sports channel won’t blink sideways for four seconds.',
+      },
+    ],
+  },
+  {
+    id: '2031-avian-firmware-update',
+    era: 'future-reboot',
+    displayDate: 'Spring 2031 CE',
+    title: 'The Great Avian Firmware Update (v20.31)',
+    officialSummary:
+      'Routine spring migratory shifts coincide worldwide with unusually synchronized flocks hovering awkwardly over municipal parking structures and cellular repeater masts.',
+    locationOrDomain: 'Global Rooftops',
+    uvMarginNote: 'Do NOT attempt to unplug pigeons mid-update or feathers revert to Jurassic mode.',
+    altFacts: [
+      {
+        id: 'av31-patch',
+        symbol: 'watchlist',
+        label: 'Watchlist Hazard',
+        title: 'Over-the-Air Telemetry Refresh',
+        body: 'Projected patch notes include improved parking-lot breadcrumb tracking, quieter wing motors, and deprecated squawking routines for legacy seagulls. Expected downtime: one overcast Tuesday morning.',
+        watchlistDelta: 1,
+        watchlistToast: 'Forward telemetry flagged avian maintenance window.',
+      },
+      {
+        id: 'av31-chain',
+        symbol: 'thread',
+        label: 'Cross-Era Thread',
+        title: 'End of the 150-Million-Year Carbon → Dino → Bird Arc',
+        body: 'Trace the continuous manufacturing thread right back from stellar carbon through *Archaeopteryx* straight onto your neighbor’s car hood.',
+        linkedNodeIds: ['birds-arent-real-transition', 'carbon-atoms-triple-alpha'],
+        threadLabel: 'Avian Telemetry',
+      },
+      {
+        id: 'av31-duck',
+        symbol: 'mystery-glyph',
+        mysteryGlyph: '⌬',
+        mysteryTooltip: 'Annex 9-Q: Definition destroyed in the 1974 sprinkler malfunction.',
+        label: 'Hardware Exception',
+        title: 'Geese Refuse the Update and Remain Hostile',
+        body: 'Software engineers allegedly gave up refactoring Canada Geese entirely in 2028, marking the codebase "Deprecated — Do Not Approach."',
+      },
+    ],
+  },
+  {
+    id: '2038-unix-epoch-overflow',
+    era: 'future-reboot',
+    displayDate: 'Jan 19, 2038 · 03:14:07 UTC',
+    title: 'The 32-Bit Unix Time Overflow',
+    officialSummary:
+      'Legacy signed 32-bit counters storing seconds elapsed since January 1, 1970 exhaust their maximum positive integer (`2,147,483,647`), wrapping back to December 13, 1901.',
+    locationOrDomain: 'Embedded Silicon Everywhere',
+    altFacts: [
+      {
+        id: 'u38-real',
+        symbol: 'chronology-anomaly',
+        label: 'Chronology Anomaly',
+        title: 'Old Vending Machines Suddenly Think It’s 1901',
+        body: 'Unlike playful Y2K media hype, this overflow is pure binary arithmetic. Any forgotten basement thermostat, traffic box, or satellite running old 32-bit C structs quietly wakes up thinking Teddy Roosevelt is president.',
+        linkedNodeIds: ['y2k-bug-midnight'],
+        threadLabel: 'Epoch Overflows',
+      },
+      {
+        id: 'u38-blame',
+        symbol: 'footnote',
+        label: 'Academic Footnote',
+        title: 'Programmers in 1970 Assumed Nobody Would Still Use It',
+        body: 'Look closely at your own repo’s `TODO: clean this up later` comments from 2019 before judging them.',
+      },
+      {
+        id: 'u38-patch',
+        symbol: 'redacted',
+        label: 'Suppressed Reading',
+        title: 'Secret Emergency Proposal: Just Call 1901 "Retro Mode"',
+        body: 'Several exhausted sysadmins quietly floated [REDACTED:skipping straight to 2040 instead of patching hospital pump firmware in a basement].',
+      },
+    ],
+  },
+  {
+    id: '2042-antarctic-thaw-receipts',
+    era: 'future-reboot',
+    displayDate: '2042 CE',
+    title: 'First Unpermitted Antarctic Thaw Receipts Surface',
+    officialSummary:
+      'Retreating coastal ice shelves expose unexpected granite stairways, remarkably neat hexagonal stone joints, and two unreturned 1947 wool mittens.',
+    locationOrDomain: 'East Antarctic Rim',
+    altFacts: [
+      {
+        id: 'ant42-receipts',
+        symbol: 'thread',
+        label: 'Cross-Era Thread',
+        title: 'Wait—Base 211 AND Atlantis Shared One Breakroom?',
+        body: 'Satellite radar sweeps abruptly get replaced by "routine cloud cover" patches the moment square masonry corners peek out under the shelf.',
+        linkedNodeIds: ['atlantis', 'wwii-occult-tech', 'snowball-earth'],
+        threadLabel: 'Frozen Vaults',
+      },
+      {
+        id: 'ant42-penguins',
+        symbol: 'watchlist',
+        label: 'Watchlist Hazard',
+        title: 'Penguins Found Wearing Suspiciously Formal Tuxedos',
+        body: 'No additional notes were filed regarding penguins. Everyone simply stepped backward onto the research ship and ordered soup.',
+        watchlistDelta: 1,
+      },
+      {
+        id: 'ant42-treaty',
+        symbol: 'cover-up',
+        label: 'Treaty Extension',
+        title: 'Antarctic Treaty Quietly Extended 500 Years Overnight',
+        body: 'Sixty rival nations that cannot agree on daylight saving time unanimously renewed the strict "Stay Off the Ice" covenant inside 14 minutes.',
+      },
+    ],
+  },
+  {
+    id: '2048-lunar-lease-expiration',
+    era: 'future-reboot',
+    displayDate: '2048 CE',
+    title: 'Lunar Megastructure Lease Non-Renewal',
+    officialSummary:
+      'A forgotten administrative clause tied to the Moon’s suspiciously exact 400:400 eclipse ratio comes due for renewal—forcing global space agencies to figure out who holds the forwarding email.',
+    locationOrDomain: 'Earth–Moon Barycenter',
+    reverseSecret: {
+      stamp: 'INVOICE #LUN-449B',
+      heading: 'Auto-Pay Card Declined — Tidal Stabilization Service',
+      body: 'Total balance due for 4.49 billion years of reliable night illumination and ocean wave choreography: [REDACTED:undisclosed sum in titanium or mild humility]. Failure to remit converts total solar eclipses to paid ad-supported tiers.',
+      secretButtonLabel: 'Inspect Late Notice',
+      secretButtonReveal:
+        'Notice warns: "If unrenewed, lunar recession accelerates from 3.8 cm/year to 3.8 km/year. Please check spam folder for renewal PDF."',
+      watchlistDelta: 2,
+    },
+    altFacts: [
+      {
+        id: 'lun48-ads',
+        symbol: 'outside-knowledge',
+        label: 'Outside Knowledge',
+        title: 'First Proposed Lunar Billboard Faces Polite Outrage',
+        body: 'Every decade, a tech marketer pitches reflecting giant laser logos onto the lunar maria. The landlord politely threatens to rotate the dark side forward instead.',
+      },
+      {
+        id: 'lun48-link',
+        symbol: 'thread',
+        label: 'Cross-Era Thread',
+        title: 'Closes the Original 4.49 BYA Tidal Lock Docket',
+        body: 'Follow the thread straight back up to Era I’s lunar placement specs and Apollo 12’s hollow gong test.',
+        linkedNodeIds: ['lunar-placement', 'apollo-11-moon-landing'],
+        threadLabel: 'Lunar Megastructure',
+      },
+      {
+        id: 'lun48-footnote',
+        symbol: 'footnote',
+        label: 'Academic Footnote',
+        title: 'Moon Still Drifting Away 3.8 cm Every Year',
+        body: 'Yes, that drift rate is completely real. Eventually future eclipses stop covering the Sun completely—permanently canceling our cosmic framing flex.',
+      },
+    ],
+  },
+  {
+    id: '2061-halleys-comet-audit',
+    era: 'future-reboot',
+    displayDate: 'July 28, 2061',
+    title: 'Halley’s Comet Returns for Scheduled Audit',
+    officialSummary:
+      'Orbiting faithfully on its ~75-year elliptical loop, Halley’s Comet passes inner perihelion—checking whether humanity finally solved anything since 1986.',
+    locationOrDomain: 'Inner Solar System',
+    altFacts: [
+      {
+        id: 'hal-newton',
+        symbol: 'thread',
+        label: 'Cross-Era Thread',
+        title: 'One Year After Newton’s Private 2060 Margin Date',
+        body: 'Remember Isaac Newton scribbling "2060" in his locked alchemy trunk? Halley’s Comet swings by one year later like a quiet auditor inspecting the drywall.',
+        linkedNodeIds: ['newton-alchemy-gravity'],
+        threadLabel: 'Scheduled Audits',
+      },
+      {
+        id: 'hal-twain',
+        symbol: 'footnote',
+        label: 'Academic Footnote',
+        title: 'Mark Twain Really Rode In and Out on It',
+        body: 'Twain was born under the 1835 pass, predicted he’d leave with the 1910 pass, and departed right on schedule to the day. Tough act for future comedians to match.',
+      },
+      {
+        id: 'hal-mystery',
+        symbol: 'mystery-glyph',
+        mysteryGlyph: '⍓',
+        mysteryTooltip: 'This glyph means "read the room" in an extinct bureaucratic dialect.',
+        label: 'Inspection Stamp',
+        title: 'Projected Audit Grade: "C−, Good Memes Though"',
+        body: 'Comet returns to the Kuiper Belt quietly shaking its dusty icy head.',
+      },
+    ],
+  },
+  {
+    id: '2079-mars-hoa-annexation',
+    era: 'future-reboot',
+    displayDate: '2079 CE',
+    title: 'First Martian Homeowners Association Formed',
+    officialSummary:
+      'Roughly eight months after establishing self-sustaining glass domes along Jezero Crater, pioneering colonists unanimously pass bylaws regulating approved shades of regolith beige.',
+    locationOrDomain: 'Jezero Crater, Mars',
+    altFacts: [
+      {
+        id: 'mars-grass',
+        symbol: 'footnote',
+        label: 'Academic Footnote',
+        title: 'Immediate Fines for Unapproved Rover Parking',
+        body: 'Escaping Earth’s traffic tickets, taxes, and municipal fines works smoothly right up until Habitat 4B complains your solar array casts a triangle on their hydroponic kale.',
+      },
+      {
+        id: 'mars-face',
+        symbol: 'cover-up',
+        label: 'Heritage Zoning',
+        title: 'Cydonia "Face" Declared Historic Protected Parking Lot',
+        body: 'Despite crisp hi-res orbiters proving it’s just an eroded rocky mesa casting dramatic shadows, Mars tourism boards immediately install overpriced gift shops facing the cheek.',
+      },
+      {
+        id: 'mars-phobos',
+        symbol: 'outside-knowledge',
+        label: 'Outside Knowledge',
+        title: 'Phobos Really Is Suspiciously Hollow-ish',
+        body: 'Real Mars gravity measurements show moon Phobos is ~25–30% empty internal pore space (probably loose rubble)—keeping Soviet-era hollow-satellite nostalgia lovingly alive.',
+      },
+    ],
+  },
+  {
+    id: '2099-phantom-time-reconciliation',
+    era: 'future-reboot',
+    displayDate: 'Dec 31, 2099 (or 1802?)',
+    title: 'Global Phantom-Time Reconciliation Summit',
+    officialSummary:
+      'To finally settle centuries of calendar bickering, archivists convene in Geneva to reconcile the missing Year 0, Julian drift, Gregory’s 10 deleted days, and Illig’s 297 phantom years.',
+    locationOrDomain: 'Geneva Chronology Hall',
+    altFacts: [
+      {
+        id: 'rec-fail',
+        symbol: 'chronology-anomaly',
+        label: 'Chronology Anomaly',
+        title: 'Committee Deadlocks — Deletes Thursday as Compromise',
+        body: 'Unable to prove whether it is 2099 or 1802, delegates agree to drop Thursday permanently from the seven-day week and issue everyone a polite coupon.',
+      },
+      {
+        id: 'rec-link',
+        symbol: 'thread',
+        label: 'Cross-Era Thread',
+        title: 'Connects Every Single Broken Calendar Up the Spine',
+        body: 'Julius Caesar (46 BCE) → Year 0 Glitch → Phantom Time (614–911) → 1582 Skip → right into this conference room.',
+        linkedNodeIds: ['phantom-time-hypothesis', 'bc-ad-glitch', 'gregorian-calendar-skip'],
+        threadLabel: 'Calendar Drift',
+      },
+      {
+        id: 'rec-coffee',
+        symbol: 'footnote',
+        label: 'Academic Footnote',
+        title: 'Meeting Minutes Misdated to 1974',
+        body: 'Naturally, the official summary PDF accidentally carried the creation timestamp of the Annex 9-Q sprinkler incident.',
+      },
+    ],
+  },
+  {
+    id: '2140-timeline-rotation',
+    era: 'future-reboot',
+    displayDate: '2140 CE',
+    title: 'Humanity Discovers How to Rotate the Timeline From Inside',
+    officialSummary:
+      'Projected theoretical breakthrough allows observers residing inside chronological space to inspect the rear surface of historical plates directly—exposing every dry bureaucratic margin note ever written.',
+    locationOrDomain: 'Reverse Manifold',
+    reverseSecret: {
+      stamp: 'META-ARCHIVE VIOLATION',
+      heading: 'Oh Look — You Already Did It Early',
+      body: 'Wait. If you flipped this card in 2026 by clicking **Rotate Plate**, you technically jumped 114 years ahead of scheduled clearance. [REDACTED:Well done. Tell nobody in Marketing.]',
+      secretButtonLabel: 'Acknowledge Fourth-Wall Breach',
+      secretButtonReveal:
+        'Logged: Reader exhibited premature 3D spatial curiosity. Assigned complimentary lanyard (virtual, imaginary, non-refundable).',
+      watchlistDelta: 2,
+    },
+    altFacts: [
+      {
+        id: 'rot-early',
+        symbol: 'reverse-only',
+        label: 'Reverse-Side Restricted',
+        title: '⊘ You Are Technically Ahead of Schedule',
+        body: 'Humanity wasn’t supposed to figure out card flipping until 2140. Please fold your screen neatly before returning it to the library.',
+      },
+      {
+        id: 'rot-gunpowder',
+        symbol: 'thread',
+        label: 'Cross-Era Thread',
+        title: 'Explains How Someone Dropped the Gunpowder Hint',
+        body: 'Once readers can peek behind the spine at will, suddenly it’s much easier to imagine a playful future archivist sliding one tiny note behind 850 CE Tang China.',
+        linkedNodeIds: ['gunpowder-outside-knowledge'],
+        threadLabel: 'Meta-Leakage',
+      },
+      {
+        id: 'rot-mystery',
+        symbol: 'mystery-glyph',
+        mysteryGlyph: '⍰',
+        mysteryTooltip: 'We asked the senior archivist what this meant. He retired that afternoon.',
+        label: 'Recursion Warning',
+        title: 'Do Not Rotate Twice in a Row',
+        body: 'Rotating 360° just brings you right back to the official textbook story, which nobody enjoys admitting.',
+      },
+    ],
+  },
+  {
+    id: '2500-finland-officially-constructed',
+    era: 'future-reboot',
+    displayDate: '2500 CE',
+    title: 'Finland Physically Constructed to Satisfy Cartographers',
+    officialSummary:
+      'Tired of relentlessly defending a centuries-old Nordic map joke, an international dredging consortium finally builds permanent granite terrain atop the eastern Baltic lagoon.',
+    locationOrDomain: 'Formerly Open Sea',
+    altFacts: [
+      {
+        id: 'fin25-sauna',
+        symbol: 'footnote',
+        label: 'Academic Footnote',
+        title: 'First Structure Built: A Public Sauna',
+        body: 'Even artificial landmass has strict priorities. Four thousand birch branches and a cold plunge dock were airlifted onto dry rock before laying the first sidewalk.',
+      },
+      {
+        id: 'fin25-link',
+        symbol: 'thread',
+        label: 'Cross-Era Thread',
+        title: 'Resolves the 1917 Maritime Mystery',
+        body: 'Replaces the secret Russo-Japanese salmon processing hub with a genuinely lovely peninsula—quietly keeping the fish factories neatly underneath.',
+        linkedNodeIds: ['finland-doesnt-exist'],
+        threadLabel: 'Nordic Cartography',
+      },
+      {
+        id: 'fin25-nokia',
+        symbol: 'outside-knowledge',
+        label: 'Outside Knowledge',
+        title: 'Foundation Reinforced Using Vintage Nokia 3310s',
+        body: 'Geologists project the newly poured peninsula will effortlessly outlast three tectonic subduction cycles without even cracking the screen.',
+      },
+    ],
+  },
+  {
+    id: '10000-long-now-clock',
+    era: 'future-reboot',
+    displayDate: '10,000 CE',
+    title: 'The Clock of the Long Now Chimes 10,000',
+    officialSummary:
+      'Constructed deep inside a hollowed West Texas limestone mountain, the mechanical 10,000-year clock ticks once per year, bongs once per century, and pops its cuckoo out one final time.',
+    locationOrDomain: 'Sierra Diablo, Texas',
+    altFacts: [
+      {
+        id: 'ln-cuckoo',
+        symbol: 'footnote',
+        label: 'Academic Footnote',
+        title: 'A Real Monument Already Being Built Right Now',
+        body: 'The Clock of the Long Now is completely real—designed to outlive empires, software frameworks, and every email thread you currently feel stressed about.',
+      },
+      {
+        id: 'ln-bird',
+        symbol: 'watchlist',
+        label: 'Watchlist Hazard',
+        title: 'Wait—Yes, It Has a Mechanical Cuckoo Bird',
+        body: 'Even ten thousand years in the future, nobody can build a monument without sneaking one tiny automated bird inside it.',
+        linkedNodeIds: ['birds-arent-real-transition'],
+        threadLabel: 'Avian Telemetry',
+      },
+      {
+        id: 'ln-manual',
+        symbol: 'outside-knowledge',
+        label: 'Outside Knowledge',
+        title: 'Instruction Manual Already Unreadable',
+        body: 'By 10,000 CE future hikers staring at etched English repair instructions will likely compare it directly to the Voynich Manuscript and guess it was an espresso maker.',
+      },
+    ],
+  },
+  {
+    id: '5000000000-sun-red-giant',
+    era: 'future-reboot',
+    displayDate: '5,000,000,000 AD',
+    title: 'The Sun Expands into a Red Giant',
+    officialSummary:
+      'Exhausting core hydrogen fuel, the Sun swells dramatically outward, engulfing Mercury and Venus while scorching Earth’s remaining oceans into space.',
+    locationOrDomain: 'Former Inner System',
+    altFacts: [
+      {
+        id: 'sun-lease',
+        symbol: 'footnote',
+        label: 'Academic Footnote',
+        title: 'Notice We Still Didn’t Clean the Garage Before Moving',
+        body: 'Five billion years of lead time—and humanity will still almost certainly wait until Thursday night at 4.999 BY to pack up the hard drives.',
+      },
+      {
+        id: 'sun-europa',
+        symbol: 'outside-knowledge',
+        label: 'Outside Knowledge',
+        title: 'Briefly Makes Europa & Titan Beachfront Property',
+        body: 'As the solar furnace balloons outward, icy outer moons melt into balmy seaside resorts for a few cozy million years. Book early.',
+      },
+      {
+        id: 'sun-carbon',
+        symbol: 'thread',
+        label: 'Cross-Era Thread',
+        title: 'Returns All Borrowed Carbon Back to Space',
+        body: 'Every stubborn carbon atom forged in Era I finally clocks out and drifts cleanly into the next dust cloud to bother a fresh set of planets.',
+        linkedNodeIds: ['carbon-atoms-triple-alpha'],
+        threadLabel: 'The Carbon Conspiracy',
+      },
+    ],
+  },
+  {
+    id: 'heat-death-reboot',
+    era: 'future-reboot',
+    displayDate: '10¹⁰⁰ AD · T = END',
+    title: 'Heat Death & Simulation Garbage Collection',
+    officialSummary:
+      'After the final black holes evaporate quietly via Hawking radiation, maximum thermodynamic entropy settles cleanly across an empty, featureless cosmos.',
+    locationOrDomain: 'End of Buffer',
+    uvMarginNote: 'Click REINITIALIZE below to jump back to T − 0.001. Do not tell Gary.',
+    reverseSecret: {
+      stamp: 'GARBAGE COLLECTION',
+      heading: 'Session Teardown Complete — Ready for Re-Seed',
+      body: 'Memory freed: 10⁸⁰ baryons. Outstanding bugs carried into next cycle: lower back pain, missing Year 0, unexplained bronze dodecahedra. [REDACTED:Recommend adjusting carbon resonance down 0.002% next run just to see what silicon comes up with.]',
+      secretButtonLabel: 'Print Next-Universe Patch Notes',
+      secretButtonReveal:
+        'v13.8.0002 changelog: Fixed Year 0 off-by-one error. Added slightly fewer mattress stores. Kept Atlantis commented out for suspense. Birds unchanged.',
+      watchlistDelta: 1,
+    },
+    altFacts: [
+      {
+        id: 'hd-gc',
+        symbol: 'outside-knowledge',
+        label: 'Outside Knowledge',
+        title: 'Entropy Is Just Cosmic Garbage Collection',
+        body: 'Cooling everything down evenly to 0.000 K wipes cached state cleanly so the underlying manifold can run `malloc()` fresh for the next absurd round of hydrogen, rocks, pyramids, and podcasts.',
+      },
+      {
+        id: 'hd-loop',
+        symbol: 'thread',
+        label: 'Cross-Era Thread',
+        title: 'Loops Seamlessly Back to T − 0.001',
+        body: 'Notice our opening Big Bang entry carries the exact same quantization noise stamp as this shutdown card. Click **Reinitialize Timeline** below to ride straight back up to the elastic top chamber.',
+        linkedNodeIds: ['t-zero-big-bang'],
+        threadLabel: 'Universe Reboot Loop',
+        isStubbornAnomaly: true,
+      },
+      {
+        id: 'hd-silence',
+        symbol: 'footnote',
+        label: 'Academic Footnote',
+        title: 'Thank You for Visiting the Official Consensus Archive',
+        body: 'We promise none of the analysts watching this tab know where you live. Probably. Have a wonderful afternoon.',
+      },
+      {
+        id: 'hd-glyph',
+        symbol: 'mystery-glyph',
+        mysteryGlyph: '꩜',
+        mysteryTooltip: 'Indicates this footnote is cited exclusively by itself.',
+        label: 'Final Stamp',
+        title: 'End of File (or Beginning of File?)',
+        body: 'Turn the page slowly. See you at T = 0.',
+      },
+    ],
+  },
+];

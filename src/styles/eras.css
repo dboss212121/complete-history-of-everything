@@ -1,0 +1,212 @@
+/**
+ * ╔══════════════════════════════════════════════════════════════════════════╗
+ * ║  EVOLVING ERA THEMES: src/styles/eras.css                                ║
+ * ║  Seven distinct visual mediums—evolving seamlessly as you scroll from    ║
+ * ║  brass astronomical plates → museum specimen cards → ancient parchment → ║
+ * ║  corrupted vellum → engraved lodge gazettes → Cold-War microfilm →       ║
+ * ║  forward telemetry diagnostics.                                          ║
+ * ║                                                                          ║
+ * ║  Forbidden trope compliance: ZERO purple-on-dark gradients. ZERO grid    ║
+ * ║  backgrounds. Only subtle paper grain, strata rules, and hairline plates.║
+ * ╚══════════════════════════════════════════════════════════════════════════╝
+ */
+
+/* Default fallback + Era I: Cosmic Dawn (Deep Obsidian & Observatory Brass) */
+:root,
+[data-era='cosmic-dawn'] {
+  --bg-page: #0c121b;
+  --bg-page-alt: #101824;
+  --bg-plate: #131c29;
+  --bg-plate-elevated: #172233;
+  --bg-plate-back: #1a1612;
+  --ink-primary: #eef1f4;
+  --ink-secondary: #c5cfd8;
+  --ink-muted: #8a99a8;
+  --ink-back: #dfd5c1;
+  --accent-primary: #d7b26d;
+  --accent-secondary: #5fa8b8;
+  --accent-danger: #e06a52;
+  --border-hairline: rgba(215, 178, 109, 0.22);
+  --border-strong: rgba(215, 178, 109, 0.45);
+  --spine-line: rgba(215, 178, 109, 0.34);
+  --plate-shadow: 0 18px 42px rgba(2, 6, 12, 0.48), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --font-display: var(--font-serif-display);
+  --font-body: var(--font-serif-body);
+  --era-texture: radial-gradient(circle at 18% 12%, rgba(215, 178, 109, 0.08), transparent 45%),
+    radial-gradient(circle at 82% 28%, rgba(95, 168, 184, 0.06), transparent 42%);
+}
+
+/* Era II: Prehistory & Megafauna (Natural History Museum Mineral & Ochre Plate) */
+[data-era='prehistory'] {
+  --bg-page: #1b1a16;
+  --bg-page-alt: #22201b;
+  --bg-plate: #26231d;
+  --bg-plate-elevated: #2e2a23;
+  --bg-plate-back: #1c1914;
+  --ink-primary: #f1ece1;
+  --ink-secondary: #d4cbba;
+  --ink-muted: #9e937f;
+  --ink-back: #e6dac2;
+  --accent-primary: #c9884b;
+  --accent-secondary: #7da17d;
+  --accent-danger: #dc6846;
+  --border-hairline: rgba(201, 136, 75, 0.24);
+  --border-strong: rgba(201, 136, 75, 0.48);
+  --spine-line: rgba(201, 136, 75, 0.38);
+  --plate-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), 0 1px 0 rgba(255, 240, 210, 0.05) inset;
+  --font-display: var(--font-serif-display);
+  --font-body: var(--font-serif-body);
+  --era-texture: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 68px,
+      rgba(201, 136, 75, 0.03) 69px,
+      transparent 70px
+    ),
+    radial-gradient(ellipse at 50% 0%, rgba(125, 161, 125, 0.06), transparent 55%);
+}
+
+/* Era III: The Lost & Ancient World (Warm Weathered Parchment & Terracotta) */
+[data-era='ancient'] {
+  --bg-page: #efe6d3;
+  --bg-page-alt: #e6dac0;
+  --bg-plate: #f7f1e3;
+  --bg-plate-elevated: #fbf7ee;
+  --bg-plate-back: #2d251b;
+  --ink-primary: #261e14;
+  --ink-secondary: #4a3d2d;
+  --ink-muted: #6f5f4b;
+  --ink-back: #ece1cb;
+  --accent-primary: #9e472a;
+  --accent-secondary: #2e6b6b;
+  --accent-danger: #a12d22;
+  --border-hairline: rgba(96, 68, 36, 0.2);
+  --border-strong: rgba(96, 68, 36, 0.4);
+  --spine-line: rgba(158, 71, 42, 0.34);
+  --plate-shadow: 0 10px 28px rgba(62, 42, 18, 0.11), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  --font-display: var(--font-serif-display);
+  --font-body: var(--font-serif-body);
+  --era-texture: radial-gradient(circle at 20% 25%, rgba(158, 71, 42, 0.06), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(46, 107, 107, 0.05), transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(80, 56, 26, 0.014) 0px,
+      rgba(80, 56, 26, 0.014) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Era IV: The Glitch & Classical-Medieval (Illuminated Vellum & Rubrication) */
+[data-era='glitch-medieval'] {
+  --bg-page: #e8e0d2;
+  --bg-page-alt: #dfd5c4;
+  --bg-plate: #f3ede2;
+  --bg-plate-elevated: #faf6ee;
+  --bg-plate-back: #241b1b;
+  --ink-primary: #221917;
+  --ink-secondary: #493833;
+  --ink-muted: #6f5b54;
+  --ink-back: #ecd9d2;
+  --accent-primary: #8f2929;
+  --accent-secondary: #2e6058;
+  --accent-danger: #a52121;
+  --border-hairline: rgba(94, 42, 34, 0.2);
+  --border-strong: rgba(94, 42, 34, 0.42);
+  --spine-line: rgba(143, 41, 41, 0.36);
+  --plate-shadow: 0 10px 26px rgba(48, 28, 22, 0.12), 0 1px 0 rgba(255, 255, 255, 0.72) inset;
+  --font-display: var(--font-serif-display);
+  --font-body: var(--font-serif-body);
+  --era-texture: radial-gradient(circle at 75% 15%, rgba(143, 41, 41, 0.06), transparent 45%),
+    radial-gradient(circle at 20% 80%, rgba(46, 96, 88, 0.05), transparent 48%);
+}
+
+/* Era V: Enlightenment, Lodges & Industry (Crisp Engraved Gazette Ivory & Slate Ink) */
+[data-era='enlightenment'] {
+  --bg-page: #e9ecea;
+  --bg-page-alt: #dfe4e1;
+  --bg-plate: #f6f7f5;
+  --bg-plate-elevated: #ffffff;
+  --bg-plate-back: #182325;
+  --ink-primary: #172122;
+  --ink-secondary: #344446;
+  --ink-muted: #58696b;
+  --ink-back: #dbe6e4;
+  --accent-primary: #275852;
+  --accent-secondary: #8d6822;
+  --accent-danger: #9f3328;
+  --border-hairline: rgba(23, 33, 34, 0.18);
+  --border-strong: rgba(23, 33, 34, 0.36);
+  --spine-line: rgba(39, 88, 82, 0.35);
+  --plate-shadow: 0 10px 28px rgba(15, 30, 32, 0.09), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  --font-display: var(--font-serif-display);
+  --font-body: var(--font-sans);
+  --era-texture: repeating-linear-gradient(
+      -45deg,
+      rgba(23, 33, 34, 0.012) 0px,
+      rgba(23, 33, 34, 0.012) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    radial-gradient(circle at 50% 0%, rgba(141, 104, 34, 0.06), transparent 55%);
+}
+
+/* Era VI: 20th Century & Modern Dossiers (Cold-War Olive-Charcoal Microfilm Vault) */
+[data-era='modern-dossier'] {
+  --bg-page: #1d211d;
+  --bg-page-alt: #242924;
+  --bg-plate: #272c26;
+  --bg-plate-elevated: #2e352d;
+  --bg-plate-back: #d8ccb1;
+  --ink-primary: #e7e4d8;
+  --ink-secondary: #c7c3b2;
+  --ink-muted: #939180;
+  --ink-back: #242018;
+  --accent-primary: #d1a954;
+  --accent-secondary: #75a898;
+  --accent-danger: #dd5a45;
+  --border-hairline: rgba(209, 169, 84, 0.22);
+  --border-strong: rgba(209, 169, 84, 0.44);
+  --spine-line: rgba(209, 169, 84, 0.34);
+  --plate-shadow: 0 14px 34px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 250, 225, 0.04) inset;
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  --era-texture: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 240, 0.015) 0px,
+      rgba(255, 255, 240, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(circle at 22% 18%, rgba(209, 169, 84, 0.06), transparent 44%);
+}
+
+/* Era VII: The Future & Scheduled Reboot (Crisp Carbon Telemetry & Cyan Phosphor) */
+[data-era='future-reboot'] {
+  --bg-page: #0a1014;
+  --bg-page-alt: #0f181f;
+  --bg-plate: #111b22;
+  --bg-plate-elevated: #16242d;
+  --bg-plate-back: #131c18;
+  --ink-primary: #e4f3f2;
+  --ink-secondary: #b4d1d0;
+  --ink-muted: #78999a;
+  --ink-back: #d2f2e4;
+  --accent-primary: #4de0c5;
+  --accent-secondary: #f0b857;
+  --accent-danger: #f06753;
+  --border-hairline: rgba(77, 224, 197, 0.22);
+  --border-strong: rgba(77, 224, 197, 0.46);
+  --spine-line: rgba(77, 224, 197, 0.36);
+  --plate-shadow: 0 16px 38px rgba(0, 8, 12, 0.56), 0 1px 0 rgba(77, 224, 197, 0.07) inset;
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  --era-texture: repeating-linear-gradient(
+      to bottom,
+      rgba(77, 224, 197, 0.022) 0px,
+      rgba(77, 224, 197, 0.022) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    radial-gradient(ellipse at 50% 0%, rgba(77, 224, 197, 0.08), transparent 55%);
+}
