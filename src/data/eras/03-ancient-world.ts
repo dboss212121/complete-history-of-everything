@@ -249,6 +249,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
   {
     id: 'stonehenge',
     era: 'ancient',
+    visualMotif: 'megalith-ring',
     displayDate: '3,000 → 2,500 BCE',
     title: 'Stonehenge Constructed',
     officialSummary:
@@ -759,6 +760,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
   {
     id: 'antikythera-mechanism',
     era: 'ancient',
+    visualMotif: 'bronze-gears',
     displayDate: '100 BCE',
     title: 'The Antikythera Mechanism',
     officialSummary:

@@ -356,6 +356,7 @@
 .node-tilt-shell.is-dragging {
   transition: none;
   cursor: grabbing;
+  will-change: transform;
 }
 
 .node-tilt-shell.is-inspect-mode .node-drag-bar {
@@ -373,23 +374,31 @@
 }
 
 .node-plate-front {
+  transform: rotateY(0deg) translateZ(1px);
   background: var(--bg-plate);
   color: var(--ink-primary);
   padding: 1.55rem 1.7rem 1.4rem;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 70ms ease 85ms, visibility 0ms linear 85ms;
 }
 
 .node-tilt-shell.is-flipped .node-plate-front {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 60ms ease 35ms, visibility 0ms linear 95ms;
 }
 
 .node-tilt-shell:not(.is-flipped) .node-plate-back {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 60ms ease 35ms, visibility 0ms linear 95ms;
 }
 
 .node-slot.is-hotspot .node-plate-front {
@@ -398,7 +407,7 @@
 }
 
 .node-plate-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
   background: var(--bg-plate-back);
   color: var(--ink-back);
   border-color: var(--border-strong);
@@ -406,6 +415,9 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 70ms ease 85ms, visibility 0ms linear 85ms;
   background-image: repeating-linear-gradient(
     -35deg,
     rgba(255, 255, 255, 0.018) 0px,
@@ -606,7 +618,6 @@
 
 /* ─── BC -> AD Glitch Zone Chromatic Aberration ───────────────────────────── */
 .node-slot.is-glitch-zone .node-plate-front {
-  overflow: hidden;
   border-color: rgba(165, 33, 33, 0.55);
   box-shadow: -3px 0 0 rgba(218, 42, 42, 0.24), 3px 0 0 rgba(42, 178, 188, 0.26), var(--plate-shadow);
 }
@@ -2117,13 +2128,16 @@
 
 .access-denied-plate {
   position: relative;
-  overflow: hidden;
   padding: 2rem 2.2rem 1.8rem;
   background: #141111;
   color: #ece3da;
   border: 1.5px solid #9f352b;
   border-radius: 5px;
   box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
+.access-denied-plate.tier-level-4 {
+  overflow: hidden;
 }
 
 .access-denied-plate.tier-omega-9 {
@@ -2137,6 +2151,7 @@
   right: 0;
   top: 0;
   height: 6px;
+  border-radius: 4px 4px 0 0;
   background: repeating-linear-gradient(
     -45deg,
     #a83226,
@@ -2512,11 +2527,7 @@
 }
 
 .node-plate-front.is-matte-plate {
-  opacity: 0.94;
-}
-
-.node-plate-front.has-motif {
-  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
 }
 
 .card-backdrop-art {
@@ -2536,35 +2547,93 @@
   display: block;
 }
 
-.card-backdrop-art.motif-dinosaurs {
-  opacity: 0.24;
-  color: #d9a468;
-}
-
-.card-backdrop-art.motif-pyramids,
 .card-backdrop-art.motif-submerged-contours,
 .card-backdrop-art.motif-broken-dial,
 .card-backdrop-art.motif-alchemical-spark,
 .card-backdrop-art.motif-lodge-seal,
-.card-backdrop-art.motif-wardenclyffe {
-  opacity: 0.14;
+.card-backdrop-art.motif-impact-crater,
+.card-backdrop-art.motif-megalith-ring,
+.card-backdrop-art.motif-bronze-gears,
+.card-backdrop-art.motif-radial-blast {
+  opacity: 0.15;
 }
 
-.card-backdrop-art.motif-milky-way {
-  opacity: 0.72;
+/* ─── Bespoke WebP Museum Showcase Plates (9 unique, zero reuse) ─────────── */
+.card-backdrop-art.is-webp-plate {
+  opacity: 1;
 }
 
-.backdrop-milky-img {
+.backdrop-plate-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: right center;
   display: block;
-  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.65) 48%, #000 100%);
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.65) 48%, #000 100%);
 }
 
-/* Give showcase Milky Way plates extra contrast and celestial rim depth */
+.card-backdrop-art.is-webp-plate.tone-dark {
+  opacity: 0.78;
+}
+
+.card-backdrop-art.is-webp-plate.tone-dark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--bg-plate) 0%,
+    rgba(8, 12, 16, 0.42) 42%,
+    transparent 78%
+  );
+}
+
+.card-backdrop-art.is-webp-plate.tone-dark .backdrop-plate-img {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.44) 44%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.44) 44%,
+    #000 100%
+  );
+}
+
+.card-backdrop-art.is-webp-plate.tone-paper {
+  opacity: 0.46;
+}
+
+.card-backdrop-art.is-webp-plate.tone-paper .backdrop-plate-img {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.04) 0%,
+    rgba(0, 0, 0, 0.34) 40%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.04) 0%,
+    rgba(0, 0, 0, 0.34) 40%,
+    #000 100%
+  );
+}
+
+/* Per-plate era-native rim depth & text contrast protection */
+.node-plate-front.motif-surface-big-bang {
+  background: #080d14;
+  border-color: rgba(215, 178, 109, 0.5);
+}
+
+.node-plate-front.motif-surface-big-bang .node-summary,
+.node-plate-front.motif-surface-big-bang .node-domain {
+  color: #d6dfe7;
+}
+
 .node-plate-front.motif-surface-milky-way {
   background: #080d14;
   border-color: rgba(215, 178, 109, 0.42);
@@ -2575,8 +2644,59 @@
   color: #d3dce4;
 }
 
+.node-plate-front.motif-surface-abyssal-ocean {
+  background: #09131c;
+  border-color: rgba(95, 168, 184, 0.46);
+}
+
+.node-plate-front.motif-surface-abyssal-ocean .node-summary,
+.node-plate-front.motif-surface-abyssal-ocean .node-domain {
+  color: #c8dce2;
+}
+
 .node-plate-front.motif-surface-dinosaurs {
+  background: #23201a;
   border-color: rgba(201, 136, 75, 0.56);
+}
+
+.node-plate-front.motif-surface-dinosaurs .node-summary,
+.node-plate-front.motif-surface-dinosaurs .node-domain {
+  color: #dbd2c2;
+}
+
+.node-plate-front.motif-surface-pyramids {
+  background: #f7f1e3;
+  border-color: rgba(158, 71, 42, 0.42);
+}
+
+.node-plate-front.motif-surface-voynich-folio {
+  background: #f3ede2;
+  border-color: rgba(143, 41, 41, 0.36);
+}
+
+.node-plate-front.motif-surface-wardenclyffe {
+  background: #f6f7f5;
+  border-color: rgba(39, 88, 82, 0.38);
+}
+
+.node-plate-front.motif-surface-cern-collider {
+  background: #232822;
+  border-color: rgba(209, 169, 84, 0.48);
+}
+
+.node-plate-front.motif-surface-cern-collider .node-summary,
+.node-plate-front.motif-surface-cern-collider .node-domain {
+  color: #d0ccb9;
+}
+
+.node-plate-front.motif-surface-lunar-monolith {
+  background: #0d161d;
+  border-color: rgba(77, 224, 197, 0.44);
+}
+
+.node-plate-front.motif-surface-lunar-monolith .node-summary,
+.node-plate-front.motif-surface-lunar-monolith .node-domain {
+  color: #c2dad9;
 }
 
 /* ─── 4 Varied Back-of-Card UV Sigil Layouts ─────────────────────────────── */

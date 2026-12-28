@@ -699,6 +699,7 @@ export const MODERN_DOSSIER_NODES: TimelineNode[] = [
   {
     id: 'cern-lhc-mandela-effect',
     era: 'modern-dossier',
+    visualMotif: 'cern-collider',
     displayDate: '2008 → 2012 CE',
     title: 'Large Hadron Collider Fires Up & Higgs Boson Found',
     officialSummary:

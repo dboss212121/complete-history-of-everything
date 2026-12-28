@@ -1,70 +1,66 @@
 import React from 'react';
 import type { CardVisualMotif } from '../types/timeline';
+import bigBangPlate from '../assets/plates/plate_big_bang.webp';
 import milkyWayPlate from '../assets/plates/plate_milky_way.webp';
+import abyssalOceanPlate from '../assets/plates/plate_abyssal_ocean.webp';
+import dinosaursPlate from '../assets/plates/plate_dinosaurs_strata.webp';
+import gizaPlate from '../assets/plates/plate_giza_monoliths.webp';
+import voynichPlate from '../assets/plates/plate_voynich_botanical.webp';
+import wardenclyffePlate from '../assets/plates/plate_wardenclyffe_coil.webp';
+import cernPlate from '../assets/plates/plate_cern_collider.webp';
+import lunarHorizonPlate from '../assets/plates/plate_lunar_horizon.webp';
 
 /**
- * Understated museum-plate backdrop engravings reserved strictly for 13 landmark
- * milestones so showcase cards pop dramatically against duller matte neighbors.
+ * Understated museum-plate backdrop artwork reserved strictly for 21 unique landmark
+ * milestones (9 bespoke WebP plates + 12 archival SVG engravings) so showcase cards
+ * stand apart from matte archival stock with zero motif reuse.
  */
 interface CardBackdropArtProps {
   motif: CardVisualMotif;
 }
 
+type WebpPlateKey =
+  | 'big-bang'
+  | 'milky-way'
+  | 'abyssal-ocean'
+  | 'dinosaurs'
+  | 'pyramids'
+  | 'voynich-folio'
+  | 'wardenclyffe'
+  | 'cern-collider'
+  | 'lunar-monolith';
+
+const WEBP_PLATES: Record<WebpPlateKey, { src: string; tone: 'dark' | 'paper' }> = {
+  'big-bang': { src: bigBangPlate, tone: 'dark' },
+  'milky-way': { src: milkyWayPlate, tone: 'dark' },
+  'abyssal-ocean': { src: abyssalOceanPlate, tone: 'dark' },
+  dinosaurs: { src: dinosaursPlate, tone: 'dark' },
+  pyramids: { src: gizaPlate, tone: 'paper' },
+  'voynich-folio': { src: voynichPlate, tone: 'paper' },
+  wardenclyffe: { src: wardenclyffePlate, tone: 'paper' },
+  'cern-collider': { src: cernPlate, tone: 'dark' },
+  'lunar-monolith': { src: lunarHorizonPlate, tone: 'dark' },
+};
+
+function isWebpPlate(motif: CardVisualMotif): motif is WebpPlateKey {
+  return motif in WEBP_PLATES;
+}
+
 export const CardBackdropArt: React.FC<CardBackdropArtProps> = ({ motif }) => {
-  if (motif === 'milky-way') {
+  if (isWebpPlate(motif)) {
+    const plate = WEBP_PLATES[motif];
     return (
-      <div className="card-backdrop-art motif-milky-way" aria-hidden="true">
-        <img src={milkyWayPlate} alt="" className="backdrop-milky-img" loading="eager" />
+      <div
+        className={`card-backdrop-art is-webp-plate tone-${plate.tone} motif-${motif}`}
+        aria-hidden="true"
+      >
+        <img src={plate.src} alt="" className="backdrop-plate-img" loading="eager" />
       </div>
     );
   }
 
   return (
     <div className={`card-backdrop-art motif-${motif}`} aria-hidden="true">
-      {motif === 'dinosaurs' && (
-        <svg viewBox="0 0 600 220" preserveAspectRatio="xMaxYMax slice">
-          {/* Towering sauropod neck & back contour */}
-          <path
-            d="M 270 214 L 298 188 L 315 162 C 330 140 356 126 392 124 C 420 123 442 130 456 118 C 472 104 494 64 514 38 C 520 30 532 28 544 31 L 552 36 C 544 41 533 41 524 44 C 504 72 486 116 472 146 L 468 214 M 446 214 L 444 166 C 426 172 396 172 374 166 L 370 214 M 346 214 L 344 172"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          />
-          {/* Theropod outline */}
-          <path
-            d="M 140 206 L 178 190 C 194 182 212 162 222 144 C 228 134 240 130 250 132 L 266 130 L 268 139 L 250 144 L 244 156 L 236 178 L 244 214 M 224 214 L 218 186 L 204 198"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            opacity="0.72"
-          />
-          {/* Soaring pterosaur wings */}
-          <path
-            d="M 380 42 L 420 56 L 442 46 L 456 62 L 418 64 L 390 76 L 410 58 Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.1"
-            opacity="0.7"
-          />
-          {/* Geological strata linework */}
-          <line x1="120" y1="214" x2="590" y2="214" stroke="currentColor" strokeWidth="0.9" strokeDasharray="6 6" opacity="0.65" />
-          <line x1="210" y1="202" x2="590" y2="202" stroke="currentColor" strokeWidth="0.6" opacity="0.4" />
-        </svg>
-      )}
-
-      {motif === 'pyramids' && (
-        <svg viewBox="0 0 600 220" preserveAspectRatio="xMaxYMax slice">
-          {/* Three Giza elevation silhouettes + solstice azimuth lines */}
-          <polygon points="290,210 405,72 520,210" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          <line x1="405" y1="72" x2="438" y2="210" stroke="currentColor" strokeWidth="0.9" opacity="0.7" />
-          <polygon points="445,210 520,118 595,210" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.78" />
-          <polygon points="222,210 278,144 334,210" fill="none" stroke="currentColor" strokeWidth="1.1" opacity="0.68" />
-          <line x1="405" y1="12" x2="405" y2="210" stroke="currentColor" strokeWidth="0.7" strokeDasharray="4 6" opacity="0.55" />
-          <circle cx="405" cy="72" r="26" fill="none" stroke="currentColor" strokeWidth="0.6" strokeDasharray="3 5" opacity="0.5" />
-          <line x1="180" y1="210" x2="598" y2="210" stroke="currentColor" strokeWidth="0.9" />
-        </svg>
-      )}
-
       {motif === 'carbon-lattice' && (
         <svg viewBox="0 0 600 220" preserveAspectRatio="xMaxYMid slice">
           <g fill="none" stroke="currentColor" strokeWidth="1.2">
@@ -81,6 +77,28 @@ export const CardBackdropArt: React.FC<CardBackdropArtProps> = ({ motif }) => {
             <circle cx="506" cy="84" r="3" />
             <circle cx="544" cy="150" r="3" />
           </g>
+        </svg>
+      )}
+
+      {motif === 'impact-crater' && (
+        <svg viewBox="0 0 600 220" preserveAspectRatio="xMaxYMid slice">
+          {[22, 44, 68, 96, 128].map((r, i) => (
+            <ellipse
+              key={r}
+              cx="492"
+              cy="148"
+              rx={r}
+              ry={r * 0.44}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={i % 2 === 0 ? 1.25 : 0.75}
+              strokeDasharray={i === 2 ? '8 5' : undefined}
+              opacity={0.85 - i * 0.12}
+            />
+          ))}
+          <path d="M 326 8 L 492 148" fill="none" stroke="currentColor" strokeWidth="1.4" strokeDasharray="10 4 2 4" />
+          <path d="M 366 8 L 492 148" fill="none" stroke="currentColor" strokeWidth="0.6" opacity="0.55" />
+          <circle cx="492" cy="148" r="5" fill="currentColor" opacity="0.68" />
         </svg>
       )}
 
@@ -101,6 +119,68 @@ export const CardBackdropArt: React.FC<CardBackdropArtProps> = ({ motif }) => {
           ))}
           <line x1="330" y1="122" x2="596" y2="122" stroke="currentColor" strokeWidth="0.6" opacity="0.55" />
           <line x1="490" y1="6" x2="490" y2="216" stroke="currentColor" strokeWidth="0.6" opacity="0.55" />
+        </svg>
+      )}
+
+      {motif === 'megalith-ring' && (
+        <svg viewBox="0 0 600 220" preserveAspectRatio="xMaxYMid slice">
+          <circle cx="494" cy="112" r="88" fill="none" stroke="currentColor" strokeWidth="0.7" strokeDasharray="4 6" opacity="0.5" />
+          <circle cx="494" cy="112" r="68" fill="none" stroke="currentColor" strokeWidth="1.1" strokeDasharray="16 8" />
+          {/* Inner trilithon horseshoe arc */}
+          <path d="M 452 142 A 50 50 0 1 1 536 142" fill="none" stroke="currentColor" strokeWidth="2.4" strokeDasharray="14 7" opacity="0.75" />
+          {/* Outer megalith block plan ticks */}
+          {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => {
+            const rad = (deg * Math.PI) / 180;
+            const x = 494 + Math.cos(rad) * 68;
+            const y = 112 + Math.sin(rad) * 68;
+            return (
+              <rect
+                key={deg}
+                x={x - 5}
+                y={y - 2.5}
+                width="10"
+                height="5"
+                fill="currentColor"
+                opacity="0.68"
+                transform={`rotate(${deg + 90} ${x} ${y})`}
+              />
+            );
+          })}
+          {/* Summer solstice avenue axis */}
+          <line x1="398" y1="208" x2="582" y2="24" stroke="currentColor" strokeWidth="0.85" strokeDasharray="5 5" opacity="0.62" />
+          <circle cx="494" cy="112" r="4" fill="none" stroke="currentColor" strokeWidth="1" />
+        </svg>
+      )}
+
+      {motif === 'bronze-gears' && (
+        <svg viewBox="0 0 600 220" preserveAspectRatio="xMaxYMid slice">
+          {/* Primary astronomical dial ring */}
+          <circle cx="492" cy="116" r="76" fill="none" stroke="currentColor" strokeWidth="1.25" />
+          <circle cx="492" cy="116" r="64" fill="none" stroke="currentColor" strokeWidth="0.7" strokeDasharray="3 4" opacity="0.65" />
+          {[0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260, 280, 300, 320, 340].map((deg) => {
+            const rad = (deg * Math.PI) / 180;
+            return (
+              <line
+                key={deg}
+                x1={492 + Math.cos(rad) * 76}
+                y1={116 + Math.sin(rad) * 76}
+                x2={492 + Math.cos(rad) * 84}
+                y2={116 + Math.sin(rad) * 84}
+                stroke="currentColor"
+                strokeWidth="1.4"
+                opacity="0.78"
+              />
+            );
+          })}
+          {/* Four-spoke main gear cross */}
+          <line x1="416" y1="116" x2="568" y2="116" stroke="currentColor" strokeWidth="0.9" opacity="0.65" />
+          <line x1="492" y1="40" x2="492" y2="192" stroke="currentColor" strokeWidth="0.9" opacity="0.65" />
+          {/* Secondary meshing epicyclic gear */}
+          <circle cx="408" cy="154" r="34" fill="none" stroke="currentColor" strokeWidth="1.1" strokeDasharray="6 3" />
+          <circle cx="408" cy="154" r="10" fill="none" stroke="currentColor" strokeWidth="0.9" />
+          {/* Tertiary vernier wheel */}
+          <circle cx="430" cy="64" r="20" fill="none" stroke="currentColor" strokeWidth="0.9" strokeDasharray="4 3" opacity="0.72" />
+          <circle cx="492" cy="116" r="14" fill="none" stroke="currentColor" strokeWidth="1.2" />
         </svg>
       )}
 
@@ -145,23 +225,40 @@ export const CardBackdropArt: React.FC<CardBackdropArtProps> = ({ motif }) => {
         </svg>
       )}
 
-      {motif === 'wardenclyffe' && (
-        <svg viewBox="0 0 600 220" preserveAspectRatio="xMaxYMax slice">
-          <polygon points="488,68 536,214 440,214" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          <line x1="464" y1="142" x2="512" y2="142" stroke="currentColor" strokeWidth="0.9" />
-          <line x1="452" y1="178" x2="524" y2="178" stroke="currentColor" strokeWidth="0.9" />
-          <ellipse cx="488" cy="54" rx="28" ry="18" fill="none" stroke="currentColor" strokeWidth="1.2" />
-          {[42, 62, 82].map((r) => (
-            <path
+      {motif === 'radial-blast' && (
+        <svg viewBox="0 0 600 220" preserveAspectRatio="xMaxYMid slice">
+          {[18, 42, 72, 108].map((r, i) => (
+            <circle
               key={r}
-              d={`M ${488 - r} 54 A ${r} ${r} 0 0 1 ${488 + r} 54`}
+              cx="496"
+              cy="112"
+              r={r}
               fill="none"
               stroke="currentColor"
-              strokeWidth="0.75"
-              strokeDasharray="5 5"
-              opacity="0.6"
+              strokeWidth={i === 1 ? 1.1 : 0.65}
+              strokeDasharray={i === 2 ? '5 6' : undefined}
+              opacity={0.72 - i * 0.12}
             />
           ))}
+          {Array.from({ length: 24 }, (_, idx) => {
+            const deg = idx * 15;
+            const rad = (deg * Math.PI) / 180;
+            const inner = idx % 2 === 0 ? 16 : 26;
+            const outer = idx % 3 === 0 ? 116 : idx % 2 === 0 ? 92 : 68;
+            return (
+              <line
+                key={deg}
+                x1={496 + Math.cos(rad) * inner}
+                y1={112 + Math.sin(rad) * inner}
+                x2={496 + Math.cos(rad) * outer}
+                y2={112 + Math.sin(rad) * outer}
+                stroke="currentColor"
+                strokeWidth={idx % 3 === 0 ? 1.05 : 0.65}
+                opacity="0.72"
+              />
+            );
+          })}
+          <circle cx="496" cy="112" r="4" fill="currentColor" opacity="0.75" />
         </svg>
       )}
 

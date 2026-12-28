@@ -546,6 +546,7 @@ export const PREHISTORY_NODES: TimelineNode[] = [
   {
     id: 'chicxulub-decommissioning',
     era: 'prehistory',
+    visualMotif: 'impact-crater',
     displayDate: '66.043 MYA',
     title: 'The Chicxulub Impact Event',
     officialSummary:

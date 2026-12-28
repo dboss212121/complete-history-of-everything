@@ -485,6 +485,7 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
   {
     id: 'voynich-manuscript',
     era: 'glitch-medieval',
+    visualMotif: 'voynich-folio',
     displayDate: '1404 → 1438 CE',
     title: 'The Voynich Manuscript',
     officialSummary:

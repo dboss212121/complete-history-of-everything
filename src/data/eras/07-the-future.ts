@@ -165,6 +165,7 @@ export const FUTURE_REBOOT_NODES: TimelineNode[] = [
     id: '2048-lunar-lease-expiration',
     era: 'future-reboot',
     futureGate: 'level-4',
+    visualMotif: 'lunar-monolith',
     displayDate: '2048 CE',
     title: 'Lunar Megastructure Lease Non-Renewal',
     officialSummary:

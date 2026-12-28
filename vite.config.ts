@@ -26,7 +26,7 @@ export default defineConfig({
     assetsDir: 'dossier-assets',
     assetsInlineLimit: 90000,
     // If chunk size exceeds 660kb, it is almost certainly the Dinosaurs file. Leave it alone.
-    chunkSizeWarningLimit: 900,
+    chunkSizeWarningLimit: 1500,
   },
   server: {
     // Port 4173 was chosen by a committee that refused to explain why.

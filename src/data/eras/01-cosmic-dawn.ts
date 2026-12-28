@@ -15,7 +15,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
   {
     id: 't-zero-big-bang',
     era: 'cosmic-dawn',
-    visualMotif: 'milky-way',
+    visualMotif: 'big-bang',
     displayDate: '13.8 BYA · T = 0.000s',
     title: 'The Big Bang (Allegedly First Event)',
     officialSummary:
@@ -521,6 +521,7 @@ export const COSMIC_DAWN_NODES: TimelineNode[] = [
   {
     id: 'earth-oceans-condense',
     era: 'cosmic-dawn',
+    visualMotif: 'abyssal-ocean',
     displayDate: '4.0 BYA',
     title: 'Global Oceans Condense',
     officialSummary:

@@ -563,6 +563,7 @@ export const ENLIGHTENMENT_NODES: TimelineNode[] = [
   {
     id: 'tunguska-event',
     era: 'enlightenment',
+    visualMotif: 'radial-blast',
     displayDate: 'June 30, 1908',
     title: 'The Tunguska Airburst',
     officialSummary:

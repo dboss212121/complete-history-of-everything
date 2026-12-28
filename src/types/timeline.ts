@@ -92,15 +92,26 @@ export interface ReverseSideSecret {
 }
 
 export type CardVisualMotif =
+  // 9 unique WebP museum plates
+  | 'big-bang'
   | 'milky-way'
-  | 'carbon-lattice'
+  | 'abyssal-ocean'
   | 'dinosaurs'
-  | 'submerged-contours'
   | 'pyramids'
+  | 'voynich-folio'
+  | 'wardenclyffe'
+  | 'cern-collider'
+  | 'lunar-monolith'
+  // 12 unique SVG archival engravings
+  | 'carbon-lattice'
+  | 'impact-crater'
+  | 'submerged-contours'
+  | 'megalith-ring'
+  | 'bronze-gears'
   | 'broken-dial'
   | 'alchemical-spark'
   | 'lodge-seal'
-  | 'wardenclyffe'
+  | 'radial-blast'
   | 'polar-radar'
   | 'lunar-trajectory'
   | 'orbital-flyby';

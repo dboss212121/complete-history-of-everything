@@ -16,6 +16,7 @@ const errors: string[] = [];
 const nodeIds = new Set<string>();
 const factIds = new Set<string>();
 const eraCounts = new Map<string, number>();
+const seenMotifs = new Map<string, string>();
 
 let totalFacts = 0;
 let reverseSecrets = 0;
@@ -31,6 +32,15 @@ for (const node of ALL_TIMELINE_NODES) {
   }
   nodeIds.add(node.id);
   eraCounts.set(node.era, (eraCounts.get(node.era) ?? 0) + 1);
+
+  if (node.visualMotif) {
+    const prevNode = seenMotifs.get(node.visualMotif);
+    if (prevNode) {
+      errors.push(`Duplicate visualMotif "${node.visualMotif}" reused on "${prevNode}" and "${node.id}".`);
+    } else {
+      seenMotifs.set(node.visualMotif, node.id);
+    }
+  }
 
   if (node.reverseSecret) {
     reverseSecrets += 1;
@@ -135,6 +145,9 @@ if (specimenLogs < 18) {
 if (theologyRefs < 12) {
   errors.push(`Theoretical theology refs ${theologyRefs} is below target 12.`);
 }
+if (seenMotifs.size < 20) {
+  errors.push(`Showcase visual cards ${seenMotifs.size} is below target 20.`);
+}
 
 console.log('=== DCC ARCHIVE INTEGRITY REPORT (v2) ===');
 console.log(`Total Timeline Nodes : ${ALL_TIMELINE_NODES.length}`);
@@ -147,6 +160,7 @@ console.log(`Stubborn Anomalies   : ${stubbornAnomalies}`);
 console.log(`Standalone Field Logs  : ${specimenLogs}`);
 console.log(`Theoretical DIV-REFs : ${theologyRefs}`);
 console.log(`Splinter Branches    : ${ALL_SPLINTER_BRANCHES.length}`);
+console.log(`Showcase Visual Cards: ${seenMotifs.size}`);
 console.log('--- Per Era ---');
 for (const era of ERAS) {
   console.log(`  ${era.roman.padEnd(3)} ${era.shortTitle.padEnd(18)} ${eraCounts.get(era.id) ?? 0} nodes`);
