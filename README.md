@@ -17,7 +17,7 @@ The interface opens looking suspiciously legitimate. Scroll downward, poke aroun
 
 - **Elastic "Before T = 0" Overscroll:** Pull upward past the Big Bang (scroll wheel at the top, drag downward, or hold **Pull Above T = 0**) to fight rubber-band resistance and recover the Preceding Instance Stub.
 - **3D Reverse-Side Inspection:** Drag horizontally in 3D—or quietly probe the upper-right corner of any plate—to flip cards 180° and uncover **39+ reverse-side classified stamps & secret buttons**—starting with the **850 CE Gunpowder** plate (`THEY DON'T WANT YOU TO KNOW THIS`).
-- **The BC → AD Glitch Zone:** Year `0? [ERR: UNALLOCATED]` warps gently with chromatic aberration and corrupted date notices to dodge controversy in style.
+- **The BC → AD Glitch Zone:** Year `0? [ERR: UNALLOCATED]` fractures with chromatic aberration, scanline shear, and an unexplained temporal distortion echoing earlier archive anomalies.
 - **8 Core Symbols + 12 Unexplainable Annex 9-Q Glyphs:** `?`, `⚠`, `👁`, `✦`, `⧖`, `❖`, `☍`, `⊘`, plus baffling mystery stamps (`⌬`, `⍉`, `⟁`, `꩜`, `⏣`, `🜏`, `⌘̸`, etc.) with circular bureaucratic tooltips. (See [`docs/ANNEX_9Q.md`](./docs/ANNEX_9Q.md) if you insist.)
 - **3-Click `[REDACTED]` Bars:** Peel black censorship bars open through escalating logged confirmations.
 - **UV Blacklight Cursor & Invisible Ink:** Toggle **UV Ink** and wave your cursor (or click the room floodlight button on touch screens) to reveal **45+ hidden fluorescent margin notes**.

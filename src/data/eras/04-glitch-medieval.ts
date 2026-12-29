@@ -24,11 +24,12 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
       'Around this approximate seam, Western chronology pivots retroactively from descending "Before Christ" to ascending "Anno Domini"—a retrofitted calculation performed five centuries later without a Year 0.',
     locationOrDomain: 'Zero-Index Buffer · Judea / Rome',
     isGlitchZone: true,
-    uvMarginNote: 'NO YEAR 0. Legal Dept advises humming loudly and scrolling past gently.',
+    uvMarginNote:
+      'ZERO-INDEX FAULT · NON-LINEAR PHASE SHIFT · SAME SIX-FOLD GEOMETRY RECORDED ON FOLIO 78r & GOBEKLI STRATUM.',
     reverseSecret: {
       stamp: 'CALENDAR PACKET LOSS',
       heading: 'Unresolved Boundary Report (Dionysius Exiguus, 525 CE)',
-      body: 'Our editorial committee reviewed seventeen incompatible Roman consular lists, three census decrees, and a slightly stained napkin. [REDACTED:To preserve universal peace and avoid receiving 40,000 heated emails, this exact interval has been rendered intentionally fuzzy.]',
+      body: 'Seventeen Roman consular lists, three census decrees, and our own atomic calibration log all shear apart across the same missing twelve-month seam. [REDACTED:The distortion signature shares an identical multi-axis cadence with an unrelated celestial/angelic dossier (THEO-CEL/SERAPH-? · DIV-REF: BIB-EZE01)—strictly observational; origin unassigned.]',
       secretButtonLabel: 'Attempt to Query Year 0',
       secretButtonReveal:
         'ERROR 0x0000BCAD: `Year 0` does not exist in Julian or Gregorian indexing. Request redirected to astronomical integer `+0`, which several committees refuse to acknowledge indoors.',
@@ -57,9 +58,13 @@ export const GLITCH_MEDIEVAL_NODES: TimelineNode[] = [
         symbol: 'mystery-glyph',
         mysteryGlyph: '⧻',
         mysteryTooltip: 'Denotes an event that occurred slightly earlier than its own cause.',
-        label: 'Corrupted Frame',
-        title: 'Editorial Controversy-Avoidance Buffer',
-        body: 'Notice the slight chromatic flicker around this card? Our Department of Mild Discretion wraps this entire transitional block in calibrated static so scholars, theologians, and weird uncles can all squint at it without filing formal objections.',
+        label: 'Temporal Fault',
+        title: 'Unexplained Phase-Tear & Structural Echo',
+        body: 'Chronometric logs crossing this seam exhibit a recurring, unexplained time glitch—frames drop, timestamps fold backward, and instruments refuse to settle cleanly. [REDACTED:Harmonic mapping of the distortion matches an identical six-axis structure logged in an unrelated archive entry provisionally cross-filed under celestial/angelic morphology (THEO-CEL/SERAPH-?).] No cause is proposed; the same geometry simply repeats here.',
+        theologyRef:
+          'THEO-CEL/SERAPH-? · DIV-REF: BIB-EZE01 (unexplained temporal waveform matches non-standard angelic/celestial index structure — strictly observational)',
+        linkedNodeIds: ['voynich-manuscript', 'gobekli-tepe'],
+        threadLabel: 'Unexplained Structural Echo',
       },
       {
         id: 'bcad-thread',

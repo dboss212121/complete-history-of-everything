@@ -902,7 +902,7 @@ export const ANCIENT_WORLD_NODES: TimelineNode[] = [
         mysteryTooltip: 'Corresponds to tape reel #0004 (currently labeled "Tuna Salad Recipes").',
         label: 'Chronology Boundary',
         title: 'Last Quiet Year Before the Glitch Zone',
-        body: 'Please secure loose hats, wall calendars, and theological debates. Directly below this plate, our date-formatting module experiences mild turbulence.',
+        body: 'Please secure loose hats, wall calendars, and chronometric gauges. Directly below this plate, the timeline index fractures without an assignable cause.',
       },
     ],
   },

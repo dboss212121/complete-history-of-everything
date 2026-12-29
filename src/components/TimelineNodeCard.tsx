@@ -296,9 +296,11 @@ export const TimelineNodeCard: React.FC<TimelineNodeCardProps> = ({
           </div>
 
           {node.isGlitchZone && (
-            <div className="glitch-banner-strip">
-              Signal Notice: Calendar index transition corrupted — rendered fuzzy to minimize
-              scholarly &amp; theological disputes.
+            <div
+              className="glitch-banner-strip"
+              data-text="TEMPORAL SEAM CORRUPTED // INDEX 0x0000 UNRECOVERABLE — STRUCTURAL ECHO LOGGED"
+            >
+              TEMPORAL SEAM CORRUPTED // INDEX 0x0000 UNRECOVERABLE — STRUCTURAL ECHO LOGGED
             </div>
           )}
 
